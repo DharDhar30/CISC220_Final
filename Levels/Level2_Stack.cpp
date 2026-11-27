@@ -4,71 +4,173 @@
 using namespace std;
 
 // LEVEL 2: STACK
-bool Game::playStack(){
-       cout << "\nLEVEL 2: The tower of trials!!! z\n";
+bool Game::playStack() {
+    cout << "\nLEVEL 2: The tower of trials!!! z\n";
 
-        cout << "The tower is collapsing! Retrieve the key safely.\n";
-        cout << "Find the Royal Key and escape before the tower falls.\n";
-        cout << "Explore using WASD and collect items along the way.\n";
+    cout << "The tower is collapsing! Retrieve the key safely.\n";
+    cout << "Find the Royal Key and escape before the tower falls.\n";
+    cout << "Explore using WASD and collect items along the way.\n";
 
-        cout << "GET READY FOR A QUICK LESSON :D";
-        cout << "A stack follows LIFO: Last In, First Out.\n";
-        cout << "You can only access the TOP item.\n";
-        cout << "Your inventory is stored in an array of 5 spaces.\n";
+    cout << "GET READY FOR A QUICK LESSON :D";
+    cout << "A stack follows LIFO: Last In, First Out.\n";
 
-        cout << "\nCONTROLS\n";
-        cout << "W = Move up\n";
-        cout << "A = Move left\n";
-        cout << "S = Move down\n";
-        cout << "D = Move right\n";
-        cout << "P = Pop the top item\n";
-        cout << "H = Hint\n";
-        cout << "Q = Quit\n";
+    cout << "Your inventory uses an array:\n";
+    cout << "int items[5];\n";
+    cout << "int top = -1;\n\n";
 
-        cout << "\nMAP SYMBOLS\n";
-        cout << "K = Knight\n";
-        cout << "S = Shield\n";
-        cout << "P = Potion\n";
-        cout << "G = Guard\n";
-        cout << "R = Royal Key\n";
-        cout << "E = Exit\n";
-        cout << "# = Wall\n";
+    cout << "top = -1 means the stack is empty.\n";
+    cout << "PUSH inserts an item onto the top.\n";
+    cout << "POP removes the item currently at the top.\n";
+    cout << "You cannot remove an item from the middle directly.\n";
 
-        // TOWER MAP
-        char tower[7][16] = {
-            "###############",
-            "#...S....#...E#",
-            "#.......#.....#",
-            "#.......G.....#",
-            "#.......#.....#",
-            "#...P...#..R..#",
-            "###############"
-        };
 
-        int knightRow = 1;
-        int knightColumn = 1;
+    cout << "\nCONTROLS\n";
+    cout << "W = Move up\n";
+    cout << "A = Move left\n";
+    cout << "S = Move down\n";
+    cout << "D = Move right\n";
+    cout << "P = Pop the top item\n";
+    cout << "H = Hint\n";
+    cout << "Q = Quit\n";
+
+    cout << "\nMAP SYMBOLS\n";
+    cout << "K = Knight\n";
+    cout << "S = Shield\n";
+    cout << "P = Potion\n";
+    cout << "G = Guard\n";
+    cout << "R = Royal Key\n";
+    cout << "E = Exit\n";
+    cout << "# = Wall\n";
+
+    // TOWER MAP
+    char tower[7][16] = {
+        "###############",
+        "#...S....#...E#",
+        "#.......#.....#",
+        "#.......G.....#",
+        "#.......#.....#",
+        "#...P...#..R..#",
+        "###############"
+    };
+
+    int knightRow = 1;
+    int knightColumn = 1;
 
     //Inventory
     int items[5];
     int top = -1;
 
-        bool pushChallengeDone = false;
-        bool guardChallengeDone = false;
-        bool exitChallengeDone = false;
+    bool pushChallengeDone = false;
+    bool debugChallengeDone = false;
+    bool popChallengeDone = false;
+    bool guardChallengeDone = false;
+    bool exitChallengeDone = false;
 
-        bool guardDefeated = false;
-        bool hasKey = false;
-        bool escaped = false;
+    // Gameplay flags
+    bool guardDefeated = false;
+    bool hasKey = false;
+    bool escaped = false;
+
+    //normalizing answers
+    auto normalize = [](string answer) {
+
+        string result = "";
+
+        for (int i = 0; i < answer.length(); i++) {
+
+            char ch = answer[i];
+
+            if (ch != ' ' && ch != '\t') {
+
+                if (ch >= 'A' && ch <= 'Z') {
+                    ch = ch + 32;
+                }
+
+                result += ch;
+            }
+        }
+
+        return result;
+    };
+
+
+    //Coding challenge
+    auto codeChallenge = [&](string title,
+                            string prompt,
+                            string expected,
+                            string hint1,
+                            string hint2) {
+
+        cout << "\n====================================\n";
+        cout << title << "\n";
+        cout << "====================================\n";
+        cout << prompt << "\n";
+
+        string answer;
+        int attempts = 0;
+
+        while (attempts < 3) {
+
+            cout << "\nYour code: ";
+
+            // Allows answers containing spaces and semicolons
+            getline(cin >> ws, answer);
+
+            if (normalize(answer) == normalize(expected)) {
+
+                cout << "\nCorrect!\n";
+                return true;
+            }
+
+            attempts++;
+
+            cout << "\nNot quite.\n";
+
+            if (attempts == 1) {
+                cout << hint1 << "\n";
+            }
+            else if (attempts == 2) {
+                cout << hint2 << "\n";
+            }
+        }
+
+        cout << "\nThe mechanism reveals the solution:\n";
+        cout << expected << "\n";
+
+        cout << "Pay attention to why that code works.\n";
+
+        return false;
+    };
+
+
+    // ITEM NAME FUNCTION
+    auto getItemName = [](int item) {
+
+        if (item == 1) {
+            return string("Shield");
+        }
+        else if (item == 2) {
+            return string("Royal Key");
+        }
+        else if (item == 4) {
+            return string("Potion");
+        }
+
+        return string("Unknown Item");
+    };
+
 
     while (!gameOver && !escaped) {
-        cout << "          THE TOWER MAP\n";
+        cout << "\n\n              TOWER MAP\n";
 
         for (int r = 0; r < 7; r++) {
+
             for (int c = 0; c < 15; c++) {
 
                 if (r == knightRow && c == knightColumn) {
                     cout << "K ";
-                } else {
+                }
+                else {
                     cout << tower[r][c] << " ";
                 }
             }
@@ -76,31 +178,26 @@ bool Game::playStack(){
             cout << "\n";
         }
 
-
         //Display the inventory
         cout << "             INVENTORY\n";
 
         if (top == -1) {
-            cout << "[ EMPTY ]\n";
+            cout << "[ EMPTY STACK ]\n";
         } else {
             for (int i = top; i >= 0; i--) {
-                cout << "| ";
-                if (items[i] == 1) {
-                    cout << "Shield";
-                } else if (items[i] == 2) {
-                    cout << "Royal Key";
-                } else if (items[i] == 4) {
-                    cout << "Potion";
+                cout << "| " << getItemName(items[i]);
+                if (i == top) {
+                    cout << " <-- TOP";
                 }
-                cout << " | Index " << i << "\n";
+                cout << " | Index " << i << " |\n";
             }
-
-            cout << "       ---------";
-            cout << "       BOTTOM\n";
+            cout << "------------ BOTTOM ------------\n";
         }
 
         cout << "\nTop index: " << top << "\n";
         cout << "Inventory spaces: " << top + 1 << "/5\n";
+
+
         cout << "\nMove (W/A/S/D), P to pop, H for hint, Q to quit: ";
 
         char choice;
@@ -112,56 +209,119 @@ bool Game::playStack(){
             continue;
         }
         if (choice == 'Q' || choice == 'q') {
+
             askForHelp(choice);
+
+            cout << "\nSTACK HINT:\n";
+            cout << "The top is the only position you can remove from.\n";
+            cout << "The most recently inserted item is at index top.\n";
+            cout << "Popping changes top. It does not rearrange the array.\n";
+
+
             return false;
         }
 
+        if (choice == 'Q' || choice == 'q') {
+
+            askForHelp(choice);
+            return false;
+        }
 
         // MANUAL POP
         if (choice == 'P' || choice == 'p') {
             if (top == -1) {
                 cout << "\nYour inventory is empty!\n";
-                cout << "There is nothing to remove.\n";
+                cout << "You cannot pop an item from an empty stack.\n";
                 continue;
             }
 
-            cout << "\nPOP CHALLENGE\n";
-            cout << "Which expression removes the top item?\n\n";
-            cout << "1. items[top--]\n";
-            cout << "2. items[++top]\n";
-            cout << "3. items[top]\n";
+            cout << "\nCHALLENGE: TRACE POP\n";
+            // CHALLENGE: TRACE POP
 
-            int answer = 0;
+            if (!popChallengeDone) {
 
-            while (answer != 1) {
-                cout << "Your answer: ";
-                cin >> answer;
+                cout << "\n--------------- TRAP ROOM ---------------\n";
 
-                if (answer != 1) {
-                    cout << "Not quite! Try again.\n";
-                    cout << "Hint: You need to retrieve the item and decrease top.\n";
+                cout << "The inventory removal system activates.\n\n";
+
+                cout << "Your current top index is: " << top << "\n";
+                cout << "Your current top item is: ";
+                cout << getItemName(items[top]) << "\n\n";
+
+                cout << "Study the following statement:\n\n";
+                cout << "int removed = items[top--];\n\n";
+
+                cout << "Predict the item assigned to removed.\n";
+                cout << "Type the item's name.\n";
+
+                string answer;
+                int attempts = 0;
+                string expected = getItemName(items[top]);
+
+                while (attempts < 3) {
+
+                    cout << "\nYour prediction: ";
+                    getline(cin >> ws, answer);
+
+                    if (normalize(answer) == normalize(expected)) {
+
+                        cout << "\nCorrect prediction!\n";
+                        cout << "The item at the top is retrieved.\n";
+                        cout << "Then top decreases by one.\n";
+
+                        break;
+                    }
+
+                    attempts++;
+
+                    cout << "\nNot quite.\n";
+
+                    if (attempts == 1) {
+
+                        cout << "Remember LIFO.\n";
+                        cout << "Think about the last item placed into the stack.\n";
+                    }
+                    else if (attempts == 2) {
+
+                        cout << "Look at the item marked TOP in the inventory.\n";
+                        cout << "The pop operation does not search the entire array.\n";
+                    }
                 }
 
-            } while (answer != 1);
+                if (attempts == 3) {
+
+                    cout << "\nThe item was " << expected << ".\n";
+                }
+
+                popChallengeDone = true;
+                score += 5;
+
+                cout << "\nYou earned 5 points!\n";
+            }
 
             int item = items[top--];
 
-            cout << "\nCorrect!\n";
-            cout << "You used: items[top--];\n";
-            cout << "The item was removed from the stack.\n";
-            cout << "The new top index is " << top << ".\n";
+            cout << "\nPOP EXECUTED: items[top--]\n";
+            cout << "Removed: " << getItemName(item) << "\n";
+            cout << "New top index: " << top << "\n";
+            cout << "Items remaining: " << top + 1 << "\n";
 
             if (item == 1) {
+
                 cout << "You removed the Shield.\n";
-            } else if (item == 2) {
-                cout << "You removed the Royal Key.\n";
+            }
+            else if (item == 2) {
+
+                cout << "You retrieved the Royal Key!\n";
                 hasKey = true;
-            } else if (item == 4) {
+            }
+            else if (item == 4) {
+
                 cout << "You removed the Potion.\n";
             }
-
             continue;
         }
+
 
         // Moving
         int newRow = knightRow;
@@ -177,6 +337,14 @@ bool Game::playStack(){
             newColumn++;
         } else {
             cout << "Invalid movement!\n";
+            continue;
+        }
+
+
+        //Boundary check
+        if (newRow < 0 || newRow >= 7 ||
+        newColumn < 0 || newColumn >= 15) {
+            cout << "\nYou cannot leave the tower map!\n";
             continue;
         }
 
@@ -217,39 +385,85 @@ bool Game::playStack(){
 
                 cout << "items[________] = item;\n\n";
 
-                cout << "1. ++top\n";
-                cout << "2. top--\n";
-                cout << "3. top + 1\n";
+                bool correct = codeChallenge(
+                       "PUSH CHALLENGE",
+                       "Type the expression that advances top before storing the item.",
+                       "++top",
+                       "The item needs a new index before it is inserted.",
+                       "You need to increase top, not decrease it."
+                   );
 
-                int answer = 0;
+                if (!correct) {
+                    lives--;
 
-                while (answer != 1) {
-                    cout << "Your answer: ";
-                    cin >> answer;
+                    cout << "\nYou lost a life for failing the challenge!\n";
+                    cout << "Lives remaining: " << lives << "\n";
 
-                    if (answer != 1) {
-                        cout << "Incorrect! Try again.\n";
-                        cout << "Hint: Increase top before storing the item.\n";
+                    if (lives <= 0) {
+                        gameOver = true;
+                        return false;
                     }
 
-                } while (answer != 1);
-
-                cout << "\nCorrect!\n";
-                cout << "items[++top] = item;\n";
-                cout << "You understand how PUSH works! YIPPEEE!\n";
+                    continue;
+                }
 
                 pushChallengeDone = true;
                 score += 5;
-                cout << "You earned 5 points!\n";
+                cout << "\nYou earned 5 points!\n";
+            }
+
+            //Challenge: Debug
+            else if (!debugChallengeDone) {
+
+                cout << "\n--------------- BROKEN MECHANISM ---------------\n";
+
+                cout << "The tower's push function is damaged.\n\n";
+
+                cout << "BROKEN CODE:\n";
+                cout << "void pushItem(int item) {\n";
+                cout << "    items[top] = item;\n";
+                cout << "    top++;\n";
+                cout << "}\n\n";
+
+                cout << "Rewrite the correct assignment statement.\n";
+                cout << "Type the entire C++ statement.\n";
+
+                bool correct = codeChallenge(
+        "DEBUG CHALLENGE",
+        "Fix the code so top advances BEFORE the item is stored.",
+        "items[++top] = item;",
+        "The order of the operations matters.",
+        "The index must increase inside the brackets before assignment."
+    );
+
+                if (!correct) {
+                    lives--;
+
+                    cout << "\nYou lost a life for failing the challenge!\n";
+                    cout << "Lives remaining: " << lives << "\n";
+
+                    if (lives <= 0) {
+                        gameOver = true;
+                        return false;
+                    }
+
+                    continue;
+                }
+
+                debugChallengeDone = true;
+                score += 5;
+                cout << "\nYou earned 5 points!\n";
             }
 
             // Pushing
             items[++top] = item;
 
-            cout << "\nPUSH SUCCESSFUL!\n";
-            cout << "Item added at index " << top << ".\n";
-            cout << "The top index is now " << top << ".\n";
+            cout << "\nPUSH EXECUTED: items[++top] = item;\n";
+            cout << "Stored " << getItemName(item);
+            cout << " at index " << top << ".\n";
+            cout << "top is now " << top << ".\n";
 
+            // Remove item from map
             tower[newRow][newColumn] = '.';
         }
 
@@ -261,62 +475,64 @@ bool Game::playStack(){
             cout << "A guard blocks the only passage!\n";
             cout << "You must use an item from your stack to get past.\n";
 
-            //Guard challenge
+            //Guard challenge-> Empty the stack
             if (!guardChallengeDone) {
 
                 cout << "\nCODING CHALLENGE: ACCESS THE TOP\n";
                 cout << "Before removing an item, we need to check\n";
                 cout << "that the stack is not empty.\n\n";
 
-                cout << "Which condition checks for an empty stack?\n\n";
+                cout << "if (________________) {\n";
+                cout << "    cout << \"Stack is empty\";\n";
+                cout << "}\n\n";
 
-                cout << "1. top == -1\n";
-                cout << "2. top == 5\n";
-                cout << "3. top == 0\n";
-
-                int answer = 0;
-                while (answer != 1) {
-                    cout << "Your answer: ";
-                    cin >> answer;
-
-
-                    if (answer != 1) {
-                        cout << "Incorrect! Try again.\n";
-                        cout << "Hint: An empty stack starts with top = -1.\n";
-                    }
-
-                } while (answer != 1);
-                cout << "\nCorrect!\n";
-                cout << "if (top == -1)\n";
-                cout << "This prevents removing an item from an empty stack.\n";
+                bool correct = codeChallenge(
+                    "EMPTY STACK CHECK",
+                    "Type the condition that detects an empty stack.",
+                    "top == -1",
+                    "The stack begins with a special value when the stack is empty.",
+                    "An empty stack has no valid item index."
+                );
 
                 guardChallengeDone = true;
-                score += 5;
-                cout << "You earned 5 points!\n";
+
+                if (correct) {
+                    score += 5;
+                    cout << "\nYou earned 5 points!\n";
+                }
             }
 
+            // Check if the stack is empty
             if (top == -1) {
-                cout << "\nYour stack is empty!\n";
-                cout << "Find an item before challenging the guard.\n";
+
+                cout << "\nYour inventory is empty!\n";
+                cout << "You need an item before you can pass.\n";
+
                 continue;
             }
 
-            cout << "\nThe guard demands an item!\n";
-            cout << "You must sacrifice the TOP item in your stack.\n";
+            // Guard checks the top item
+            if (items[top] == 2) {
 
-            int sacrificedItem = items[top--];
+                cout << "\nThe guard notices the Royal Key!\n";
+                cout << "He refuses to take it and steps aside.\n";
 
-            cout << "\nPOP: items[top--];\n";
-            cout << "You sacrificed the top item.\n";
-            cout << "The new top index is " << top << ".\n";
+                hasKey = true;
+            }
+            else {
+                cout << "\nThe guard takes your top item!\n";
 
-            if (sacrificedItem == 1) {
-                cout << "The guard takes your Shield!\n";
-            } else if (sacrificedItem == 4) {
-                cout << "The guard takes your Potion!\n";
+                int sacrificedItem = items[top--];
+
+                cout << "\nPOP EXECUTED: items[top--]\n";
+                cout << "The guard took ";
+                cout << getItemName(sacrificedItem) << ".\n";
+
+                cout << "New top index: " << top << "\n";
             }
 
             cout << "\nThe guard steps aside!\n";
+
             guardDefeated = true;
             tower[newRow][newColumn] = '.';
         }
@@ -344,13 +560,11 @@ bool Game::playStack(){
                     cout << "Your answer: ";
                     cin >> answer;
 
-
                     if (answer != 1) {
                         cout << "Incorrect! Try again.\n";
                         cout << "Hint: Access the item using its top index.\n";
                     }
-
-                } while (answer != 1);
+                }
 
                 cout << "\nCorrect!\n";
                 cout << "items[top] == 2\n";
@@ -385,7 +599,6 @@ bool Game::playStack(){
 
             continue;
         }
-
         // MOVE THE KNIGHT
         knightRow = newRow;
         knightColumn = newColumn;
