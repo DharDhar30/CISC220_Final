@@ -3,32 +3,34 @@
 #include <string>
 using namespace std;
 
-// LEVEL 3: HASH MAP
-
 void Game::setupHashTable() {
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < 11; i++) {
         hashTable[i].occupied = false;
         hashTable[i].key = 0;
         hashTable[i].value = "";
     }
-
     insertHash(12, "Old Coin");
     insertHash(25, "Broken Glass");
     insertHash(17, "Cursed Ring");
-    insertHash(27, "Royal Key");
+    insertHash(27, "Broken Shield");
     insertHash(48, "Empty Bottle");
 }
 
 int Game::hashFunction(int key) {
-    return key % 10;
+    return key % 11;
 }
 
 void Game::insertHash(int key, const char* value) {
     int index = hashFunction(key);
+    int attempts = 0;
 
     // Linear probing handles collisions.
-    while (hashTable[index].occupied) {
-        index = (index + 1) % 10;
+    while (hashTable[index].occupied && attempts < 11) {
+        index = (index + 1) % 11;
+        attempts++;
+    }
+    if (attempts == 11) {
+        return;
     }
 
     hashTable[index].key = key;
@@ -40,7 +42,7 @@ const char* Game::searchHash(int key) {
     int index = hashFunction(key);
     int attempts = 0;
 
-    while (attempts < 10) {
+    while (attempts < 11) {
         if (!hashTable[index].occupied) {
             return "NOT FOUND";
         }
@@ -49,7 +51,7 @@ const char* Game::searchHash(int key) {
         }
 
         // Check the next position after a collision.
-        index = (index + 1) % 10;
+        index = (index + 1) % 11;
         attempts++;
     }
     return "NOT FOUND";
@@ -60,332 +62,310 @@ bool Game::playHashMap() {
     cout << "DATA STRUCTURE: HASH TABLE\n\n";
 
         cout << "The knight has reached another section of the castle.\n";
-        cout << "A locked gate blocks the path to the princess.\n";
-        cout << "You must find the Royal Key using the castle's hash table.\n";
+    cout << "A guardian stands in front of two encrypted locks.\n";
+    cout << "To open the gate, you must solve both hash table puzzles.\n\n";
 
-        char castle[7][18] = {
-            "#################",
-            "#K....#.........#",
-            "#.....#.........#",
-            "#.....C.........#",
-            "#.....#.........#",
-            "#.............E.#",
-            "#################"
-        };
+    cout << "       .-==============-.\n";
+    cout << "       |   GUARDIAN     |\n";
+    cout << "       |    [0_0]       |\n";
+    cout << "       |   SECURITY     |\n";
+    cout << "       |     GUARD      |\n";
+    cout << "       '----------------'\n\n";
 
-        int knightRow = 1;
-        int knightColumn = 1;
-        bool hasKey = false;
-        bool consoleCompleted = false;
-        bool escaped = false;
+    cout << "The castle uses a hash table with 11 slots.\n";
+    cout << "Its hash function is: key % 11\n";
 
-        setupHashTable();
+    setupHashTable();
 
-        while (!gameOver && !escaped) {
-            cout << "\nCASTLE MAP\n";
+    auto showTable = [&]() {
+        cout << "\nCURRENT HASH TABLE\n";
 
-            for (int i = 0; i < 7; i++) {
-                for (int j = 0; j < 17; j++) {
-                    if (i == knightRow && j == knightColumn) {
-                        cout << "K ";
-                    } else {
-                        cout << castle[i][j] << " ";
-                    }
-                }
-                cout << "\n";
-            }
-
-            cout << "\nK = Knight\n";
-            cout << "C = Security Console\n";
-            cout << "E = Locked Exit\n";
-            cout << "# = Wall\n";
-
-            if (hasKey) {
-                cout << "\nRoyal Key found! Reach the exit.\n";
-            }
-
-            cout << "\nMove with W, A, S, D. H = Hint. Q = Quit.\n";
-            cout << "Your move: ";
-
-            char move;
-            cin >> move;
-
-            if (move == 'Q' || move == 'q') {
-                askForHelp(move);
-                return false;
-            }
-
-            if (move == 'H' || move == 'h') {
-                askForHelp(move);
-                cout << "Find the security console marked C.\n";
-                cout << "You must solve its hash table challenges.\n";
-                continue;
-            }
-
-            int newRow = knightRow;
-            int newColumn = knightColumn;
-
-            if (move == 'W' || move == 'w') {
-                newRow--;
-            } else if (move == 'S' || move == 's') {
-                newRow++;
-            } else if (move == 'A' || move == 'a') {
-                newColumn--;
-            } else if (move == 'D' || move == 'd') {
-                newColumn++;
+        for (int i = 0; i < 11; i++) {
+            cout << "[" << i << "] ";
+            if (hashTable[i].occupied) {
+                cout << hashTable[i].key << ": "
+                     << hashTable[i].value;
             } else {
-                cout << "Invalid movement.\n";
-                continue;
+                cout << "EMPTY";
             }
-
-            if (castle[newRow][newColumn] == '#') {
-                cout << "A wall blocks your path!\n";
-                continue;
-            }
-
-            // Reach the security console
-            if (castle[newRow][newColumn] == 'C') {
-                if (consoleCompleted) {
-                    knightRow = newRow;
-                    knightColumn = newColumn;
-                    continue;
-                }
-
-                cout << "\nYou reached the security console!\n";
-                cout << "The hash table controls the locked gate.\n";
-                cout << "Our hash function is: key % 10\n";
-
-                // DISPLAY THE INITIAL HASH TABLE
-                cout << "\nCURRENT HASH TABLE\n";
-
-                for (int i = 0; i < 10; i++) {
-                    cout << "[" << i << "] ";
-
-                    if (hashTable[i].occupied) {
-                        cout << hashTable[i].key << ": "
-                             << hashTable[i].value;
-                    } else {
-                        cout << "EMPTY";
-                    }
-
-                    cout << "\n";
-                }
-
-    // CHALLENGE 1: CALCULATE THE HASH
-    cout << "CHALLENGE 1: FIND THE STARTING SLOT\n";
-
-                char answer = ' ';
-    cout << "The Royal Key has key 37.\n";
-    cout << "Calculate: 37 % 10\n";
-    cout << "Which index should we check first?\n";
-
-    while (!gameOver && answer != '7') {
-        cout << "Enter the index (H for hint): ";
-        cin >> answer;
-
-        if (answer == 'H' || answer == 'h') {
-            askForHelp(answer);
-            cout << "37 % 10 = 7.\n";
-        } else if (answer == 'Q' || answer == 'q') {
-            askForHelp(answer);
-            return false;
-        } else if (answer != '7') {
-            cout << "Incorrect. Find the remainder when 37 is divided by 10.\n";
+            cout << "\n";
         }
-    }
-                if (gameOver) {
-                    return false;
-                }
+    };
 
-                cout << "Correct! The search begins at index 7.\n";
-                score += 5;
+    // Asks the player to enter an index.
+    auto askForIndex = [&](const char* question, int correctIndex,
+                           const char* hint) {
+        char answer = ' ';
 
-    // CHALLENGE 2: RESOLVE COLLISIONS
-    cout << "CHALLENGE 2: RESOLVE THE COLLISION\n";
-
-    cout << "We want to insert key 37: Royal Key.\n";
-    cout << "Its calculated index is 7.\n";
-    cout << "But index 7 already contains key 17: Cursed Ring!\n";
-    cout << "This is called a COLLISION.\n";
-    cout << "Linear probing checks the next index until it finds an empty slot.\n";
-
-    int current = hashFunction(37);
-
-    while (!gameOver && hashTable[current].occupied) {
-        cout << "\nThe current slot is [" << current << "].\n";
-        cout << "It contains " << hashTable[current].key
-             << ": " << hashTable[current].value << ".\n";
-
-        int nextIndex = (current + 1) % 10;
-        bool choseCorrectIndex = false;
-        int collisionTries = 0;
-
-        while (!gameOver && !choseCorrectIndex && collisionTries < 3) {
-            cout << "Which index should we check next? ";
-            cout << "(H for hint, Q to quit): ";
+        while (!gameOver) {
+            cout << question << "\n";
+            cout << "Enter the index (H for hint, Q to quit): ";
             cin >> answer;
-
-            if (answer == 'H' || answer == 'h') {
-                askForHelp(answer);
-                cout << "Linear probing moves one slot to the right.\n";
-                cout << "After index " << current
-                     << ", check index " << nextIndex << ".\n";
-                continue;
-            }
 
             if (answer == 'Q' || answer == 'q') {
                 askForHelp(answer);
                 return false;
             }
 
-            if (answer >= '0' && answer <= '9'
-                && answer - '0' == nextIndex) {
-                cout << "Correct! Check index " << nextIndex << ".\n";
-                current = nextIndex;
-                choseCorrectIndex = true;
-            } else {
-                cout << "Not quite. Linear probing checks the next slot.\n";
-                collisionTries++;
-            }
+            if (answer == 'H' || answer == 'h') {
+                askForHelp(answer);
+                cout << hint << "\n";
+            } else if (answer >= '0' && answer <= '9'
+                       && answer - '0' == correctIndex) {
+                cout << "Correct!\n";
+                return true;
+                       } else {
+                           cout << "Not quite. Try again.\n";
+                       }
         }
 
-        if (!choseCorrectIndex) {
-            cout << "You ran out of tries. Review linear probing and try again.\n";
-            return false;
-        }
+        return false;
+    };
 
-        if (hashTable[current].occupied) {
-            cout << "Index " << current << " is also occupied!\n";
-            cout << "You must keep probing.\n";
-        } else {
-            cout << "Index " << current << " is EMPTY!\n";
-            cout << "We found a place for the Royal Key.\n";
-        }
-    }
+    // INITIAL TABLE
+    showTable();
 
-    if (gameOver) {
+    // LOCK 1: LINEAR PROBING
+    cout << "LOCK 1: THE LINEAR PROBING CHALLENGE\n";
+
+    cout << "\nThe guardian blocks your path.\n";
+    cout << "You must insert the Royal Key into the hash table.\n";
+    cout << "The Royal Key has key 37.\n";
+
+    cout << "\nCHALLENGE 1: FIND THE STARTING INDEX\n";
+
+    cout << "Calculate: 37 % 11\n";
+
+    if (!askForIndex(
+        "Which index should we check first?",
+        4,
+        "Divide 37 by 11 and find the remainder."
+    )) {
         return false;
     }
+
+    score += 5;
+
+    cout << "\nCorrect! 37 % 11 = 4.\n";
+    cout << "We begin at index 4.\n";
+
+    // Linear probing checks the next slot.
+    int current = hashFunction(37);
+
+    while (hashTable[current].occupied) {
+        cout << "\nIndex [" << current << "] is occupied by "
+             << hashTable[current].key << ": "
+             << hashTable[current].value << ".\n";
+
+        int nextIndex = (current + 1) % 11;
+
+        cout << "Linear probing checks the next available position.\n";
+
+        if (!askForIndex(
+            "Which index should we check next?",
+            nextIndex,
+            "Linear probing moves forward by one slot."
+        )) {
+            return false;
+        }
+        current = nextIndex;
+    }
+
+    cout << "\nIndex [" << current << "] is EMPTY!\n";
+    cout << "The Royal Key can be inserted here.\n";
 
     insertHash(37, "Royal Key");
     score += 10;
 
-    cout << "\nThe Royal Key has been inserted into index "
-         << current << ".\n";
-    cout << "Notice that it was stored at index " << current
-         << ", not its original hash index 7.\n";
+    cout << "\nThe Royal Key was inserted using LINEAR PROBING!\n";
 
-    cout << "\nUPDATED HASH TABLE\n";
+    showTable();
 
-    for (int i = 0; i < 10; i++) {
-        cout << "[" << i << "] ";
+    // Search using linear probing.
+    cout << "\nCHALLENGE 2: SEARCH FOR THE ROYAL KEY\n";
 
-        if (hashTable[i].occupied) {
-            cout << hashTable[i].key << ": "
-                 << hashTable[i].value;
-        } else {
-            cout << "EMPTY";
-        }
+    cout << "The hash table must now find key 37.\n";
+    cout << "Where does the search begin?\n";
 
-        cout << "\n";
+    if (!askForIndex(
+        "Enter the starting index:",
+        4,
+        "The search begins at the hash function's calculated index."
+    )) {
+        return false;
     }
-
-    // CHALLENGE 3: SEARCH THE TABLE
-    cout << "CHALLENGE 3: FIND THE ROYAL KEY\n";
-
-    cout << "Now imagine someone asks the hash table to find key 37.\n";
-    cout << "The search calculates 37 % 10 = 7.\n";
-    cout << "Where should the search begin?\n";
-                answer = ' ';
-
-                while (!gameOver && answer != '7') {
-                    cout << "Where should the search begin? ";
-                    cout << "(H for hint): ";
-                    cin >> answer;
-
-                    if (answer == 'H' || answer == 'h') {
-                        askForHelp(answer);
-                        cout << "The starting index is 7.\n";
-                    } else if (answer == 'Q' || answer == 'q') {
-                        askForHelp(answer);
-                        return false;
-                    } else if (answer != '7') {
-                        cout << "Incorrect. Calculate 37 % 10.\n";
-                    }
-                }
-
-                if (gameOver) {
-                    return false;
-                }
-
-                cout << "Correct! The search begins at index 7.\n";
-                score += 5;
-
-                //Search
-    cout << "\nSEARCH VISUALIZATION\n";
 
     int searchIndex = hashFunction(37);
     bool found = false;
-
-    for (int i = 0; i < 10 && !found; i++) {
+    cout << "\nLINEAR SEARCH VISUALIZATION\n";
+    for (int i = 0; i < 11 && !found; i++) {
         cout << "Checking index [" << searchIndex << "]: ";
 
         if (!hashTable[searchIndex].occupied) {
-            cout << "EMPTY. The search stops here.\n";
+            cout << "EMPTY. Search stops.\n";
             break;
         }
 
-        cout << hashTable[searchIndex].key
-             << ": " << hashTable[searchIndex].value << "\n";
+        cout << hashTable[searchIndex].key << ": "
+             << hashTable[searchIndex].value << "\n";
 
         if (hashTable[searchIndex].key == 37) {
             found = true;
-            cout << "MATCH! The Royal Key has been found.\n";
+            cout << "MATCH! The Royal Key was found.\n";
         } else {
-            cout << "Not the key. Checking the next index.\n";
-            searchIndex = (searchIndex + 1) % 10;
+            cout << "Not the correct key. Move to the next slot.\n";
+            searchIndex = (searchIndex + 1) % 11;
         }
     }
 
-                if (gameOver) {
-                    return false;
-                }
+    if (!found) {
+        cout << "The Royal Key could not be found.\n";
+        return false;
+    }
 
-                if (found) {
-                    cout << "\nThe security console accepts the Royal Key!\n";
-                    cout << "The locked gate is now open.\n";
-                    hasKey = true;
-                    consoleCompleted = true;
-                    castle[3][6] = '.';
-                    score += 10;
-                }
-            }
+    score += 5;
 
-            // REACH THE EXIT
-            else if (castle[newRow][newColumn] == 'E') {
-                if (!hasKey) {
-                    cout << "The gate is still locked!\n";
-                    cout << "You must find the Royal Key first.\n";
-                    continue;
-                }
+    cout << "\nLOCK 1 UNLOCKED!\n";
+    cout << "The guardian activates the second lock.\n";
 
-                knightRow = newRow;
-                knightColumn = newColumn;
+    // LOCK 2: QUADRATIC PROBING
+    cout << "LOCK 2: THE QUADRATIC PROBING CHALLENGE\n";
 
-                cout << "\nThe Royal Key unlocks the gate!\n";
-                cout << "You escaped the castle. Level 3 complete!\n";
-                cout << "You learned hashing, collisions, linear probing, and searching.\n";
+    cout << "\nThe second lock uses a different hash table.\n";
+    cout << "You must insert the Royal Key again.\n";
+    cout << "This time, you must use QUADRATIC PROBING.\n";
 
-                escaped = true;
-            } else {
-                knightRow = newRow;
-                knightColumn = newColumn;
-            }
-        }
+    // Reset the table for the second lock.
+    setupHashTable();
 
-        if (gameOver) {
+    showTable();
+
+    cout << "\nQuadratic probing uses this formula:\n";
+    cout << "(hash index + i * i) % 11\n";
+
+    cout << "\nCHALLENGE 3: FIND THE STARTING INDEX\n";
+
+    cout << "The Royal Key still has key 37.\n";
+    cout << "Calculate: 37 % 11\n";
+
+    if (!askForIndex(
+        "Which index should we check first?",
+        4,
+        "Calculate the remainder of 37 divided by 11."
+    )) {
+        return false;
+    }
+
+    score += 5;
+
+    cout << "\nCorrect! We begin at index 4.\n";
+
+    // Quadratic probing checks positions using i * i.
+    int hashIndex = hashFunction(37);
+    int quadraticIndex = hashIndex;
+    int i = 0;
+
+    while (hashTable[quadraticIndex].occupied && i < 11) {
+        cout << "\nIndex [" << quadraticIndex << "] is occupied by "
+             << hashTable[quadraticIndex].key << ": "
+             << hashTable[quadraticIndex].value << ".\n";
+
+        i++;
+
+        int nextIndex = (hashIndex + i * i) % 11;
+
+        cout << "Using quadratic probing:\n";
+        cout << "(" << hashIndex << " + " << i
+             << " * " << i << ") % 11\n";
+
+        if (!askForIndex(
+            "Which index should we check next?",
+            nextIndex,
+            "Square the attempt number, add it to the original hash index, and take the remainder."
+        )) {
             return false;
         }
 
-        return escaped;
+        quadraticIndex = nextIndex;
+    }
+
+    if (i == 11 && hashTable[quadraticIndex].occupied) {
+        cout << "No empty slot was found.\n";
+        return false;
+    }
+
+    cout << "\nIndex [" << quadraticIndex << "] is EMPTY!\n";
+    cout << "The Royal Key can be inserted here.\n";
+
+    // Insert the key at the quadratic probing position.
+    hashTable[quadraticIndex].key = 37;
+    hashTable[quadraticIndex].value = "Royal Key";
+    hashTable[quadraticIndex].occupied = true;
+
+    score += 10;
+
+    cout << "\nThe Royal Key was inserted using QUADRATIC PROBING!\n";
+
+    showTable();
+
+    // Search using quadratic probing.
+    cout << "\nCHALLENGE 4: SEARCH USING QUADRATIC PROBING\n";
+
+    cout << "Now search for key 37 using the quadratic formula.\n";
+    cout << "The search starts at the original hash index.\n";
+
+    if (!askForIndex(
+        "Which index should we check first?",
+        4,
+        "Calculate 37 % 11."
+    )) {
+        return false;
+    }
+
+    cout << "\nQUADRATIC SEARCH VISUALIZATION\n";
+
+    quadraticIndex = hashIndex;
+    i = 0;
+    found = false;
+
+    while (i < 11 && !found) {
+        cout << "Checking index [" << quadraticIndex << "]: ";
+
+        if (!hashTable[quadraticIndex].occupied) {
+            cout << "EMPTY. Search stops.\n";
+            break;
+        }
+
+        cout << hashTable[quadraticIndex].key << ": "
+             << hashTable[quadraticIndex].value << "\n";
+
+        if (hashTable[quadraticIndex].key == 37) {
+            found = true;
+            cout << "MATCH! The Royal Key was found.\n";
+        } else {
+            i++;
+            quadraticIndex = (hashIndex + i * i) % 11;
+            cout << "Not the correct key. Calculate the next quadratic position.\n";
+        }
+    }
+
+    if (!found) {
+        cout << "The Royal Key could not be found.\n";
+        return false;
+    }
+    score += 10;
+
+
+
+//Exit: yayyyy we are done!
+    cout << "THE GUARDIAN HAS BEEN DEFEATED!\n";
+
+    cout << "\nBoth locks have been successfully opened.\n";
+    cout << "You found the Royal Key and unlocked the gate!\n";
+
+    cout << "\nLEVEL 3 COMPLETE!\n";
+
+    cout << "\nYour score: " << score << "\n";
+
+    return true;
     }
