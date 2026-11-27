@@ -1,9 +1,16 @@
+
 #include <iostream>
 #include "../game.h"
+#include <string>
+#include <cctype>
+
 using namespace std;
 
-// LEVEL 5: GRAPH AND DIJKSTRA'S ALGORITHM
-bool Game::playGraph(){
+// ==========================================
+// TERMINAL VERSION: LEVEL 5 - THE CURSED FOREST
+// ==========================================
+
+bool Game::playGraph() {
     cout << "\nLEVEL 5: THE CURSED FOREST\n";
     cout << "DATA STRUCTURE: GRAPH\n\n";
 
@@ -19,6 +26,7 @@ bool Game::playGraph(){
     cout << "    \\                         /\n";
     cout << "     ----------- 5 ----------\n";
     cout << "          B to D: 5\n\n";
+
     cout << "Road costs:\n";
     cout << "A to B: 2\n";
     cout << "A to C: 5\n";
@@ -43,6 +51,7 @@ bool Game::playGraph(){
 
     int distance[4];
     bool visited[4];
+
     for (int i = 0; i < 4; i++) {
         distance[i] = 9999;
         visited[i] = false;
@@ -54,7 +63,6 @@ bool Game::playGraph(){
     cout << "A = 0, B = infinity, C = infinity, D = infinity\n\n";
 
     for (int step = 0; step < 4 && !gameOver; step++) {
-
         int nearest = -1;
 
         for (int i = 0; i < 4; i++) {
@@ -74,6 +82,7 @@ bool Game::playGraph(){
             } else {
                 cout << distance[i];
             }
+
             if (visited[i]) {
                 cout << " (visited)";
             } else {
@@ -91,7 +100,7 @@ bool Game::playGraph(){
 
         if (askForHelp(choice)) {
             if (gameOver) return false;
-            step= step-1;
+            step--;
             continue;
         }
 
@@ -109,16 +118,19 @@ bool Game::playGraph(){
 
             loseLife();
             if (gameOver) return false;
+
             cout << "Try again: ";
             cin >> choice;
 
             if (choice >= 'a' && choice <= 'z') {
                 choice = choice - 32;
             }
+
             if (askForHelp(choice)) {
                 if (gameOver) return false;
                 cout << "Try again: ";
                 cin >> choice;
+
                 if (choice >= 'a' && choice <= 'z') {
                     choice = choice - 32;
                 }
@@ -135,26 +147,29 @@ bool Game::playGraph(){
 
         cout << "Location " << choice << " is now visited.\n";
 
-        // check neighbor and update distances
         for (int next = 0; next < 4 && !gameOver; next++) {
             if (graph[nearest][next] > 0 && !visited[next]) {
-                int newDistance = distance[nearest] + graph[nearest][next];
+                int newDistance =
+                    distance[nearest] + graph[nearest][next];
+
                 cout << "\nChecking edge ";
                 cout << choice << " to " << char('A' + next) << ".\n";
 
                 cout << "Current distance to ";
                 cout << char('A' + next) << ": ";
+
                 if (distance[next] == 9999) {
-                    cout << "infinity\n";} else {
+                    cout << "infinity\n";
+                } else {
                     cout << distance[next] << "\n";
                 }
+
                 cout << "Distance through " << choice << ": ";
                 cout << distance[nearest] << " + ";
                 cout << graph[nearest][next] << " = ";
                 cout << newDistance << "\n";
 
                 if (newDistance < distance[next]) {
-
                     cout << "A shorter route exists!\n";
                     cout << "Enter 1 to update the distance or 2 to keep it: ";
 
@@ -175,6 +190,7 @@ bool Game::playGraph(){
                     }
 
                     if (gameOver) return false;
+
                     distance[next] = newDistance;
 
                     cout << "Distance to " << char('A' + next);
@@ -206,4 +222,217 @@ bool Game::playGraph(){
 
     score += 10;
     return true;
+}
+
+
+// ==========================================
+// BROWSER VERSION: LEVEL 5 - THE CURSED FOREST
+// ==========================================
+
+void Game::startBrowserLevel5() {
+    level = 5;
+
+    int connections[4][4] = {
+        {0, 2, 5, 0},
+        {2, 0, 1, 5},
+        {5, 1, 0, 2},
+        {0, 5, 2, 0}
+    };
+
+    for (int r = 0; r < 4; r++) {
+        for (int c = 0; c < 4; c++) {
+            graph[r][c] = connections[r][c];
+        }
+
+        distances[r] = 9999;
+        visited[r] = false;
+    }
+
+    distances[0] = 0;
+
+    graphStep = 0;
+    graphNearest = 0;
+    graphNeighbor = 0;
+    graphNewDistance = 0;
+
+    browserStep = 0;
+    browserAttempts = 0;
+
+    setBrowserMessage(
+        "LEVEL 5: THE CURSED FOREST",
+        "The knight must find the shortest path through a forest. "
+        "The paths form a weighted graph.\n\n"
+        "QUICK LESSON: Dijkstra's algorithm finds shortest paths. "
+        "It repeatedly chooses the unvisited vertex with the "
+        "smallest known distance and updates its neighbors.",
+        "Which vertex has the smallest distance at the beginning?",
+        "challenge"
+    );
+}
+
+void Game::inputBrowserLevel5(const string& input) {
+    string answer = input;
+
+    for (int i = 0; i < (int)answer.length(); i++) {
+        answer[i] = (char)toupper((unsigned char)answer[i]);
+    }
+
+    // SELECT THE NEAREST VERTEX
+    if (browserStep == 0 || browserStep == 2) {
+        int nearest = -1;
+        int smallest = 9999;
+
+        for (int i = 0; i < 4; i++) {
+            if (!visited[i] && distances[i] < smallest) {
+                smallest = distances[i];
+                nearest = i;
+            }
+        }
+
+        if (nearest == -1) {
+            score += 10;
+
+            setBrowserMessage(
+                "FOREST COMPLETED!",
+                "Dijkstra's algorithm has visited every vertex. "
+                "The shortest distance from A to D is 5, "
+                "using A -> B -> C -> D.",
+                "Continue to the castle.",
+                "continue"
+            );
+
+            completeBrowserLevel();
+            return;
+        }
+
+        char expected = (char)('A' + nearest);
+
+        if (answer.size() == 1 && answer[0] == expected) {
+            graphNearest = nearest;
+            visited[nearest] = true;
+            score += 2;
+
+            graphNeighbor = 0;
+            browserStep = 1;
+
+            setBrowserMessage(
+                "Correct vertex!",
+                string("Vertex ") + expected +
+                " has the smallest unvisited distance: " +
+                to_string(distances[nearest]) + ".",
+                "Check its neighboring vertices.",
+                "continue"
+            );
+
+            return;
+        }
+
+        setBrowserMessage(
+            "Incorrect vertex",
+            "Choose the unvisited vertex with the smallest "
+            "known distance.",
+            "Try again.",
+            "challenge"
+        );
+
+        return;
+    }
+
+    // CHECK NEIGHBORS
+    if (browserStep == 1) {
+        while (graphNeighbor < 4 &&
+               (graph[graphNearest][graphNeighbor] == 0 ||
+                visited[graphNeighbor])) {
+            graphNeighbor++;
+        }
+
+        if (graphNeighbor >= 4) {
+            graphStep++;
+
+            if (graphStep >= 4) {
+                score += 10;
+
+                setBrowserMessage(
+                    "FOREST COMPLETED!",
+                    "The shortest path from A to D is 5: "
+                    "A -> B -> C -> D.",
+                    "Continue to the castle.",
+                    "continue"
+                );
+
+                completeBrowserLevel();
+                return;
+            }
+
+            browserStep = 2;
+
+            setBrowserMessage(
+                "Next vertex",
+                "Now choose the unvisited vertex with the "
+                "smallest distance.",
+                "Enter A, B, C, or D.",
+                "challenge"
+            );
+
+            return;
+        }
+
+        int newDistance =
+            distances[graphNearest] + graph[graphNearest][graphNeighbor];
+
+        if (newDistance < distances[graphNeighbor]) {
+            graphNewDistance = newDistance;
+            browserStep = 3;
+
+            setBrowserMessage(
+                "DISTANCE UPDATE",
+                "A shorter path to vertex " +
+                string(1, (char)('A' + graphNeighbor)) +
+                " has been found. The new distance is " +
+                to_string(newDistance) + ".",
+                "Enter 1 to update the distance or 2 to keep the old one.",
+                "challenge"
+            );
+        } else {
+            graphNeighbor++;
+
+            setBrowserMessage(
+                "No update needed",
+                "The current distance is already shorter.",
+                "Continue to the next neighbor.",
+                "continue"
+            );
+        }
+
+        return;
+    }
+
+    // CONFIRM DISTANCE UPDATE
+    if (browserStep == 3) {
+        if (answer == "1") {
+            distances[graphNeighbor] = graphNewDistance;
+            score += 1;
+
+            graphNeighbor++;
+            browserStep = 1;
+
+            setBrowserMessage(
+                "Distance updated!",
+                "The shorter distance has been stored.",
+                "Continue checking neighboring vertices.",
+                "continue"
+            );
+        } else {
+            loseLife();
+
+            if (gameOver) return;
+
+            setBrowserMessage(
+                "Distance update needed",
+                "The new distance is shorter, so you must update it.",
+                "Enter 1 to update the distance.",
+                "challenge"
+            );
+        }
+    }
 }

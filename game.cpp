@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include "game.h"
 
@@ -8,10 +9,16 @@ Game::Game() {
     score = 0;
     level = 1;
     gameOver = false;
-    knightRow = 1;
-    knightColumn = 1;
+    gameComplete = false;
 
-    // "#" means wall "." means open path, E means exit.
+    browserStep = 0;
+    browserAttempts = 0;
+    browserChoice = 0;
+    browserWaiting = false;
+    browserHintUsed = false;
+
+    knightRow = 3;
+    knightColumn = 1;
 
     const char* rows[7] = {
         "#########",
@@ -23,7 +30,6 @@ Game::Game() {
         "#########"
     };
 
-
     for (int r = 0; r < 7; r++) {
         for (int c = 0; c < 9; c++) {
             maze[r][c] = rows[r][c];
@@ -31,343 +37,382 @@ Game::Game() {
     }
 
     maze[5][7] = 'E';
+
+    for (int i = 0; i < 8; i++) {
+        riverNodes[i] = nullptr;
+    }
+
+    treeRoot = nullptr;
+    treeCurrent = nullptr;
+
     setupHashTable();
 }
-void Game::showStatus() {
-    cout << "\n-----------------------------\n";
-    cout << "Level: " << level << " / 6\n";
-    cout << "Lives: " << lives << "\n";
-    cout << "Score: " << score << "\n";
-    cout << "-----------------------------\n";
+
+Game::~Game() {
+    if (riverNodes[0] != nullptr) {
+        // Reconnect the nodes so the entire list can be deleted.
+        for (int i = 0; i < 7; i++) {
+            if (riverNodes[i] != nullptr &&
+                riverNodes[i + 1] != nullptr) {
+                riverNodes[i]->next = riverNodes[i + 1];
+                }
+        }
+
+        riverNodes[7]->next = nullptr;
+
+        deleteList(riverNodes[0]);
+    }
+
+    deleteTree(treeRoot);
 }
 
-void Game::giveHint() {
-    cout << "\nROYAL GUIDE: ";
+void Game::setBrowserMessage(
+    const string& title,
+    const string& message,
+    const string& prompt,
+    const string& mode
+) {
+    messageTitle = title;
+    messageText = message;
+    promptText = prompt;
+    inputMode = mode;
+}
+
+void Game::startBrowserGame() {
+    lives = 3;
+    score = 0;
+    level = 1;
+    gameOver = false;
+    gameComplete = false;
+
+    browserStep = 0;
+    browserAttempts = 0;
+    browserWaiting = false;
+    browserHintUsed = false;
+
+    startBrowserLevel1();
+}
+
+void Game::submitBrowserInput(const string& input) {
+    if (gameOver || gameComplete) {
+        return;
+    }
+
+    if (input == "" || input == " ") {
+        setBrowserMessage(
+            "Input required",
+            "Enter an answer before submitting.",
+            promptText,
+            inputMode
+        );
+        return;
+    }
+
+    if (input == "Q" || input == "q") {
+        gameOver = true;
+
+        setBrowserMessage(
+            "Quest ended",
+            "You chose to leave the quest.",
+            "",
+            "none"
+        );
+        return;
+    }
 
     if (level == 1) {
-        cout << "A 2D array uses rows and columns. ";
-        cout << "Moving left or right changes the column.\n";
+        inputBrowserLevel1(input);
     } else if (level == 2) {
-        cout << "A stack follows LIFO: Last In, First Out. ";
-        cout << "Only the top item can be removed.\n";
+        inputBrowserLevel2(input);
     } else if (level == 3) {
-        cout << "A hash function turns a key into an array index. ";
-        cout << "Search for an item using its key.\n";
+        inputBrowserLevel3(input);
     } else if (level == 4) {
-        cout << "Each linked-list node points to the next node. ";
-        cout << "Follow the next pointer.\n";
+        inputBrowserLevel4(input);
     } else if (level == 5) {
-        cout << "A graph has vertices and weighted edges. ";
-        cout << "Add the costs of every edge in a route.\n";
+        inputBrowserLevel5(input);
     } else if (level == 6) {
-        cout << "In a binary search tree, smaller values go left ";
-        cout << "and larger values go right.\n";
+        inputBrowserLevel6(input);
+    }
+}
+
+void Game::requestBrowserHint() {
+    if (gameOver || gameComplete) {
+        return;
+    }
+
+    browserHintUsed = true;
+
+    if (level == 1) {
+        setBrowserMessage(
+            "ROYAL GUIDE",
+            "A two-dimensional array uses rows and columns. "
+            "The first index identifies the row. "
+            "The second index identifies the column.",
+            promptText,
+            inputMode
+        );
+    } else if (level == 2) {
+        setBrowserMessage(
+            "ROYAL GUIDE",
+            "A stack follows LIFO: Last In, First Out. "
+            "The top item is the only item that can be removed.",
+            promptText,
+            inputMode
+        );
+    } else if (level == 3) {
+        setBrowserMessage(
+            "ROYAL GUIDE",
+            "A hash function calculates an array index. "
+            "Linear probing checks the next slot. "
+            "Quadratic probing uses squared increments.",
+            promptText,
+            inputMode
+        );
+    } else if (level == 4) {
+        setBrowserMessage(
+            "ROYAL GUIDE",
+            "Each linked-list node contains data and a next pointer. "
+            "A NULL next pointer means the chain stops.",
+            promptText,
+            inputMode
+        );
+    } else if (level == 5) {
+        setBrowserMessage(
+            "ROYAL GUIDE",
+            "Dijkstra's algorithm chooses the unvisited vertex "
+            "with the smallest known distance.",
+            promptText,
+            inputMode
+        );
+    } else if (level == 6) {
+        setBrowserMessage(
+            "ROYAL GUIDE",
+            "A binary search tree places smaller values on the left "
+            "and larger values on the right.",
+            promptText,
+            inputMode
+        );
     }
 
     if (score >= 2) {
         score -= 2;
-        cout << "The hint costs 2 points.\n";
+        messageText += " This hint costs 2 points.";
     } else {
-        cout << "This hint is free because you have fewer than 2 points.\n";
+        messageText += " This hint is free.";
     }
 }
 
-bool Game::askForHelp(char choice) {
-    if (choice == 'H' || choice == 'h') {
-        giveHint();
-        return true;
+void Game::completeBrowserLevel() {
+    level++;
+
+    if (level > 6) {
+        gameComplete = true;
+
+        setBrowserMessage(
+            "QUEST COMPLETE!",
+            "You found the princess and saved the kingdom! "
+            "Your final score is " + to_string(score) + ".",
+            "",
+            "none"
+        );
+        return;
     }
 
-    if (choice == 'Q' || choice == 'q') {
-        gameOver = true;
-        cout << "\nYou chose to leave the quest.\n";
-        return true;
+    if (level == 2) {
+        startBrowserLevel2();
+    } else if (level == 3) {
+        startBrowserLevel3();
+    } else if (level == 4) {
+        startBrowserLevel4();
+    } else if (level == 5) {
+        startBrowserLevel5();
+    } else if (level == 6) {
+        startBrowserLevel6();
     }
-
-    return false;
 }
+
+int Game::getLives() { return lives; }
+int Game::getScore() { return score; }
+int Game::getLevel() { return level; }
+
+int Game::getKnightRow() { return knightRow; }
+int Game::getKnightColumn() { return knightColumn; }
+
+char Game::getMazeTile(int row, int column) {
+    if (row < 0 || row >= 7 || column < 0 || column >= 9) {
+        return '#';
+    }
+
+    return maze[row][column];
+}
+
+char Game::getTowerTile(int row, int column) {
+    if (row < 0 || row >= 7 || column < 0 || column >= 15) {
+        return '#';
+    }
+
+    return tower[row][column];
+}
+
+int Game::getStackTop() { return top; }
+
+int Game::getStackItem(int index) {
+    if (index < 0 || index > top) {
+        return 0;
+    }
+
+    return items[index];
+}
+
+int Game::getHashKey(int index) {
+    if (index < 0 || index >= 11) {
+        return 0;
+    }
+
+    return hashTable[index].key;
+}
+
+string Game::getHashValue(int index) {
+    if (index < 0 || index >= 11 || !hashTable[index].occupied) {
+        return "EMPTY";
+    }
+
+    return hashTable[index].value;
+}
+
+bool Game::getHashOccupied(int index) {
+    if (index < 0 || index >= 11) {
+        return false;
+    }
+
+    return hashTable[index].occupied;
+}
+
+int Game::getRiverStone(int index) {
+    if (index < 0 || index >= 8 || riverNodes[index] == nullptr) {
+        return -1;
+    }
+
+    return riverNodes[index]->data;
+}
+
+bool Game::getRiverConnection(int index) {
+    if (index < 0 || index >= 7) {
+        return false;
+    }
+
+    return riverNodes[index]->next == riverNodes[index + 1];
+}
+
+int Game::getRiverCurrent() {
+    if (riverCurrent == nullptr) {
+        return -1;
+    }
+
+    return riverCurrent->data;
+}
+
+int Game::getDistance(int index) {
+    if (index < 0 || index >= 4) {
+        return -1;
+    }
+
+    return distances[index];
+}
+
+bool Game::getVisited(int index) {
+    if (index < 0 || index >= 4) {
+        return false;
+    }
+
+    return visited[index];
+}
+
+int Game::getTreeRoom() {
+    return treeCurrent == nullptr ? -1 : treeCurrent->data;
+}
+
+int Game::getTreeKnightRoom() {
+    return getTreeRoom();
+}
+
+string Game::getMessageTitle() { return messageTitle; }
+string Game::getMessageText() { return messageText; }
+string Game::getPromptText() { return promptText; }
+string Game::getCodeText() { return codeText; }
+string Game::getInputMode() { return inputMode; }
+
+bool Game::isGameOver() { return gameOver; }
+bool Game::isGameComplete() { return gameComplete; }
+
 
 bool Game::loseLife() {
     lives--;
 
-    cout << "\nYou lost a life!\n";
-    cout << "Lives remaining: " << lives << "\n";
-
     if (lives <= 0) {
-        cout << "You ran out of lives. Try this level again!\n";
-        lives = 3;
-
-        knightRow = 1;
-        knightColumn = 1;
-
+        lives = 0;
+        gameOver = true;
+        setBrowserMessage(
+            "GAME OVER",
+            "The knight ran out of lives.",
+            "Restart the game to try again.",
+            "gameover"
+        );
         return true;
     }
 
     return false;
 }
-
-void Game::play() {
-    while (level <= 6 && !gameOver) {
-        showStatus();
-
-        bool completed = false;
-
-        if (level == 1) {
-            completed = playMaze();
-        } else if (level == 2) {
-            completed = playStack();
-        } else if (level == 3) {
-            completed = playHashMap();
-        } else if (level == 4) {
-            completed = playLinkedList();
-        } else if (level == 5) {
-            completed = playGraph();
-        } else if (level == 6) {
-            completed = playTree();
-        }
-
-        if (gameOver) {
-        }
-
-        if (completed) {
-            score += 10;
-
-            cout << "\nLevel complete! You earned 10 points.\n";
-            level++;
-        }
-    }
-    if (level > 6 && !gameOver) {
-        cout << "           QUEST COMPLETE!\n";
-        cout << "You found the princess and saved the kingdom!\n";
-        cout << "Final score: " << score << "\n";
-    }
+int Game::getTowerKnightRow() {
+    return towerKnightRow;
 }
-void Game::playTestLevel(int selectedLevel) {
-    bool completed = false;
+int Game::getTowerKnightColumn() {
+    return towerKnightColumn;
+}
+void Game::startBrowserLevel(int selectedLevel) {
+
+    lives = 3;
+    score = 0;
+    level = selectedLevel;
+
     gameOver = false;
-    cout << "\nTEST MODE: Starting Level "
-         << selectedLevel << "\n";
-    if (selectedLevel == 1) {
-        completed = playMaze();
-    } else if (selectedLevel == 2) {
-        completed = playStack();
-    } else if (selectedLevel == 3) {
-        completed = playHashMap();
-    } else if (selectedLevel == 4) {
-        completed = playLinkedList();
-    } else if (selectedLevel == 5) {
-        completed = playGraph();
-    } else if (selectedLevel == 6) {
-        completed = playTree();
-    } else {
-        cout << "Invalid level number.\n";
-        return;
-    }
-    if (completed) {
-        cout << "\nTEST RESULT: Level completed!\n";
-    } else {
-        cout << "\nTEST RESULT: Level ended without completion.\n";
-    }
-}
+    gameComplete = false;
 
+    browserStep = 0;
+    browserAttempts = 0;
+    browserChoice = 0;
+    browserWaiting = false;
+    browserHintUsed = false;
 
+    switch (selectedLevel) {
 
+        case 1:
+            startBrowserLevel1();
+            break;
 
+        case 2:
+            startBrowserLevel2();
+            break;
 
+        case 3:
+            startBrowserLevel3();
+            break;
 
+        case 4:
+            startBrowserLevel4();
+            break;
 
+        case 5:
+            startBrowserLevel5();
+            break;
 
+        case 6:
+            startBrowserLevel6();
+            break;
 
-
-
-
-
-
-
-// LEVEL 6: BINARY SEARCH TREE
-Game::TreeNode* Game::insertTree(TreeNode* root, int value) {
-    if (root == 0) {
-        TreeNode* newNode = new TreeNode;
-        newNode->data = value;
-        newNode->left = 0;
-        newNode->right = 0;
-        return newNode;
-    }
-
-    if (value < root->data) {
-        root->left = insertTree(root->left, value);
-    } else if (value > root->data) {
-        root->right = insertTree(root->right, value);
-    }
-
-    return root;
-}
-
-bool Game::searchTree(TreeNode* root, int target, int& comparisons){
-    if (root == 0) {
-        return false;
-    }
-
-    comparisons++;
-    cout << "Compare target " << target;
-    cout << " with node " << root->data << ".";
-
-    if (root->data == target) {
-        return true;
-    }
-
-    if (target < root->data) {
-        cout << "Target is smaller. Go LEFT.";
-        return searchTree(root->left, target, comparisons);
-    }
-
-    cout << "Target is larger. Go RIGHT.\n";
-    return searchTree(root->right, target, comparisons);
-}
-
-void Game::deleteTree(TreeNode* root) {
-    if (root == 0) {
-        return;
-    }
-
-    deleteTree(root->left);
-    deleteTree(root->right);
-    delete root;
-}
-
-bool Game::playTree() {
-    cout << "Level 6: The Final Castle\n";
-    cout << "The princess is locked in room 60!\n";
-    cout << "The castle is organized as a binary search tree.\n";
-    cout << "Smaller values are on the LEFT.\n";
-    cout << "Larger values are on the RIGHT.\n";
-    cout << "Use the tree to find the shortest search path!\n\n";
-
-    TreeNode* root = 0;
-
-    root = insertTree(root, 50);
-    root = insertTree(root, 30);
-    root = insertTree(root, 70);
-    root = insertTree(root, 20);
-    root = insertTree(root, 40);
-    root = insertTree(root, 60);
-    root = insertTree(root, 80);
-
-    cout << "              [50]\n";
-    cout << "             /    \\\n";
-    cout << "          [30]    [70]\n";
-    cout << "          /  \\    /  \\\n";
-    cout << "       [20] [40][60] [80]\n\n";
-
-    cout << "Your knight starts at room 50.\n";
-    cout << "Your goal is room 60.\n";
-    cout << "Each correct hallway earns 5 points.\n";
-    cout << "Wrong hallways cost one life.\n\n";
-
-    TreeNode* current = root;
-    bool rescued = false;
-    int comparisons = 0;
-
-    while (!gameOver && !rescued) {
-        cout << "CURRENT ROOM: " << current->data << "\n";
-        cout << "TARGET ROOM: 60\n";
-
-        comparisons++;
-
-        if (current->data == 60) {
-            rescued = true;
-        } else {
-            cout << "Compare 60 with " << current->data << ".\n";
-
-            if (60 < current->data) {
-                cout << "60 is smaller. The correct path is LEFT.\n";
-            } else {
-                cout << "60 is larger. The correct path is RIGHT.\n";
-            }
-
-            cout << "\nChoose your move:\n";
-            cout << "1. Go LEFT\n";
-            cout << "2. Go RIGHT\n";
-            cout << "H. Get a hint\n";
-            cout << "Q. Quit level\n";
-            cout << "Choice: ";
-
-            char choice;
-            cin >> choice;
-
-            if (choice == 'H' || choice == 'h') {
-                askForHelp(choice);
-
-                if (!gameOver) {
-                    cout << "Hint: Compare the target, 60, with ";
-                    cout << current->data << ".\n";
-
-                    if (60 < current->data) {
-                        cout << "Choose LEFT because 60 is smaller.\n";
-                    } else {
-                        cout << "Choose RIGHT because 60 is larger.\n";
-                    }
-                }
-            } else if (choice == 'Q' || choice == 'q') {
-                askForHelp(choice);
-                deleteTree(root);
-                return false;
-            } else if (choice == '1') {
-                if (60 < current->data && current->left != 0) {
-                    current = current->left;
-                    score += 5;
-                    cout << "Correct! You entered the left room.\n";
-                } else {
-                    cout << "Wrong hallway! You lost one life.\n";
-                    loseLife();
-                }
-            } else if (choice == '2') {
-                if (60 > current->data && current->right != nullptr) {
-                    current = current->right;
-                    score += 5;
-                    cout << "Correct! You entered the right room.\n";
-                } else {
-                    cout << "Wrong hallway! You lost one life.\n";
-                    loseLife();
-                }
-            }
-
-        }
-    }
-    if (gameOver) {
-        deleteTree(root);
-        return false;
-    }
-    if (rescued) {
-        cout << "\nTHE PRINCESS IS FREE! YIPEEE!!!\n";
-        cout << "You followed the path: 50 -> 70 -> 60\n";
-        cout << "Nodes visited: " << comparisons << "\n";
-        cout << "You earned 20 bonus points!\n";
-        score += 20;
-    }
-    deleteTree(root);
-    return rescued;
-}
-Game::ListNode* Game::createList() {
-    ListNode* head = new ListNode;
-    head->data = 2;
-
-    head->next = new ListNode;
-    head->next->data = 4;
-
-    head->next->next = new ListNode;
-    head->next->next->data = 1;
-
-    head->next->next->next = new ListNode;
-    head->next->next->next->data = 5;
-    head->next->next->next->next = nullptr;
-
-    return head;
-}
-void Game::deleteList(ListNode* head) {
-    while (head != nullptr) {
-        ListNode* nextNode = head->next;
-        delete head;
-        head = nextNode;
+        default:
+            level = 1;
+            startBrowserLevel1();
+            break;
     }
 }

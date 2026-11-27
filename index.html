@@ -8,7 +8,56 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="quest-not-started">
+
+<!-- INTRO SCREEN -->
+<div id="intro-screen">
+    <div class="intro-content">
+
+        <h1>THE KNIGHT'S QUEST</h1>
+        <div class="intro-divider"></div>
+
+        <div class="intro-castle">
+            <div class="intro-sky">
+                <div class="intro-moon"></div>
+                <div class="intro-mountain mountain-left"></div>
+                <div class="intro-mountain mountain-right"></div>
+
+                <div class="intro-castle-building">
+                    <div class="intro-tower"></div>
+                    <div class="intro-main-tower">
+                        <div class="intro-castle-door"></div>
+                    </div>
+                    <div class="intro-tower"></div>
+                </div>
+
+                <div class="intro-knight">♞</div>
+            </div>
+        </div>
+
+        <h2>A Kingdom in Danger</h2>
+
+        <p class="intro-story">
+            The princess has been captured and trapped inside
+            a distant castle. To rescue her, you must travel
+            through six dangerous challenges.
+
+            Master the ancient powers of data structures,
+            overcome each obstacle, and prove yourself
+            worthy of becoming the kingdom's hero.
+        </p>
+
+        <button id="intro-start-button" type="button" disabled>
+            LOADING GAME...
+        </button>
+
+        <p id="intro-loading">Preparing your adventure...</p>
+
+    </div>
+</div>
+
+
+<!-- MAIN GAME -->
 <div class="game-container">
 
     <header class="game-header">
@@ -21,6 +70,8 @@
     </header>
 
     <main>
+
+        <!-- PLAYER STATUS -->
         <section class="status-bar">
             <div class="status-item">
                 <span class="status-label">LEVEL</span>
@@ -33,33 +84,347 @@
             </div>
 
             <div class="status-item">
-                <span class="status-label">QUEST</span>
-                <span id="quest-status">In Progress</span>
+                <span class="status-label">LIVES</span>
+                <span id="lives">3</span>
             </div>
         </section>
 
+
         <section class="game-panel">
+
             <div class="panel-heading">
-                <span class="panel-icon">♜</span>
+                <div class="panel-icon">♞</div>
                 <div>
                     <h2 id="level-title">The Broken Maze</h2>
                     <p id="data-structure">2D Array</p>
                 </div>
             </div>
 
+
+            <!-- LEVEL 1: BROKEN MAZE -->
             <div id="game-screen" class="game-screen">
-                <p class="system-message">
-                    Welcome, brave knight!
-                </p>
-                <p>
-                    Your journey begins at the castle entrance.
-                    Solve each challenge to reach the princess.
-                </p>
-                <p class="prompt">
-                    Select Start Quest when you are ready.
-                </p>
+
+                <div class="game-world">
+                    <div class="world-top">
+                        <span class="world-label">THE KINGDOM</span>
+                        <span class="world-location">
+                            Level 1: The Broken Maze
+                        </span>
+                    </div>
+
+                    <div class="landscape">
+                        <div class="cloud cloud-one"></div>
+                        <div class="cloud cloud-two"></div>
+                        <div class="mountain mountain-one"></div>
+                        <div class="mountain mountain-two"></div>
+
+                        <div class="castle-background">
+                            <div class="castle-tower tower-left">
+                                <div class="castle-roof"></div>
+                            </div>
+
+                            <div class="castle-building">
+                                <div class="castle-roof"></div>
+                                <div class="castle-window"></div>
+                                <div class="castle-door"></div>
+                            </div>
+
+                            <div class="castle-tower tower-right">
+                                <div class="castle-roof"></div>
+                            </div>
+                        </div>
+
+                        <div class="maze">
+                            <div class="maze-row">
+                                <div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div>
+                            </div>
+                            <div class="maze-row">
+                                <div class="tile wall"></div><div class="tile floor"></div><div class="tile floor"></div><div class="tile treasure">$</div><div class="tile floor"></div><div class="tile floor"></div><div class="tile floor"></div><div class="tile floor"></div><div class="tile wall"></div>
+                            </div>
+                            <div class="maze-row">
+                                <div class="tile wall"></div><div class="tile floor"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile floor"></div><div class="tile floor"></div><div class="tile floor"></div><div class="tile wall"></div>
+                            </div>
+                            <div class="maze-row">
+                                <div class="tile wall"></div><div class="tile knight-tile">♞</div><div class="tile floor"></div><div class="tile floor"></div><div class="tile wall"></div><div class="tile floor"></div><div class="tile treasure">$</div><div class="tile floor"></div><div class="tile wall"></div>
+                            </div>
+                            <div class="maze-row">
+                                <div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile floor"></div><div class="tile wall"></div><div class="tile floor"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div>
+                            </div>
+                            <div class="maze-row">
+                                <div class="tile wall"></div><div class="tile floor"></div><div class="tile floor"></div><div class="tile floor"></div><div class="tile hazard">!</div><div class="tile floor"></div><div class="tile floor"></div><div class="tile exit">E</div><div class="tile wall"></div>
+                            </div>
+                            <div class="maze-row">
+                                <div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div><div class="tile wall"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-message"></div>
             </div>
 
+
+            <!-- LEVEL 2: TOWER OF TRIALS -->
+            <div id="tower-environment" style="display: none;">
+
+                <div class="world-top">
+                    <span class="world-label">THE KINGDOM</span>
+                    <span class="world-location">Level 2: Tower of Trials</span>
+                </div>
+
+                <div class="tower-scene">
+
+                    <h2 class="tower-heading">THE COLLAPSING TOWER</h2>
+
+                    <p class="tower-description">
+                        Navigate the tower, collect items, and find the Royal Key.
+                    </p>
+
+                    <div class="tower-map-container">
+
+                        <div class="tower-map-heading">
+                            <span>TOP FLOOR</span>
+                            <span>15 ROOMS ACROSS</span>
+                        </div>
+
+                        <div id="tower-map" class="tower-map"></div>
+
+                        <div class="tower-map-legend">
+                            <span><b class="legend-knight">♞</b> Knight</span>
+                            <span><b class="legend-shield">S</b> Shield</span>
+                            <span><b class="legend-potion">P</b> Potion</span>
+                            <span><b class="legend-guard">G</b> Guard</span>
+                            <span><b class="legend-key">R</b> Royal Key</span>
+                            <span><b class="legend-exit">E</b> Exit</span>
+                        </div>
+
+                    </div>
+
+                    <div class="stack-display">
+                        <h3>YOUR STACK</h3>
+
+                        <div class="stack-container">
+                            <div class="stack-top-label">TOP</div>
+                            <div class="stack-item royal-key">Royal Key</div>
+                            <div class="stack-item potion">Potion</div>
+                            <div class="stack-item shield">Shield</div>
+                            <div class="stack-bottom-label">BOTTOM</div>
+                        </div>
+
+                        <p class="stack-rule">LAST IN, FIRST OUT</p>
+                    </div>
+
+                </div>
+
+                <div class="game-message"></div>
+
+            </div>
+
+
+
+            <!-- LEVEL 3: THE LOCKED GATE -->
+            <div id="lock-environment" style="display: none;">
+
+                <div class="world-top">
+                    <span class="world-label">THE KINGDOM</span>
+                    <span class="world-location">Level 3: The Locked Gate</span>
+                </div>
+
+                <div class="lock-scene">
+
+                    <div class="number-lock">
+
+                        <div class="lock-shackle"></div>
+
+                        <div class="lock-body">
+
+                            <div class="lock-label">THE ROYAL GATE</div>
+
+                            <div class="gate-keyhole">
+                                <div class="keyhole"></div>
+                            </div>
+
+                            <p class="lock-subtitle">HASH TABLE ACCESS</p>
+
+                            <div class="lock-dial">
+
+                                <div class="lock-number n0">0</div>
+                                <div class="lock-number n1">1</div>
+                                <div class="lock-number n2">2</div>
+                                <div class="lock-number n3">3</div>
+                                <div class="lock-number n4 active">4</div>
+                                <div class="lock-number n5">5</div>
+                                <div class="lock-number n6">6</div>
+                                <div class="lock-number n7">7</div>
+                                <div class="lock-number n8">8</div>
+                                <div class="lock-number n9">9</div>
+                                <div class="lock-number n10">10</div>
+
+                            </div>
+
+                            <div class="lock-instruction">
+                                FIND THE CORRECT POSITION
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="game-message"></div>
+
+            </div>
+
+
+            <!-- LEVEL 4: BROKEN RIVER -->
+            <div id="river-environment" style="display: none;">
+                <div class="world-top">
+                    <span class="world-label">THE KINGDOM</span>
+                    <span class="world-location">Level 4: The Broken River</span>
+                </div>
+
+                <div class="river-scene">
+                    <h2>THE BROKEN RIVER</h2>
+                    <div class="river">
+                        <div class="river-stones">
+                            <div class="river-stone">3</div>
+                            <div class="river-arrow">→</div>
+                            <div class="river-stone">7</div>
+                            <div class="river-arrow broken">×</div>
+                            <div class="river-stone">2</div>
+                            <div class="river-arrow">→</div>
+                            <div class="river-stone">9</div>
+                            <div class="river-arrow broken">×</div>
+                            <div class="river-stone">1</div>
+                            <div class="river-arrow">→</div>
+                            <div class="river-stone">8</div>
+                            <div class="river-arrow broken">×</div>
+                            <div class="river-stone">4</div>
+                            <div class="river-arrow">→</div>
+                            <div class="river-stone">6</div>
+                        </div>
+                        <div class="knight-position">
+                            <span id="river-knight">♞</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-message"></div>
+            </div>
+
+
+            <!-- LEVEL 5: CURSED FOREST -->
+            <div id="forest-environment" style="display: none;">
+                <div class="world-top">
+                    <span class="world-label">THE KINGDOM</span>
+                    <span class="world-location">Level 5: The Cursed Forest</span>
+                </div>
+
+                <div class="forest-scene">
+                    <h2>THE CURSED FOREST</h2>
+                    <p>Find the shortest path to the castle.</p>
+
+                    <div class="forest-map">
+                        <div class="forest-tree tree-1"></div>
+                        <div class="forest-tree tree-2"></div>
+                        <div class="forest-tree tree-3"></div>
+                        <div class="forest-tree tree-4"></div>
+                        <div class="forest-tree tree-5"></div>
+                        <div class="forest-tree tree-6"></div>
+                        <div class="forest-tree tree-7"></div>
+                        <div class="forest-tree tree-8"></div>
+
+                        <div class="forest-path path-ab"></div>
+                        <div class="forest-path path-ac"></div>
+                        <div class="forest-path path-bc"></div>
+                        <div class="forest-path path-bd"></div>
+                        <div class="forest-path path-cd"></div>
+
+                        <span class="path-number weight-ab">2</span>
+                        <span class="path-number weight-ac">5</span>
+                        <span class="path-number weight-bc">1</span>
+                        <span class="path-number weight-bd">5</span>
+                        <span class="path-number weight-cd">2</span>
+
+                        <div class="forest-node node-a">A</div>
+                        <div class="forest-node node-b">B</div>
+                        <div class="forest-node node-c">C</div>
+                        <div class="forest-node node-d">D</div>
+                    </div>
+                </div>
+
+                <div class="game-message"></div>
+            </div>
+
+
+            <!-- LEVEL 6: PRINCESS'S CASTLE -->
+            <div id="castle-environment" style="display: none;">
+                <div class="world-top">
+                    <span class="world-label">THE KINGDOM</span>
+                    <span class="world-location">Level 6: The Princess's Castle</span>
+                </div>
+
+                <div class="castle-scene">
+                    <h2>THE PRINCESS'S CASTLE</h2>
+                    <p>Follow the castle rooms to find the princess!</p>
+
+                    <div class="castle-map">
+                        <div class="castle-wall"></div>
+
+                        <svg class="castle-paths" viewBox="0 0 800 440">
+                            <line x1="400" y1="125" x2="200" y2="155"/>
+                            <line x1="400" y1="125" x2="600" y2="155"/>
+                            <line x1="200" y1="267" x2="100" y2="300"/>
+                            <line x1="200" y1="267" x2="300" y2="300"/>
+                            <line x1="600" y1="267" x2="500" y2="300"/>
+                            <line x1="600" y1="267" x2="700" y2="300"/>
+                        </svg>
+
+                        <div class="castle-room root-room" data-room="50">
+                            <div class="castle-number">50</div>
+                            <div class="castle-window"></div>
+                            <span class="room-label">ROOT</span>
+                            <span id="castle-knight">♞</span>
+                        </div>
+
+                        <div class="castle-room room-30" data-room="30">
+                            <div class="castle-number">30</div>
+                            <div class="castle-window"></div>
+                        </div>
+
+                        <div class="castle-room room-70" data-room="70">
+                            <div class="castle-number">70</div>
+                            <div class="castle-window"></div>
+                        </div>
+
+                        <div class="castle-room room-20" data-room="20">
+                            <div class="castle-number">20</div>
+                            <div class="castle-window"></div>
+                        </div>
+
+                        <div class="castle-room room-40" data-room="40">
+                            <div class="castle-number">40</div>
+                            <div class="castle-window"></div>
+                        </div>
+
+                        <div class="castle-room princess-room" data-room="60">
+                            <div class="castle-number">60</div>
+                            <div class="princess-window">♕</div>
+                            <span class="princess-label">PRINCESS</span>
+                        </div>
+
+                        <div class="castle-room room-80" data-room="80">
+                            <div class="castle-number">80</div>
+                            <div class="castle-window"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-message"></div>
+            </div>
+
+
+            <!-- PLAYER INPUT -->
             <div class="input-area">
                 <label for="player-input">Your move</label>
 
@@ -69,8 +434,10 @@
                             id="player-input"
                             placeholder="Enter your answer..."
                             autocomplete="off"
+                            disabled
                     >
-                    <button id="submit-button" type="button">
+
+                    <button id="submit-button" type="button" disabled>
                         Submit
                     </button>
                 </div>
@@ -85,65 +452,520 @@
                     </button>
                 </div>
             </div>
+
         </section>
 
+
+        <!-- LEVEL SELECT DISPLAY -->
         <section class="level-panel">
-            <h2>Your Journey</h2>
+            <div class="journey-heading">
+                <div>
+                    <p class="subtitle">YOUR ADVENTURE</p>
+                    <h2>Your Journey</h2>
+                </div>
+                <span class="journey-count">6 LEVELS</span>
+            </div>
+
             <div class="level-list">
-                <div class="level-card active">
+                <div class="level-card active" data-level="1">
                     <span class="level-number">01</span>
-                    <div>
+                    <div class="level-info">
                         <h3>The Broken Maze</h3>
                         <p>2D Array</p>
                     </div>
+                    <span class="level-status">CURRENT</span>
                 </div>
 
-                <div class="level-card">
+                <div class="level-card" data-level="2">
                     <span class="level-number">02</span>
-                    <div>
+                    <div class="level-info">
                         <h3>Tower of Trials</h3>
                         <p>Stack</p>
                     </div>
                 </div>
 
-                <div class="level-card">
+                <div class="level-card" data-level="3">
                     <span class="level-number">03</span>
-                    <div>
+                    <div class="level-info">
                         <h3>The Locked Gate</h3>
                         <p>Hash Table</p>
                     </div>
                 </div>
 
-                <div class="level-card">
+                <div class="level-card" data-level="4">
                     <span class="level-number">04</span>
-                    <div>
-                        <h3>The Broken Bridge</h3>
+                    <div class="level-info">
+                        <h3>The Broken River</h3>
                         <p>Linked List</p>
                     </div>
                 </div>
 
-                <div class="level-card">
+                <div class="level-card" data-level="5">
                     <span class="level-number">05</span>
-                    <div>
-                        <h3>The Royal Library</h3>
+                    <div class="level-info">
+                        <h3>The Cursed Forest</h3>
                         <p>Graph</p>
                     </div>
                 </div>
 
-                <div class="level-card">
+                <div class="level-card" data-level="6">
                     <span class="level-number">06</span>
-                    <div>
-                        <h3>The Princess's Tower</h3>
+                    <div class="level-info">
+                        <h3>Princess's Castle</h3>
                         <p>Binary Search Tree</p>
                     </div>
                 </div>
             </div>
         </section>
+
     </main>
+
     <footer>
-        <p>CISC220 Final</p>
+        <p>CISC220 Honors Final Project</p>
+        <p>The Knight's Quest</p>
     </footer>
 
 </div>
+
+
+<!-- LOAD THE COMPILED C++ GAME -->
+<script src="build-wasm/KnightsQuest.js"></script>
+
+<script>
+    let game = null;
+
+    const levelNames = [
+        "The Broken Maze",
+        "Tower of Trials",
+        "The Locked Gate",
+        "The Broken River",
+        "The Cursed Forest",
+        "Princess's Castle"
+    ];
+
+    const dataStructures = [
+        "2D Array",
+        "Stack",
+        "Hash Table",
+        "Linked List",
+        "Graph",
+        "Binary Search Tree"
+    ];
+
+    const environments = [
+        document.getElementById("game-screen"),
+        document.getElementById("tower-environment"),
+        document.getElementById("lock-environment"),
+        document.getElementById("river-environment"),
+        document.getElementById("forest-environment"),
+        document.getElementById("castle-environment")
+    ];
+
+    const input = document.getElementById("player-input");
+    const submitButton = document.getElementById("submit-button");
+    const startButton = document.getElementById("start-button");
+    const hintButton = document.getElementById("hint-button");
+
+    const introStartButton =
+        document.getElementById("intro-start-button");
+
+    const introLoading =
+        document.getElementById("intro-loading");
+
+
+    function formatLessonText(text) {
+        const container = document.createElement("div");
+        container.className = "lesson-content";
+
+        if (!text) return container;
+
+        const lines = text.split("\n");
+        let codeLines = [];
+
+        function addParagraph(value) {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = value;
+            container.appendChild(paragraph);
+        }
+
+        function addCodeBlock() {
+            if (codeLines.length === 0) return;
+
+            const code = document.createElement("pre");
+            code.className = "lesson-code";
+            code.textContent = codeLines.join("\n");
+
+            container.appendChild(code);
+            codeLines = [];
+        }
+
+        lines.forEach(function(line) {
+            const trimmed = line.trim();
+
+            if (trimmed.length === 0) {
+                addCodeBlock();
+                return;
+            }
+
+            const isHeading =
+                trimmed.length > 2 &&
+                trimmed === trimmed.toUpperCase() &&
+                /[A-Z]/.test(trimmed) &&
+                trimmed.length < 65;
+
+            const looksLikeCode =
+                /[=;{}\[\]]/.test(trimmed) ||
+                trimmed.includes("->") ||
+                trimmed.startsWith("maze[") ||
+                trimmed.startsWith("knight") ||
+                trimmed.startsWith("items[");
+
+            if (isHeading) {
+                addCodeBlock();
+
+                const heading = document.createElement("h4");
+                heading.className = "lesson-section-title";
+                heading.textContent = trimmed;
+
+                container.appendChild(heading);
+            } else if (looksLikeCode) {
+                codeLines.push(line);
+            } else {
+                addCodeBlock();
+                addParagraph(trimmed);
+            }
+        });
+
+        addCodeBlock();
+        return container;
+    }
+
+
+    function updateMessage() {
+        const level = game.getLevel();
+        const environment = environments[level - 1];
+
+        if (!environment) return;
+
+        const message = environment.querySelector(".game-message");
+        if (!message) return;
+
+        message.innerHTML = "";
+
+        const heading = document.createElement("div");
+        heading.className = "lesson-heading";
+
+        const label = document.createElement("p");
+        label.className = "lesson-heading-label";
+        label.textContent = "LEVEL " + level + " LESSON";
+
+        const title = document.createElement("h3");
+        title.textContent = game.getMessageTitle();
+
+        heading.appendChild(label);
+        heading.appendChild(title);
+        message.appendChild(heading);
+
+        message.appendChild(formatLessonText(game.getMessageText()));
+
+        const promptText = game.getPromptText();
+
+        if (promptText && promptText.trim().length > 0) {
+            const challenge = document.createElement("div");
+            challenge.className = "lesson-challenge";
+
+            const challengeLabel = document.createElement("p");
+            challengeLabel.className = "lesson-challenge-label";
+            challengeLabel.textContent = "YOUR CHALLENGE";
+
+            const challengeParagraph = document.createElement("p");
+            challengeParagraph.textContent = promptText;
+
+            challenge.appendChild(challengeLabel);
+            challenge.appendChild(challengeParagraph);
+            message.appendChild(challenge);
+        }
+    }
+
+    function updateMaze() {
+        if (!game) return;
+
+        const rows = document.querySelectorAll("#game-screen .maze-row");
+
+        const knightRow = game.getKnightRow();
+        const knightColumn = game.getKnightColumn();
+
+        for (let r = 0; r < 7; r++) {
+            if (!rows[r]) continue;
+
+            const tiles = rows[r].querySelectorAll(".tile");
+
+            for (let c = 0; c < 9; c++) {
+                const tile = tiles[c];
+                if (!tile) continue;
+
+                let value = game.getMazeTile(r, c);
+
+                if (typeof value === "number") {
+                    value = String.fromCharCode(value);
+                } else {
+                    value = String(value);
+                }
+
+                tile.className = "tile";
+                tile.textContent = "";
+
+                if (r === knightRow && c === knightColumn) {
+                    tile.classList.add("knight-tile");
+                    tile.textContent = "♞";
+                } else if (value === "#") {
+                    tile.classList.add("wall");
+                } else if (value === "$") {
+                    tile.classList.add("treasure");
+                    tile.textContent = "$";
+                } else if (value === "H") {
+                    tile.classList.add("hazard");
+                    tile.textContent = "!";
+                } else if (value === "E") {
+                    tile.classList.add("exit");
+                    tile.textContent = "E";
+                } else if (value === "S") {
+                    tile.classList.add("floor");
+                    tile.textContent = "S";
+                } else {
+                    tile.classList.add("floor");
+                }
+            }
+        }
+    }
+
+
+
+    function updateHashTable() {
+        if (!game) return;
+
+        for (let i = 0; i < 11; i++) {
+            const slot = document.querySelector(".lock-number.n" + i);
+
+            if (!slot) continue;
+
+            const occupied = game.getHashOccupied(i);
+            const key = occupied ? game.getHashKey(i) : "";
+            const value = occupied ? game.getHashValue(i) : "EMPTY";
+
+            slot.innerHTML = `
+            <span class="hash-index">${i}</span>
+            <span class="hash-key">${occupied ? key : "—"}</span>
+            <span class="hash-item">${value}</span>
+        `;
+
+            slot.classList.toggle("occupied", occupied);
+            slot.classList.toggle("empty", !occupied);
+        }
+    }
+
+    function updateTower() {
+
+        const towerMap = document.getElementById("tower-map");
+
+        if (!towerMap || !game) return;
+
+        towerMap.innerHTML = "";
+
+        const knightRow = game.getTowerKnightRow();
+        const knightColumn = game.getTowerKnightColumn();
+
+        for (let row = 0; row < 7; row++) {
+
+            for (let column = 0; column < 15; column++) {
+
+                const tile = document.createElement("div");
+                tile.className = "tower-tile";
+
+                const value = game.getTowerTile(row, column);
+
+                const character = typeof value === "number"
+                    ? String.fromCharCode(value)
+                    : String(value);
+
+                if (character === "#") {
+                    tile.classList.add("tower-wall");
+                } else {
+                    tile.classList.add("tower-floor-tile");
+                }
+
+                if (row === knightRow && column === knightColumn) {
+
+                    tile.classList.add("tower-knight");
+                    tile.textContent = "♞";
+
+                } else if (character === "S") {
+
+                    tile.classList.add("tower-shield");
+                    tile.textContent = "S";
+
+                } else if (character === "P") {
+
+                    tile.classList.add("tower-potion");
+                    tile.textContent = "P";
+
+                } else if (character === "G") {
+
+                    tile.classList.add("tower-guard");
+                    tile.textContent = "G";
+
+                } else if (character === "R") {
+
+                    tile.classList.add("tower-royal-key");
+                    tile.textContent = "R";
+
+                } else if (character === "E") {
+
+                    tile.classList.add("tower-exit");
+                    tile.textContent = "E";
+                }
+
+                towerMap.appendChild(tile);
+            }
+        }
+    }
+
+    function updateGame() {
+        if (!game) return;
+
+        const level = game.getLevel();
+
+        document.getElementById("level-number").textContent =
+            level + " / 6";
+
+        document.getElementById("score").textContent =
+            game.getScore();
+
+        document.getElementById("lives").textContent =
+            game.getLives();
+
+        document.getElementById("level-title").textContent =
+            levelNames[level - 1];
+
+        document.getElementById("data-structure").textContent =
+            dataStructures[level - 1];
+
+        environments.forEach(function(environment, index) {
+            environment.style.display =
+                index === level - 1 ? "block" : "none";
+        });
+
+        document.querySelectorAll(".level-card").forEach(
+            function(card, index) {
+                card.classList.toggle(
+                    "active",
+                    index === level - 1
+                );
+
+                const oldStatus = card.querySelector(".level-status");
+                if (oldStatus) oldStatus.remove();
+
+                if (index === level - 1) {
+                    const status = document.createElement("span");
+                    status.className = "level-status";
+                    status.textContent = "CURRENT";
+                    card.appendChild(status);
+                }
+            }
+        );
+
+        if (level === 1) {
+            updateMaze();
+        }
+
+        if (level === 2) {
+            updateTower();
+        }
+
+        if (level === 3) {
+            updateHashTable();
+        }
+
+        updateMessage();
+
+        if (game.isGameOver() || game.isGameComplete()) {
+            input.disabled = true;
+            submitButton.disabled = true;
+        }
+    }
+
+
+    function startQuest() {
+        if (!game) return;
+
+        document.body.classList.remove("quest-not-started");
+        document.body.classList.add("quest-started");
+
+        game.startBrowserGame();
+
+        input.disabled = false;
+        submitButton.disabled = false;
+        input.value = "";
+
+        startButton.style.display = "none";
+
+        updateGame();
+        input.focus();
+    }
+
+
+    function submitAnswer() {
+        if (!game || input.disabled) return;
+
+        const answer = input.value.trim();
+        if (answer.length === 0) return;
+
+        game.submitBrowserInput(answer);
+        input.value = "";
+
+        updateGame();
+
+        if (!input.disabled) input.focus();
+    }
+
+
+    function getHint() {
+        if (!game) return;
+
+        game.requestBrowserHint();
+        updateGame();
+    }
+
+
+    introStartButton.addEventListener("click", startQuest);
+    startButton.addEventListener("click", startQuest);
+    submitButton.addEventListener("click", submitAnswer);
+    hintButton.addEventListener("click", getHint);
+
+    input.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") submitAnswer();
+    });
+
+
+    createKnightsQuest().then(function(Module) {
+        game = new Module.Game();
+
+        introStartButton.disabled = false;
+        introStartButton.textContent = "START QUEST";
+
+        introLoading.textContent = "Your adventure is ready!";
+
+        console.log("The Knight's Quest C++ game is connected!");
+
+    }).catch(function(error) {
+        console.error("Could not load the C++ game:", error);
+
+        introStartButton.disabled = true;
+        introLoading.textContent =
+            "Unable to load the game. Please refresh the page.";
+    });
+
+</script>
+
 </body>
 </html>
