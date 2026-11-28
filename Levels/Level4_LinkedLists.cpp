@@ -1,6 +1,7 @@
 #include "../game.h"
 #include <iostream>
 #include <string>
+#include <cctype>
 using namespace std;
 
 bool Game::playLinkedList() {
@@ -420,16 +421,24 @@ bool Game::playLinkedList() {
     return crossed;
 }
 
-#include "../game.h"
-#include <string>
-#include <cctype>
-
-using namespace std;
 
 // ==========================================
 // BROWSER VERSION: LEVEL 4 - THE BROKEN RIVER
 // ==========================================
 
+namespace {
+    // Strip spaces, tabs, and trailing semicolons for flexible code grading.
+    string normalizeCodeInput(const string& raw) {
+        string out = "";
+        for (int i = 0; i < (int)raw.length(); i++) {
+            char ch = (char)tolower((unsigned char)raw[i]);
+            if (ch != ' ' && ch != '\t' && ch != '\r' && ch != '\n' && ch != ';') {
+                out += ch;
+            }
+        }
+        return out;
+    }
+}
 
 void Game::startBrowserLevel4() {
     level = 4;
@@ -489,13 +498,12 @@ void Game::startBrowserLevel4() {
         "YOUR MISSION:\n"
         "1. Investigate all disconnected chains.\n"
         "2. Determine which pointers are missing.\n"
-        "3. Repair all three broken connections.\n"
-        "4. Cross all eight stones without falling.\n\n"
+        "3. Repair all three broken connections using C++ pointer assignments.\n"
+        "4. Cross all eight stones by following each next pointer.\n\n"
 
-        "QUICK LESSON: A linked list consists of nodes. "
-        "Each node stores data and a pointer called next. "
-        "The next pointer connects one node to another. "
-        "A NULL pointer means that the chain ends.",
+        "QUICK LESSON: Each ListNode stores data and a next pointer.\n"
+        "current = current->next;\n"
+        "When node->next == nullptr, the chain ends there.",
         "Enter 1 to inspect the linked-list chains.",
         "challenge"
     );
@@ -504,21 +512,7 @@ void Game::startBrowserLevel4() {
 
 void Game::inputBrowserLevel4(const string& input) {
 
-    string answer = input;
-
-    // Normalize input.
-    for (int i = 0; i < (int)answer.length(); i++) {
-        answer[i] = (char)tolower((unsigned char)answer[i]);
-    }
-
-    // Remove spaces and tabs.
-    string cleaned = "";
-
-    for (int i = 0; i < (int)answer.length(); i++) {
-        if (answer[i] != ' ' && answer[i] != '\t') {
-            cleaned += answer[i];
-        }
-    }
+    string cleaned = normalizeCodeInput(input);
 
     // ==========================================
     // HINT
@@ -527,10 +521,9 @@ void Game::inputBrowserLevel4(const string& input) {
     if (cleaned == "h") {
         setBrowserMessage(
             "LINKED LIST HINT",
-            "A linked list does not use neighboring array positions. "
-            "Each node stores a pointer to another node.\n\n"
-            "Look for nodes whose next pointer is NULL. "
-            "Those are the places where a chain stops.",
+            "Nodes in a linked list are linked by pointers, not array indices.\n\n"
+            "When a node's next pointer is nullptr, traversal stops.\n"
+            "To link node n7 to n2, write: n7->next = n2;",
             "Enter 1 to inspect, 2 to analyze, 3 to repair, "
             "4 to cross, or 5 to view the map.",
             "challenge"
@@ -571,42 +564,42 @@ void Game::inputBrowserLevel4(const string& input) {
             ListNode* temp = riverHead;
 
             while (temp != nullptr) {
-                inspection += to_string(temp->data) + " -> ";
+                inspection += "[" + to_string(temp->data) + "] -> ";
                 temp = temp->next;
             }
 
-            inspection += "NULL\n\nCHAIN 2:\n";
+            inspection += "nullptr\n\nCHAIN 2 (disconnected):\n";
 
             temp = riverNodes[2];
 
             while (temp != nullptr) {
-                inspection += to_string(temp->data) + " -> ";
+                inspection += "[" + to_string(temp->data) + "] -> ";
                 temp = temp->next;
             }
 
-            inspection += "NULL\n\nCHAIN 3:\n";
+            inspection += "nullptr\n\nCHAIN 3 (disconnected):\n";
 
             temp = riverNodes[4];
 
             while (temp != nullptr) {
-                inspection += to_string(temp->data) + " -> ";
+                inspection += "[" + to_string(temp->data) + "] -> ";
                 temp = temp->next;
             }
 
-            inspection += "NULL\n\nCHAIN 4:\n";
+            inspection += "nullptr\n\nCHAIN 4 (disconnected):\n";
 
             temp = riverNodes[6];
 
             while (temp != nullptr) {
-                inspection += to_string(temp->data) + " -> ";
+                inspection += "[" + to_string(temp->data) + "] -> ";
                 temp = temp->next;
             }
 
-            inspection += "NULL\n\n";
+            inspection += "nullptr\n\n";
             inspection +=
                 "IMPORTANT OBSERVATION:\n"
-                "A NULL pointer means that the chain stops there.\n"
-                "The other nodes still exist, but HEAD cannot reach them.";
+                "A nullptr next pointer stops traversal. "
+                "Nodes 2, 1, and 4 exist in memory, but HEAD cannot reach them yet.";
 
             setBrowserMessage(
                 "LINKED LIST INSPECTION",
@@ -618,7 +611,7 @@ void Game::inputBrowserLevel4(const string& input) {
             return;
         }
 
-        // ANALYZE
+        // ANALYZE (FILL-IN-THE-BLANK)
         else if (cleaned == "2") {
 
             if (!riverInspected) {
@@ -636,14 +629,11 @@ void Game::inputBrowserLevel4(const string& input) {
             riverAnalysisStep = 1;
 
             setBrowserMessage(
-                "POINTER ANALYSIS: CHALLENGE 1",
-                "There are eight nodes but only four separate chains.\n\n"
-                "Each node contains data and a pointer to another node.",
-                "Which part of a linked-list node moves from one node "
-                "to another?\n\n"
-                "1. data\n"
-                "2. next\n"
-                "3. head->data",
+                "POINTER ANALYSIS 1/3: MEMBER NAME",
+                "Each ListNode has two fields: data and a pointer to the next node.\n"
+                "n3->data = 3;\n"
+                "n3->___ = n7;",
+                "Type the pointer member name that links one node to the next (e.g. next).",
                 "challenge"
             );
 
@@ -677,10 +667,10 @@ void Game::inputBrowserLevel4(const string& input) {
             browserStep = 4;
 
             setBrowserMessage(
-                "POINTER REPAIR",
-                "The river contains three broken connections.\n\n"
-                "Choose the node whose next pointer you want to repair.",
-                "Enter the source node number.",
+                "POINTER REPAIR: SELECT SOURCE NODE",
+                "Broken next pointers currently point to nullptr:\n"
+                "Node 7 (riverNodes[1]), Node 9 (riverNodes[3]), Node 8 (riverNodes[5]).",
+                "Enter the broken source node value (7, 9, or 8).",
                 "challenge"
             );
 
@@ -707,14 +697,16 @@ void Game::inputBrowserLevel4(const string& input) {
 
             browserStep = 6;
 
+            string nextInfo = (riverCurrent != nullptr && riverCurrent->next != nullptr)
+                ? to_string(riverCurrent->next->data)
+                : "nullptr";
+
             setBrowserMessage(
                 "CROSS THE RIVER",
-                "All eight stones are now connected.\n\n"
-                "Follow the linked list one node at a time. "
-                "The knight is standing on the first stone.\n\n"
-                "Use the current node's next pointer to determine "
-                "which stone comes next.",
-                "Enter the number of the next stone.",
+                "All eight stones are connected into one linked list.\n"
+                "Current node: current->data = " + to_string(riverCurrent->data) + "\n"
+                "Next pointer target: current->next->data = " + nextInfo,
+                "Advance by typing current = current->next; or the next stone number (" + nextInfo + ").",
                 "challenge"
             );
 
@@ -725,24 +717,24 @@ void Game::inputBrowserLevel4(const string& input) {
         else if (cleaned == "5") {
 
             string map =
-                "ORIGINAL LINKED LIST:\n"
-                "3 -> 7 -> 2 -> 9 -> 1 -> 8 -> 4 -> 6 -> NULL\n\n"
+                "TARGET LINKED LIST:\n"
+                "3 -> 7 -> 2 -> 9 -> 1 -> 8 -> 4 -> 6 -> nullptr\n\n"
                 "BROKEN CONNECTIONS REMAINING:\n";
 
             if (riverNodes[1]->next == nullptr) {
-                map += "Node 7 has a NULL next pointer.\n";
+                map += "n7->next is nullptr (should point to n2)\n";
             }
 
             if (riverNodes[3]->next == nullptr) {
-                map += "Node 9 has a NULL next pointer.\n";
+                map += "n9->next is nullptr (should point to n1)\n";
             }
 
             if (riverNodes[5]->next == nullptr) {
-                map += "Node 8 has a NULL next pointer.\n";
+                map += "n8->next is nullptr (should point to n4)\n";
             }
 
             if (riverRepairs == 3) {
-                map += "All connections have been restored!\n";
+                map += "All three pointer connections restored!\n";
             }
 
             map += "\nRepairs completed: ";
@@ -773,12 +765,12 @@ void Game::inputBrowserLevel4(const string& input) {
     }
 
     // ==========================================
-    // ANALYSIS CHALLENGE 1
+    // ANALYSIS CHALLENGE 1: POINTER FIELD
     // ==========================================
 
     if (browserStep == 1) {
 
-        if (cleaned == "2") {
+        if (cleaned == "next" || cleaned == "node->next" || cleaned == "n3->next") {
 
             browserStep = 2;
             riverAnalysisStep = 2;
@@ -786,20 +778,17 @@ void Game::inputBrowserLevel4(const string& input) {
 
             setBrowserMessage(
                 "CORRECT!",
-                "The next pointer stores the connection to another node.",
-                "If node 7 has next = NULL, what happens during traversal?\n\n"
-                "1. Traversal stops at node 7.\n"
-                "2. Traversal automatically jumps to node 2.\n"
-                "3. The entire list is deleted.",
+                "The next pointer stores the address of the next ListNode.\n"
+                "Suppose n7->next = nullptr; during traversal.",
+                "What happens when traversal reaches n7? Type: stop or continue",
                 "challenge"
             );
         }
         else {
             setBrowserMessage(
                 "NOT QUITE!",
-                "Think about the pointer that connects one node "
-                "to another.",
-                "Try again.",
+                "Each ListNode holds data and a pointer to the following node.",
+                "Fill in the blank: n3->___ = n7;",
                 "challenge"
             );
         }
@@ -808,12 +797,12 @@ void Game::inputBrowserLevel4(const string& input) {
     }
 
     // ==========================================
-    // ANALYSIS CHALLENGE 2
+    // ANALYSIS CHALLENGE 2: NULL TERMINATION
     // ==========================================
 
     if (browserStep == 2) {
 
-        if (cleaned == "1") {
+        if (cleaned == "stop" || cleaned == "stops" || cleaned == "itstops" || cleaned == "traversalstops") {
 
             browserStep = 3;
             riverAnalysisStep = 3;
@@ -821,20 +810,16 @@ void Game::inputBrowserLevel4(const string& input) {
 
             setBrowserMessage(
                 "CORRECT!",
-                "Traversal stops when the next pointer is NULL. "
-                "It cannot automatically move to a disconnected node.",
-                "Which expression moves a pointer to the next node?\n\n"
-                "1. current = current->data;\n"
-                "2. current = current->next;\n"
-                "3. current->next = current;",
+                "When next is nullptr, there is no next node to follow, so traversal stops.",
+                "Complete the traversal step: current = current->___;",
                 "challenge"
             );
         }
         else {
             setBrowserMessage(
                 "NOT QUITE!",
-                "NULL means there is no next node to follow.",
-                "Try again.",
+                "A nullptr next pointer marks the end of a chain.",
+                "Type stop to show traversal halts at nullptr.",
                 "challenge"
             );
         }
@@ -843,12 +828,12 @@ void Game::inputBrowserLevel4(const string& input) {
     }
 
     // ==========================================
-    // ANALYSIS CHALLENGE 3
+    // ANALYSIS CHALLENGE 3: TRAVERSAL STATEMENT
     // ==========================================
 
     if (browserStep == 3) {
 
-        if (cleaned == "2") {
+        if (cleaned == "next" || cleaned == "current=current->next") {
 
             riverAnalyzed = true;
             score += 4;
@@ -857,19 +842,16 @@ void Game::inputBrowserLevel4(const string& input) {
 
             setBrowserMessage(
                 "LINKED LIST ANALYZED!",
-                "All three analysis challenges are complete!\n\n"
-                "You understand how the next pointer connects nodes "
-                "and how traversal works.",
-                "Enter 3 to begin repairing the broken pointers.",
+                "You traced how next links nodes and how current = current->next advances.",
+                "Enter 3 to repair the broken next pointers.",
                 "challenge"
             );
         }
         else {
             setBrowserMessage(
                 "NOT QUITE!",
-                "Traversal must follow the pointer stored in "
-                "the current node.",
-                "Try again.",
+                "To advance a traversal pointer to the following node, follow its next pointer.",
+                "Fill in the blank: current = current->___;",
                 "challenge"
             );
         }
@@ -888,18 +870,23 @@ void Game::inputBrowserLevel4(const string& input) {
             browserChoice = stoi(cleaned);
             browserStep = 5;
 
+            int expectedTarget = (browserChoice == 7) ? 2 : (browserChoice == 9) ? 1 : 4;
+
             setBrowserMessage(
-                "SOURCE NODE SELECTED",
-                "Now choose the node that the source node should point to.",
-                "Enter the target node number.",
+                "WRITE POINTER ASSIGNMENT",
+                "Node " + to_string(browserChoice) + " currently has next = nullptr.\n"
+                "In the original list, stone " + to_string(browserChoice) +
+                " connects to stone " + to_string(expectedTarget) + ".",
+                "Write the C++ pointer assignment (e.g. n" + to_string(browserChoice) +
+                "->next = n" + to_string(expectedTarget) + ";).",
                 "challenge"
             );
         }
         else {
             setBrowserMessage(
                 "INVALID SOURCE",
-                "Choose one of the three nodes with a broken next pointer.",
-                "Enter the source node number again.",
+                "Choose one of the three broken source nodes: 7, 9, or 8.",
+                "Enter 7, 9, or 8.",
                 "challenge"
             );
         }
@@ -908,37 +895,31 @@ void Game::inputBrowserLevel4(const string& input) {
     }
 
     // ==========================================
-    // REPAIR: ENTER TARGET NODE
+    // REPAIR: WRITE C++ POINTER ASSIGNMENT
     // ==========================================
 
     if (browserStep == 5) {
 
         int source = browserChoice;
-        int target = -1;
-
-        if (cleaned == "2") target = 2;
-        else if (cleaned == "1") target = 1;
-        else if (cleaned == "4") target = 4;
-
         bool correct = false;
 
-        if (source == 7 && target == 2 &&
-            riverNodes[1]->next == nullptr) {
-
-            riverNodes[1]->next = riverNodes[2];
-            correct = true;
+        if (source == 7 && riverNodes[1]->next == nullptr) {
+            if (cleaned == "n7->next=n2" || cleaned == "7->next=2" || cleaned == "n7->next=2" || cleaned == "7->next=n2" || cleaned == "2") {
+                riverNodes[1]->next = riverNodes[2];
+                correct = true;
+            }
         }
-        else if (source == 9 && target == 1 &&
-                 riverNodes[3]->next == nullptr) {
-
-            riverNodes[3]->next = riverNodes[4];
-            correct = true;
+        else if (source == 9 && riverNodes[3]->next == nullptr) {
+            if (cleaned == "n9->next=n1" || cleaned == "9->next=1" || cleaned == "n9->next=1" || cleaned == "9->next=n1" || cleaned == "1") {
+                riverNodes[3]->next = riverNodes[4];
+                correct = true;
+            }
         }
-        else if (source == 8 && target == 4 &&
-                 riverNodes[5]->next == nullptr) {
-
-            riverNodes[5]->next = riverNodes[6];
-            correct = true;
+        else if (source == 8 && riverNodes[5]->next == nullptr) {
+            if (cleaned == "n8->next=n4" || cleaned == "8->next=4" || cleaned == "n8->next=4" || cleaned == "8->next=n4" || cleaned == "4") {
+                riverNodes[5]->next = riverNodes[6];
+                correct = true;
+            }
         }
 
         if (correct) {
@@ -948,22 +929,15 @@ void Game::inputBrowserLevel4(const string& input) {
             browserStep = 0;
 
             string message =
-                "The pointer connection has been restored!\n\n"
-                "Repairs completed: ";
-
-            message += to_string(riverRepairs);
-            message += "/3";
+                "Pointer repaired!\n\n"
+                "Repairs completed: " + to_string(riverRepairs) + "/3";
 
             if (riverRepairs == 3) {
-
-                message +=
-                    "\n\nAll three broken connections have been repaired. "
-                    "The linked list is now connected from HEAD to NULL.";
-
+                message += "\n\nAll three next pointers are restored from head (3) to 6.";
                 setBrowserMessage(
                     "RIVER REPAIRED!",
                     message,
-                    "Enter 4 to begin crossing the river.",
+                    "Enter 4 to cross the river using next pointers.",
                     "challenge"
                 );
             }
@@ -992,9 +966,9 @@ void Game::inputBrowserLevel4(const string& input) {
             }
 
             setBrowserMessage(
-                "INCORRECT CONNECTION!",
-                "That is not the correct connection in the original path.\n\n"
-                "Think about the order of the disconnected chains.\n\n"
+                "INCORRECT POINTER ASSIGNMENT!",
+                "Check which node comes after stone " + to_string(source) +
+                " in 3 -> 7 -> 2 -> 9 -> 1 -> 8 -> 4 -> 6.\n\n"
                 "You lost a life.",
                 "Enter 3 to try repairing a pointer again.",
                 "challenge"
@@ -1026,7 +1000,7 @@ void Game::inputBrowserLevel4(const string& input) {
                 setBrowserMessage(
                     "RIVER CROSSED!",
                     "The knight successfully crossed all eight stones "
-                    "by following the linked list.\n\n"
+                    "by following each next pointer.\n\n"
                     "You earned 20 crossing points!",
                     "Continue to the next level.",
                     "continue"
@@ -1038,8 +1012,8 @@ void Game::inputBrowserLevel4(const string& input) {
 
             setBrowserMessage(
                 "THE PATH ENDS HERE!",
-                "There is no next pointer to follow from this stone.",
-                "Return to the command center and check your repairs.",
+                "current->next is nullptr at stone " + to_string(riverCurrent->data) + ".",
+                "Enter 0 or return to the command center (enter 3) to fix missing links.",
                 "challenge"
             );
 
@@ -1048,8 +1022,12 @@ void Game::inputBrowserLevel4(const string& input) {
         }
 
         int nextStone = riverCurrent->next->data;
+        bool validAdvance =
+            (cleaned == to_string(nextStone)) ||
+            (cleaned == "current=current->next") ||
+            (cleaned == "next");
 
-        if (cleaned == to_string(nextStone)) {
+        if (validAdvance) {
 
             riverCurrent = riverCurrent->next;
             riverStonesCrossed++;
@@ -1061,10 +1039,8 @@ void Game::inputBrowserLevel4(const string& input) {
 
                 setBrowserMessage(
                     "RIVER CROSSED!",
-                    "The knight successfully crossed all eight stones "
-                    "by following each next pointer.\n\n"
-                    "You repaired three connections and reconstructed "
-                    "the linked list.\n\n"
+                    "The knight followed next pointers across all eight stones "
+                    "and reached stone 6!\n\n"
                     "You earned 20 crossing points!",
                     "Continue to the next level.",
                     "continue"
@@ -1074,12 +1050,15 @@ void Game::inputBrowserLevel4(const string& input) {
             }
             else {
 
+                int upcoming = (riverCurrent->next != nullptr) ? riverCurrent->next->data : -1;
+                string nextHint = (upcoming != -1) ? to_string(upcoming) : "nullptr";
+
                 setBrowserMessage(
                     "PERFECT JUMP!",
-                    "You followed the next pointer correctly.\n\n"
-                    "The knight is now standing on stone " +
-                    to_string(riverCurrent->data) + ".",
-                    "Enter the number of the next stone.",
+                    "current = current->next moved the knight to stone " +
+                    to_string(riverCurrent->data) +
+                    " (next stone: " + nextHint + ").",
+                    "Type current = current->next; or " + nextHint + " to keep crossing.",
                     "challenge"
                 );
             }
@@ -1103,9 +1082,10 @@ void Game::inputBrowserLevel4(const string& input) {
 
             setBrowserMessage(
                 "YOU MISSED THE STONE!",
-                "You cannot jump to a node that is not connected.\n\n"
-                "You lost a life and were swept back to the starting bank.",
-                "Start crossing again by entering the next connected stone.",
+                "You must follow current->next (" + to_string(nextStone) +
+                ") or write current = current->next;\n\n"
+                "You lost a life and were swept back to stone 3.",
+                "Enter " + to_string(nextStone) + " or current = current->next; to try again.",
                 "challenge"
             );
         }

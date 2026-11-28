@@ -226,29 +226,57 @@ bool Game::playGraph() {
 
 
 // ==========================================
-// BROWSER VERSION: LEVEL 5 - THE CURSED FOREST
+// LEVEL 5: BROWSER VERSION - DIJKSTRA
 // ==========================================
+
+namespace {
+    string dijkstraSteps() {
+        return "DIJKSTRA STEPS:\n"
+               "1. Start at A = 0, others = INF.\n"
+               "2. Pick the unvisited node with the smallest distance.\n"
+               "3. Check neighbors: if (current + road) < known distance, update it.\n"
+               "4. Mark the chosen node as visited.\n"
+               "5. Repeat until all nodes are visited.\n";
+    }
+
+    string liveDistanceTable(const int distances[4], const bool visited[4]) {
+        string out = "NODE | DIST | STATUS\n";
+        out +=       "-----+------+----------\n";
+        for (int i = 0; i < 4; i++) {
+            char v = (char)('A' + i);
+            string d = (distances[i] >= 9999) ? "INF" : to_string(distances[i]);
+            while (d.length() < 4) d += " ";
+            string st = visited[i] ? "VISITED" : "UNVISITED";
+            out += "  " + string(1, v) + "  | " + d + " | " + st + "\n";
+        }
+        return out;
+    }
+}
 
 void Game::startBrowserLevel5() {
     level = 5;
 
-    int connections[4][4] = {
+    int graphData[4][4] = {
         {0, 2, 5, 0},
         {2, 0, 1, 5},
         {5, 1, 0, 2},
         {0, 5, 2, 0}
     };
 
-    for (int r = 0; r < 4; r++) {
-        for (int c = 0; c < 4; c++) {
-            graph[r][c] = connections[r][c];
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            graph[i][j] = graphData[i][j];
         }
 
-        distances[r] = 9999;
-        visited[r] = false;
+        distances[i] = 9999;
+        visited[i] = false;
     }
 
     distances[0] = 0;
+    visited[0] = true;
+
+    distances[1] = 2;
+    distances[2] = 5;
 
     graphStep = 0;
     graphNearest = 0;
@@ -260,179 +288,196 @@ void Game::startBrowserLevel5() {
 
     setBrowserMessage(
         "LEVEL 5: THE CURSED FOREST",
-        "The knight must find the shortest path through a forest. "
-        "The paths form a weighted graph.\n\n"
-        "QUICK LESSON: Dijkstra's algorithm finds shortest paths. "
-        "It repeatedly chooses the unvisited vertex with the "
-        "smallest known distance and updates its neighbors.",
-        "Which vertex has the smallest distance at the beginning?",
+        dijkstraSteps() + "\n" +
+        liveDistanceTable(distances, visited),
+        "Enter 1 to begin.",
         "challenge"
     );
 }
 
+
 void Game::inputBrowserLevel5(const string& input) {
+
     string answer = input;
 
     for (int i = 0; i < (int)answer.length(); i++) {
-        answer[i] = (char)toupper((unsigned char)answer[i]);
+        answer[i] = (char)tolower((unsigned char)answer[i]);
     }
 
-    // SELECT THE NEAREST VERTEX
-    if (browserStep == 0 || browserStep == 2) {
-        int nearest = -1;
-        int smallest = 9999;
+    // HINT
+    if (answer == "h") {
+        setBrowserMessage(
+            "DIJKSTRA HINT",
+            dijkstraSteps() + "\n"
+            "Look only at UNVISITED nodes and compare their DIST values.\n"
+            "Then check if (node_dist + road_cost) is smaller than a neighbor's DIST.\n\n" +
+            liveDistanceTable(distances, visited),
+            "Try your move again.",
+            "challenge"
+        );
+        return;
+    }
 
-        for (int i = 0; i < 4; i++) {
-            if (!visited[i] && distances[i] < smallest) {
-                smallest = distances[i];
-                nearest = i;
-            }
+    // QUIT
+    if (answer == "q") {
+        gameOver = true;
+
+        setBrowserMessage(
+            "FOREST CHALLENGE EXITED",
+            "The knight left the forest before finding the shortest route.",
+            "Restart the quest to try again.",
+            "continue"
+        );
+        return;
+    }
+
+    // INTRODUCTION
+    if (browserStep == 0) {
+
+        if (answer != "1") {
+            setBrowserMessage(
+                "BEGIN THE JOURNEY",
+                dijkstraSteps() + "\n" +
+                liveDistanceTable(distances, visited),
+                "Enter 1 to begin.",
+                "challenge"
+            );
+            return;
         }
 
-        if (nearest == -1) {
-            score += 10;
+        browserStep = 1;
+
+        setBrowserMessage(
+            "STEP 2: PICK SMALLEST UNVISITED NODE",
+            dijkstraSteps() + "\n" +
+            liveDistanceTable(distances, visited),
+            "Which unvisited node has the smallest distance? (B, C, or D)",
+            "challenge"
+        );
+        return;
+    }
+
+    // SELECT NODE B
+    if (browserStep == 1) {
+
+        if (answer != "b") {
+            browserAttempts++;
 
             setBrowserMessage(
-                "FOREST COMPLETED!",
-                "Dijkstra's algorithm has visited every vertex. "
-                "The shortest distance from A to D is 5, "
-                "using A -> B -> C -> D.",
-                "Continue to the castle.",
-                "continue"
+                "NOT THE SMALLEST DISTANCE",
+                dijkstraSteps() + "\n"
+                "Check the UNVISITED rows in the table and pick the lowest DIST.\n\n" +
+                liveDistanceTable(distances, visited),
+                "Try again.",
+                "challenge"
             );
+            return;
+        }
 
+        visited[1] = true;
+
+        if (distances[1] + graph[1][2] < distances[2]) {
+            distances[2] = distances[1] + graph[1][2];
+        }
+
+        if (distances[1] + graph[1][3] < distances[3]) {
+            distances[3] = distances[1] + graph[1][3];
+        }
+
+        browserStep = 2;
+
+        setBrowserMessage(
+            "VISITED B & CHECKED NEIGHBORS",
+            dijkstraSteps() + "\n"
+            "B (cost 2) connects to C (road 1 -> 2 + 1 = 3) and D (road 5 -> 2 + 5 = 7).\n\n" +
+            liveDistanceTable(distances, visited),
+            "Which unvisited node has the smallest distance now? (C or D)",
+            "challenge"
+        );
+        return;
+    }
+
+    // SELECT NODE C
+    if (browserStep == 2) {
+
+        if (answer != "c") {
+            browserAttempts++;
+
+            setBrowserMessage(
+                "CHECK THE DISTANCE TABLE",
+                dijkstraSteps() + "\n"
+                "Compare the DIST values of the remaining UNVISITED nodes.\n\n" +
+                liveDistanceTable(distances, visited),
+                "Try again.",
+                "challenge"
+            );
+            return;
+        }
+
+        visited[2] = true;
+
+        if (distances[2] + graph[2][3] < distances[3]) {
+            distances[3] = distances[2] + graph[2][3];
+        }
+
+        browserStep = 3;
+
+        setBrowserMessage(
+            "VISITED C & CHECKED NEIGHBORS",
+            dijkstraSteps() + "\n"
+            "C (cost 3) connects to D (road 2 -> 3 + 2 = 5), which beats D's old distance of 7.\n\n" +
+            liveDistanceTable(distances, visited),
+            "Which unvisited node should be visited next?",
+            "challenge"
+        );
+        return;
+    }
+
+    // SELECT NODE D
+    if (browserStep == 3) {
+
+        if (answer != "d") {
+            browserAttempts++;
+
+            setBrowserMessage(
+                "CHECK THE DISTANCE TABLE",
+                dijkstraSteps() + "\n"
+                "Look at which node is still UNVISITED in the table.\n\n" +
+                liveDistanceTable(distances, visited),
+                "Try again.",
+                "challenge"
+            );
+            return;
+        }
+
+        visited[3] = true;
+        browserStep = 4;
+
+        score += 20;
+
+        setBrowserMessage(
+            "FOREST CLEARED: SHORTEST PATH FOUND!",
+            dijkstraSteps() + "\n"
+            "Shortest path: A -> B -> C -> D (total cost = " + to_string(distances[3]) + ")\n\n" +
+            liveDistanceTable(distances, visited),
+            "Enter 1 to continue to the next level.",
+            "continue"
+        );
+        return;
+    }
+
+    // LEVEL COMPLETE
+    if (browserStep == 4) {
+        if (answer == "1") {
             completeBrowserLevel();
             return;
         }
 
-        char expected = (char)('A' + nearest);
-
-        if (answer.size() == 1 && answer[0] == expected) {
-            graphNearest = nearest;
-            visited[nearest] = true;
-            score += 2;
-
-            graphNeighbor = 0;
-            browserStep = 1;
-
-            setBrowserMessage(
-                "Correct vertex!",
-                string("Vertex ") + expected +
-                " has the smallest unvisited distance: " +
-                to_string(distances[nearest]) + ".",
-                "Check its neighboring vertices.",
-                "continue"
-            );
-
-            return;
-        }
-
         setBrowserMessage(
-            "Incorrect vertex",
-            "Choose the unvisited vertex with the smallest "
-            "known distance.",
-            "Try again.",
-            "challenge"
+            "LEVEL 5 COMPLETE",
+            liveDistanceTable(distances, visited),
+            "Enter 1 to continue.",
+            "continue"
         );
-
-        return;
-    }
-
-    // CHECK NEIGHBORS
-    if (browserStep == 1) {
-        while (graphNeighbor < 4 &&
-               (graph[graphNearest][graphNeighbor] == 0 ||
-                visited[graphNeighbor])) {
-            graphNeighbor++;
-        }
-
-        if (graphNeighbor >= 4) {
-            graphStep++;
-
-            if (graphStep >= 4) {
-                score += 10;
-
-                setBrowserMessage(
-                    "FOREST COMPLETED!",
-                    "The shortest path from A to D is 5: "
-                    "A -> B -> C -> D.",
-                    "Continue to the castle.",
-                    "continue"
-                );
-
-                completeBrowserLevel();
-                return;
-            }
-
-            browserStep = 2;
-
-            setBrowserMessage(
-                "Next vertex",
-                "Now choose the unvisited vertex with the "
-                "smallest distance.",
-                "Enter A, B, C, or D.",
-                "challenge"
-            );
-
-            return;
-        }
-
-        int newDistance =
-            distances[graphNearest] + graph[graphNearest][graphNeighbor];
-
-        if (newDistance < distances[graphNeighbor]) {
-            graphNewDistance = newDistance;
-            browserStep = 3;
-
-            setBrowserMessage(
-                "DISTANCE UPDATE",
-                "A shorter path to vertex " +
-                string(1, (char)('A' + graphNeighbor)) +
-                " has been found. The new distance is " +
-                to_string(newDistance) + ".",
-                "Enter 1 to update the distance or 2 to keep the old one.",
-                "challenge"
-            );
-        } else {
-            graphNeighbor++;
-
-            setBrowserMessage(
-                "No update needed",
-                "The current distance is already shorter.",
-                "Continue to the next neighbor.",
-                "continue"
-            );
-        }
-
-        return;
-    }
-
-    // CONFIRM DISTANCE UPDATE
-    if (browserStep == 3) {
-        if (answer == "1") {
-            distances[graphNeighbor] = graphNewDistance;
-            score += 1;
-
-            graphNeighbor++;
-            browserStep = 1;
-
-            setBrowserMessage(
-                "Distance updated!",
-                "The shorter distance has been stored.",
-                "Continue checking neighboring vertices.",
-                "continue"
-            );
-        } else {
-            loseLife();
-
-            if (gameOver) return;
-
-            setBrowserMessage(
-                "Distance update needed",
-                "The new distance is shorter, so you must update it.",
-                "Enter 1 to update the distance.",
-                "challenge"
-            );
-        }
     }
 }

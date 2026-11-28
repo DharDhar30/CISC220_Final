@@ -346,49 +346,156 @@
             </div>
 
 
+
             <!-- LEVEL 5: CURSED FOREST -->
+
             <div id="forest-environment" style="display: none;">
+
                 <div class="world-top">
                     <span class="world-label">THE KINGDOM</span>
                     <span class="world-location">Level 5: The Cursed Forest</span>
                 </div>
 
-                <div class="forest-scene">
-                    <h2>THE CURSED FOREST</h2>
-                    <p>Find the shortest path to the castle.</p>
+                <div class="forest-layout">
 
-                    <div class="forest-map">
-                        <div class="forest-tree tree-1"></div>
-                        <div class="forest-tree tree-2"></div>
-                        <div class="forest-tree tree-3"></div>
-                        <div class="forest-tree tree-4"></div>
-                        <div class="forest-tree tree-5"></div>
-                        <div class="forest-tree tree-6"></div>
-                        <div class="forest-tree tree-7"></div>
-                        <div class="forest-tree tree-8"></div>
-
-                        <div class="forest-path path-ab"></div>
-                        <div class="forest-path path-ac"></div>
-                        <div class="forest-path path-bc"></div>
-                        <div class="forest-path path-bd"></div>
-                        <div class="forest-path path-cd"></div>
-
-                        <span class="path-number weight-ab">2</span>
-                        <span class="path-number weight-ac">5</span>
-                        <span class="path-number weight-bc">1</span>
-                        <span class="path-number weight-bd">5</span>
-                        <span class="path-number weight-cd">2</span>
-
-                        <div class="forest-node node-a">A</div>
-                        <div class="forest-node node-b">B</div>
-                        <div class="forest-node node-c">C</div>
-                        <div class="forest-node node-d">D</div>
+                    <div class="forest-heading">
+                        <h1>The Cursed Forest</h1>
+                        <p>Find the shortest path to the castle!</p>
                     </div>
+
+                    <!-- FOREST MAP -->
+                    <div class="forest-card">
+
+                        <div class="forest-map">
+
+                            <!-- TREES -->
+                            <div class="forest-tree tree-1"></div>
+                            <div class="forest-tree tree-2"></div>
+                            <div class="forest-tree tree-3"></div>
+                            <div class="forest-tree tree-4"></div>
+                            <div class="forest-tree tree-5"></div>
+                            <div class="forest-tree tree-6"></div>
+                            <div class="forest-tree tree-7"></div>
+                            <div class="forest-tree tree-8"></div>
+
+                            <!-- ROADS AND WEIGHTS -->
+                            <svg class="forest-roads"
+                                 viewBox="0 0 540 250"
+                                 preserveAspectRatio="none">
+
+                                <g class="road-lines">
+                                    <line x1="90" y1="62" x2="450" y2="62"/>
+                                    <line x1="90" y1="62" x2="90" y2="188"/>
+                                    <line x1="90" y1="62" x2="450" y2="188"/>
+                                    <line x1="450" y1="62" x2="450" y2="188"/>
+                                    <line x1="90" y1="188" x2="450" y2="188"/>
+                                </g>
+
+                                <g class="road-costs">
+                                    <circle cx="270" cy="62" r="12"/>
+                                    <text x="270" y="62">2</text>
+
+                                    <circle cx="90" cy="125" r="12"/>
+                                    <text x="90" y="125">5</text>
+
+                                    <circle cx="270" cy="125" r="12"/>
+                                    <text x="270" y="125">1</text>
+
+                                    <circle cx="450" cy="125" r="12"/>
+                                    <text x="450" y="125">5</text>
+
+                                    <circle cx="270" cy="188" r="12"/>
+                                    <text x="270" y="188">2</text>
+                                </g>
+
+                            </svg>
+
+                            <!-- LOCATIONS -->
+                            <button class="forest-node node-a" data-node="A" type="button">A</button>
+                            <button class="forest-node node-b" data-node="B" type="button">B</button>
+                            <button class="forest-node node-c" data-node="C" type="button">C</button>
+                            <button class="forest-node node-d" data-node="D" type="button">D</button>
+
+                        </div>
+
+                        <div class="forest-map-label">
+                            <span>START: A</span>
+                            <span>DESTINATION: D</span>
+                        </div>
+
+                    </div>
+
+                    <!-- DISTANCE TABLE -->
+                    <div class="forest-card distance-card">
+
+                        <h2>Shortest Distances</h2>
+
+                        <table class="distance-table">
+                            <thead>
+                            <tr>
+                                <th>Location</th>
+                                <th>Distance</th>
+                                <th>Previous</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr id="distance-row-A">
+                                <td>A</td>
+                                <td id="distance-A">0</td>
+                                <td id="previous-A">—</td>
+                                <td id="status-A">Unvisited</td>
+                            </tr>
+
+                            <tr id="distance-row-B">
+                                <td>B</td>
+                                <td id="distance-B">2</td>
+                                <td id="previous-B">A</td>
+                                <td id="status-B">Unvisited</td>
+                            </tr>
+
+                            <tr id="distance-row-C">
+                                <td>C</td>
+                                <td id="distance-C">5</td>
+                                <td id="previous-C">A</td>
+                                <td id="status-C">Unvisited</td>
+                            </tr>
+
+                            <tr id="distance-row-D">
+                                <td>D</td>
+                                <td id="distance-D">∞</td>
+                                <td id="previous-D">—</td>
+                                <td id="status-D">Unvisited</td>
+                            </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="distance-explanation" id="distance-explanation">
+                            <strong>Let's begin!</strong>
+                            <p>We start at A. The distances to its neighboring locations have been calculated. Compare the unvisited distances to decide where to explore next.</p>
+                        </div>
+
+                    </div>
+
+                    <!-- GAME MESSAGE -->
+                    <div class="game-message"></div>
+
+                    <!-- FINAL RESULT -->
+                    <div class="forest-finish" style="display: none;">
+                        <h2>Shortest Path Found!</h2>
+
+                        <div class="forest-final-route" id="forest-final-route">
+                            A → ? → ? → D
+                        </div>
+
+                        <div class="forest-final-distance">
+                            Total Cost: <strong id="forest-total-cost">?</strong>
+                        </div>
+                    </div>
+
                 </div>
-
-                <div class="game-message"></div>
             </div>
-
 
             <!-- LEVEL 6: PRINCESS'S CASTLE -->
             <div id="castle-environment" style="display: none;">
@@ -792,6 +899,55 @@
         }
     }
 
+    //UPDATE RIVER
+    function updateRiver() {
+        if (!game) return;
+
+        const stonesContainer = document.querySelector("#river-environment .river-stones");
+        const knight = document.getElementById("river-knight");
+        if (!stonesContainer || !knight) return;
+
+        const currentValue = game.getRiverCurrent();
+        let activeStoneEl = null;
+
+        // Update stone labels and arrow states based on C++ linked-list connections
+        const stones = stonesContainer.querySelectorAll(".river-stone");
+        const arrows = stonesContainer.querySelectorAll(".river-arrow");
+
+        stones.forEach(function(stoneEl, i) {
+            const val = game.getRiverStone(i);
+            if (val !== -1) {
+                stoneEl.textContent = val;
+            }
+
+            const isCurrent = (Number(stoneEl.textContent) === currentValue);
+            stoneEl.classList.toggle("current-stone", isCurrent);
+            if (isCurrent) {
+                activeStoneEl = stoneEl;
+            }
+        });
+
+        arrows.forEach(function(arrowEl, i) {
+            const connected = game.getRiverConnection(i);
+            arrowEl.classList.toggle("broken", !connected);
+            arrowEl.textContent = connected ? "→" : "×";
+        });
+
+        // Smoothly slide #river-knight horizontally under the active stone
+        if (activeStoneEl) {
+            const containerRect = stonesContainer.getBoundingClientRect();
+            const stoneRect = activeStoneEl.getBoundingClientRect();
+            const knightWidth = knight.getBoundingClientRect().width || 30;
+            const targetX =
+                (stoneRect.left - containerRect.left) +
+                (stoneRect.width / 2) -
+                (knightWidth / 2);
+
+            knight.style.transform = `translateX(${targetX}px)`;
+        } else {
+            knight.style.transform = "translateX(0px)";
+        }
+    }
 
     // UPDATE HASH TABLE
 
@@ -923,6 +1079,7 @@
         if (level === 1) updateMaze();
         if (level === 2) updateTower();
         if (level === 3) updateHashTable();
+        if (level === 4) updateRiver();
 
         updateMessage();
 
