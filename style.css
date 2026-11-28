@@ -1,5 +1,11 @@
 
-/* EVERYTHING */
+/* =========================================
+   THE KNIGHT'S QUEST
+   CLEANED STYLESHEET
+   ========================================= */
+
+/* ---------- GLOBAL ---------- */
+
 * {
     box-sizing: border-box;
 }
@@ -19,7 +25,8 @@ body {
     padding: 30px 20px;
 }
 
-/* HEADER */
+/* ---------- HEADER ---------- */
+
 .game-header {
     text-align: center;
     padding: 25px 10px 30px;
@@ -45,7 +52,8 @@ body {
     line-height: 1.6;
 }
 
-/* STATUS */
+/* ---------- PLAYER STATUS ---------- */
+
 .status-bar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -74,7 +82,8 @@ body {
     font-weight: bold;
 }
 
-/* PANELS */
+/* ---------- PANELS ---------- */
+
 .game-panel,
 .level-panel {
     margin-bottom: 24px;
@@ -84,7 +93,8 @@ body {
     background: #192538;
 }
 
-/* PANEL HEADING */
+/* ---------- PANEL HEADING ---------- */
+
 .panel-heading {
     display: flex;
     align-items: center;
@@ -117,7 +127,8 @@ body {
     font-size: 14px;
 }
 
-/* GAME SCREEN */
+/* ---------- GAME SCREEN ---------- */
+
 .game-screen {
     margin: 20px 0;
     overflow: hidden;
@@ -152,7 +163,12 @@ body {
     font-size: 12px;
 }
 
-/* LANDSCAPE */
+/* =========================================
+   LEVEL 1: THE BROKEN MAZE
+   ========================================= */
+
+/* ---------- LANDSCAPE ---------- */
+
 .landscape {
     position: relative;
     min-height: 350px;
@@ -208,7 +224,8 @@ body {
     right: 15%;
 }
 
-/* MOUNTAINS */
+/* ---------- MOUNTAINS ---------- */
+
 .mountain {
     position: absolute;
     bottom: 100px;
@@ -228,14 +245,15 @@ body {
     border-bottom-color: #405766;
 }
 
-/* BACKGROUND CASTLE */
+/* ---------- BACKGROUND CASTLE ---------- */
+
 .castle-background {
     position: absolute;
     bottom: 95px;
     left: 50%;
-    transform: translateX(-50%);
     display: flex;
     align-items: flex-end;
+    transform: translateX(-50%);
     z-index: 1;
 }
 
@@ -303,7 +321,8 @@ body {
     border-radius: 18px 18px 0 0;
 }
 
-/* MAZE */
+/* ---------- MAZE ---------- */
+
 .maze {
     position: relative;
     z-index: 2;
@@ -311,6 +330,7 @@ body {
     flex-direction: column;
     align-items: center;
     width: fit-content;
+    max-width: 100%;
     margin: 25px auto;
     border: 4px solid #252e38;
     box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
@@ -326,11 +346,11 @@ body {
     justify-content: center;
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
     font-weight: bold;
 }
 
 .wall {
-    background: #59636e;
     border: 2px solid #414b56;
     background-image: linear-gradient(
             135deg,
@@ -342,6 +362,7 @@ body {
             #59636e 75%
     );
     background-size: 16px 16px;
+    background-color: #59636e;
 }
 
 .floor,
@@ -352,17 +373,9 @@ body {
     border: 1px solid #a89975;
 }
 
-.knight {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #354b68;
-    border: 2px solid #d6b56d;
-    color: white;
-    font-size: 24px;
+.knight-tile {
+    color: #f3d58a;
+    font-size: 27px;
     text-shadow: 0 2px 3px #000;
 }
 
@@ -383,7 +396,10 @@ body {
     font-size: 17px;
 }
 
-/* LESSON PANEL */
+/* =========================================
+   LESSON AND MESSAGE PANEL
+   ========================================= */
+
 .game-message {
     display: block;
     width: 100%;
@@ -485,7 +501,10 @@ body {
     line-height: 1.6;
 }
 
-/* INPUT */
+/* =========================================
+   PLAYER INPUT
+   ========================================= */
+
 .input-area {
     margin-top: 20px;
 }
@@ -556,7 +575,10 @@ button:disabled {
     background: #354b68;
 }
 
-/* LEVEL SELECT */
+/* =========================================
+   LEVEL SELECT
+   ========================================= */
+
 .level-panel h2 {
     margin: 0;
 }
@@ -615,6 +637,7 @@ button:disabled {
 
 .level-info {
     flex: 1;
+    min-width: 0;
 }
 
 .level-card h3 {
@@ -635,80 +658,165 @@ button:disabled {
     letter-spacing: 1px;
 }
 
-/* TOWER */
-.tower-scene,
-.river-scene {
+/* =========================================
+   LEVEL 2: TOWER OF TRIALS
+   ========================================= */
+
+.tower-scene {
     padding: 25px 15px;
     background: #c9bea7;
 }
 
-.tower-heading,
-.tower-scene h2,
-.river-scene h2 {
+.tower-heading {
+    margin-bottom: 8px;
     text-align: center;
     color: #403522;
+    font-size: 23px;
 }
 
-.tower-heading {
+.tower-description {
     margin-bottom: 25px;
-    font-size: 21px;
+    text-align: center;
+    color: #655943;
 }
 
-.tower-layout {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 25px;
-    flex-wrap: wrap;
-}
+/* ---------- TOWER MAP ---------- */
 
-.tower {
-    width: 210px;
-    padding: 8px;
+.tower-map-container {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 25px;
+    padding: 18px;
+    overflow-x: auto;
     background: #777064;
     border: 7px solid #514b41;
 }
 
-.tower-floor {
-    position: relative;
+.tower-map-heading {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 85px;
-    margin-bottom: 5px;
-    background: #d9ceb7;
-    border: 3px solid #8b806d;
-    border-bottom: 7px solid #70634f;
-}
-
-.floor-label {
-    color: #655943;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+    color: #f4f0e8;
     font-size: 11px;
     font-weight: bold;
+    letter-spacing: 1px;
 }
 
-.tower-item {
-    margin-top: 5px;
-    padding: 7px 12px;
-    border: 2px solid #756344;
-    background: #eee3c9;
-    color: #403522;
-    font-size: 12px;
+.tower-map {
+    display: grid;
+    grid-template-columns: repeat(15, 34px);
+    gap: 3px;
+    width: max-content;
+    margin: auto;
+    padding: 3px;
+    background: #514b41;
+}
+
+.tower-tile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 34px;
+    height: 38px;
+    font-size: 17px;
     font-weight: bold;
 }
 
-.royal-key { background: #e8d39a; }
-.potion { background: #d6a39a; }
-.shield { background: #aeb9b9; }
+.tower-wall {
+    background: #514b41;
+    border: 2px solid #39352f;
+}
+
+.tower-floor-tile {
+    background: #d9ceb7;
+    border: 2px solid #a99b82;
+}
 
 .tower-knight {
+    background: #e8d39a;
     color: #403522;
-    font-size: 30px;
+    font-size: 25px;
 }
+
+.tower-shield {
+    background: #aeb9b9;
+    color: #303b40;
+}
+
+.tower-potion {
+    background: #d6a39a;
+    color: #633b38;
+}
+
+.tower-guard {
+    background: #777064;
+    color: white;
+}
+
+.tower-royal-key {
+    background: #e8d39a;
+    color: #76551b;
+}
+
+.tower-exit {
+    background: #8fa68a;
+    color: #263d28;
+}
+
+/* ---------- TOWER LEGEND ---------- */
+
+.tower-map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    color: #f4f0e8;
+    font-size: 12px;
+}
+
+.tower-map-legend b {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 20px;
+    height: 20px;
+    margin-right: 3px;
+    background: #d9ceb7;
+    color: #403522;
+}
+
+.tower-map-legend .legend-knight {
+    background: #e8d39a;
+}
+
+.tower-map-legend .legend-shield {
+    background: #aeb9b9;
+}
+
+.tower-map-legend .legend-potion {
+    background: #d6a39a;
+}
+
+.tower-map-legend .legend-guard {
+    background: #777064;
+    color: white;
+}
+
+.tower-map-legend .legend-key {
+    background: #e8d39a;
+}
+
+.tower-map-legend .legend-exit {
+    background: #8fa68a;
+}
+
+/* ---------- STACK DISPLAY ---------- */
 
 .stack-display {
     width: 180px;
+    margin: 0 auto;
     text-align: center;
 }
 
@@ -718,12 +826,12 @@ button:disabled {
 }
 
 .stack-container {
-    min-height: 235px;
-    padding: 8px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     gap: 5px;
+    min-height: 235px;
+    padding: 8px;
     background: #777064;
     border: 6px solid #514b41;
     border-top: none;
@@ -735,6 +843,18 @@ button:disabled {
     color: #403522;
     font-size: 13px;
     font-weight: bold;
+}
+
+.royal-key {
+    background: #e8d39a;
+}
+
+.potion {
+    background: #d6a39a;
+}
+
+.shield {
+    background: #aeb9b9;
 }
 
 .stack-top-label,
@@ -752,115 +872,206 @@ button:disabled {
     font-weight: bold;
 }
 
-/* LOCKED GATE */
+/* =========================================
+   LEVEL 3: THE LOCKED GATE
+   HASH TABLE
+   ========================================= */
+
+.lock-scene,
+.lock-scene *,
+.lock-scene *::before,
+.lock-scene *::after {
+    box-sizing: border-box;
+}
+
 .lock-scene {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 300px;
-    padding: 25px;
-    background: #b9aa8d;
+    padding: 35px 20px;
+    overflow-x: auto;
+    background: #c9bea7;
 }
 
 .number-lock {
     position: relative;
-    width: 220px;
-    padding-top: 45px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
+/* ---------- GATE BODY ---------- */
+
 .lock-shackle {
-    position: absolute;
-    top: 0;
-    left: 65px;
-    width: 90px;
-    height: 85px;
-    border: 14px solid #777c80;
-    border-bottom: none;
-    border-radius: 50px 50px 0 0;
+    display: none;
 }
 
 .lock-body {
-    position: relative;
-    z-index: 1;
-    padding: 20px 15px;
-    border: 7px solid #63513b;
-    border-radius: 12px;
-    background: #b58b4e;
+    width: 100%;
+    padding: 25px;
+    border: 7px solid #514b41;
+    border-radius: 8px;
+    background: #777064;
     text-align: center;
 }
 
 .lock-label {
     margin-bottom: 15px;
-    color: #453621;
-    font-size: 13px;
+    color: #f4f0e8;
+    font-size: 23px;
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 }
 
-.lock-dial {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
-    padding: 12px;
-    border: 5px solid #65543e;
+/* ---------- KEYHOLE ---------- */
+
+.gate-keyhole {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 20px auto 12px;
+    border: 4px solid #d6b56d;
     border-radius: 50%;
-    background: #d9c69f;
+    background: #514b41;
+}
+
+.gate-keyhole .keyhole {
+    position: relative;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #d6b56d;
+}
+
+.gate-keyhole .keyhole::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 3px;
+    width: 9px;
+    height: 22px;
+    border-radius: 2px;
+    background: #d6b56d;
+}
+
+.lock-subtitle {
+    margin: 20px 0 15px;
+    color: #f4f0e8;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* ---------- HASH TABLE SLOTS ---------- */
+
+.lock-dial {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
 }
 
 .lock-number {
+    position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    height: 32px;
-    border-radius: 50%;
-    background: #8d7959;
-    color: white;
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 112px;
+    padding: 7px 3px;
+    border: 3px solid #a99b82;
+    border-radius: 5px;
+    background: #d9ceb7;
+    color: #403522;
+    font-size: 12px;
     font-weight: bold;
+    text-align: center;
+    overflow: hidden;
 }
+
+.hash-index {
+    display: block;
+    margin-bottom: 3px;
+    color: #766344;
+    font-size: 11px;
+    line-height: 1.1;
+}
+
+.hash-key {
+    display: block;
+    color: #403522;
+    font-size: 14px;
+    line-height: 1.15;
+}
+
+.hash-item {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: normal;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* EMPTY SLOT */
+
+.lock-number.empty {
+    background: #b9ad96;
+    border-color: #95866c;
+}
+
+.lock-number.empty .hash-key {
+    color: #766b55;
+}
+
+.lock-number.empty .hash-item {
+    color: #75684f;
+}
+
+/* OCCUPIED SLOT */
+
+.lock-number.occupied {
+    background: #e2d2aa;
+    border-color: #b6975b;
+}
+
+/* CURRENT SLOT */
 
 .lock-number.active {
-    background: #354b68;
-    border: 2px solid #f3d58a;
-}
-
-.lock-center {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    transform: translate(-50%, -50%);
-    border: 4px solid #8d7959;
-    border-radius: 50%;
-    background: #d9c69f;
-}
-
-.keyhole {
-    width: 9px;
-    height: 19px;
-    border-radius: 8px 8px 4px 4px;
-    background: #453621;
+    background: #f0d58d;
+    border-color: #8e6827;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 0 #665137;
 }
 
 .lock-instruction {
-    margin-top: 15px;
-    color: #453621;
-    font-size: 10px;
+    margin-top: 25px;
+    color: #f4f0e8;
+    font-size: 12px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    text-align: center;
 }
+/* =========================================
+   LEVEL 4: THE BROKEN RIVER
+   LINKED LIST
+   ========================================= */
 
-/* RIVER */
 .river-scene {
+    padding: 25px 15px;
+    background: #c9bea7;
     text-align: center;
 }
 
 .river-scene h2 {
     margin-bottom: 30px;
+    color: #403522;
 }
 
 .river {
@@ -919,15 +1130,24 @@ button:disabled {
     transition: transform 0.4s ease;
 }
 
-/* FOREST */
+/* =========================================
+   LEVEL 5: THE CURSED FOREST
+   GRAPH
+   ========================================= */
+
 .forest-scene {
     padding: 25px 15px;
     background: #d0c8ad;
     text-align: center;
 }
 
-.forest-scene h2 { color: #34442e; }
-.forest-scene p { color: #514838; }
+.forest-scene h2 {
+    color: #34442e;
+}
+
+.forest-scene p {
+    color: #514838;
+}
 
 .forest-map {
     position: relative;
@@ -940,6 +1160,8 @@ button:disabled {
     border-radius: 8px;
     background: #526b43;
 }
+
+/* ---------- TREES ---------- */
 
 .forest-tree {
     position: absolute;
@@ -980,6 +1202,8 @@ button:disabled {
 .tree-7 { left: 20%; top: 43%; }
 .tree-8 { right: 20%; top: 43%; }
 
+/* ---------- FOREST PATHS ---------- */
+
 .forest-path {
     position: absolute;
     z-index: 2;
@@ -990,11 +1214,40 @@ button:disabled {
     transform-origin: left center;
 }
 
-.path-ab { width: 210px; left: 20%; top: 27%; }
-.path-ac { width: 175px; left: 20%; top: 30%; transform: rotate(90deg); }
-.path-bc { width: 235px; left: 79%; top: 30%; transform: rotate(140deg); }
-.path-bd { width: 175px; left: 79%; top: 30%; transform: rotate(90deg); }
-.path-cd { width: 210px; left: 20%; top: 73%; }
+.path-ab {
+    width: 210px;
+    left: 20%;
+    top: 27%;
+}
+
+.path-ac {
+    width: 175px;
+    left: 20%;
+    top: 30%;
+    transform: rotate(90deg);
+}
+
+.path-bc {
+    width: 235px;
+    left: 79%;
+    top: 30%;
+    transform: rotate(140deg);
+}
+
+.path-bd {
+    width: 175px;
+    left: 79%;
+    top: 30%;
+    transform: rotate(90deg);
+}
+
+.path-cd {
+    width: 210px;
+    left: 20%;
+    top: 73%;
+}
+
+/* ---------- EDGE WEIGHTS ---------- */
 
 .path-number {
     position: absolute;
@@ -1018,6 +1271,8 @@ button:disabled {
 .weight-bd { right: 16%; top: 48%; }
 .weight-cd { left: 48%; top: 69%; }
 
+/* ---------- GRAPH NODES ---------- */
+
 .forest-node {
     position: absolute;
     z-index: 5;
@@ -1039,7 +1294,11 @@ button:disabled {
 .node-c { left: 10%; bottom: 10%; }
 .node-d { right: 10%; bottom: 10%; }
 
-/* PRINCESS CASTLE */
+/* =========================================
+   LEVEL 6: THE PRINCESS'S CASTLE
+   BINARY SEARCH TREE
+   ========================================= */
+
 .castle-scene {
     padding: 25px 10px;
     overflow-x: auto;
@@ -1047,8 +1306,13 @@ button:disabled {
     text-align: center;
 }
 
-.castle-scene h2 { color: #493b2b; }
-.castle-scene p { color: #594a36; }
+.castle-scene h2 {
+    color: #493b2b;
+}
+
+.castle-scene p {
+    color: #594a36;
+}
 
 .castle-map {
     position: relative;
@@ -1062,6 +1326,8 @@ button:disabled {
     background: #b7a17e;
 }
 
+/* ---------- CASTLE WALL ---------- */
+
 .castle-wall {
     position: absolute;
     bottom: 0;
@@ -1072,13 +1338,15 @@ button:disabled {
     background: #806b4e;
 }
 
+/* ---------- TREE CONNECTIONS ---------- */
+
 .castle-paths {
     position: absolute;
     top: 0;
     left: 0;
+    z-index: 1;
     width: 100%;
     height: 100%;
-    z-index: 1;
 }
 
 .castle-paths line {
@@ -1086,6 +1354,8 @@ button:disabled {
     stroke-width: 12;
     stroke-linecap: square;
 }
+
+/* ---------- CASTLE ROOMS ---------- */
 
 .castle-room {
     position: absolute;
@@ -1114,13 +1384,48 @@ button:disabled {
     background: #594832;
 }
 
-.root-room { left: 50%; top: 18px; width: 120px; height: 112px; }
-.room-30 { left: 25%; top: 155px; }
-.room-70 { left: 75%; top: 155px; }
-.room-20 { left: 12.5%; top: 300px; }
-.room-40 { left: 37.5%; top: 300px; }
-.princess-room { left: 62.5%; top: 300px; background: #b99b67; border-color: #6b4c2d; }
-.room-80 { left: 87.5%; top: 300px; }
+/* ROOM POSITIONS */
+
+.root-room {
+    left: 50%;
+    top: 18px;
+    width: 120px;
+    height: 112px;
+}
+
+.room-30 {
+    left: 25%;
+    top: 155px;
+}
+
+.room-70 {
+    left: 75%;
+    top: 155px;
+}
+
+.room-20 {
+    left: 12.5%;
+    top: 300px;
+}
+
+.room-40 {
+    left: 37.5%;
+    top: 300px;
+}
+
+.princess-room {
+    left: 62.5%;
+    top: 300px;
+    background: #b99b67;
+    border-color: #6b4c2d;
+}
+
+.room-80 {
+    left: 87.5%;
+    top: 300px;
+}
+
+/* ---------- ROOM DETAILS ---------- */
 
 .castle-number {
     margin-bottom: 7px;
@@ -1129,7 +1434,9 @@ button:disabled {
     font-weight: bold;
 }
 
-.princess-room .castle-number { color: #493b2b; }
+.princess-room .castle-number {
+    color: #493b2b;
+}
 
 .castle-window {
     width: 27px;
@@ -1173,12 +1480,14 @@ button:disabled {
     font-size: 10px;
 }
 
-/* HIDE OLD TERMINAL */
+/* ---------- OLD TERMINAL ---------- */
+
 .cpp-terminal {
     display: none !important;
 }
 
-/* FOOTER */
+/* ---------- FOOTER ---------- */
+
 footer {
     padding: 15px 0;
     color: #8f9db2;
@@ -1187,7 +1496,10 @@ footer {
     text-align: center;
 }
 
-/* INTRO SCREEN */
+/* =========================================
+   INTRO SCREEN
+   ========================================= */
+
 body.quest-not-started {
     background: #101827;
 }
@@ -1197,10 +1509,10 @@ body.quest-not-started .game-container {
 }
 
 #intro-screen {
-    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    min-height: 100vh;
     padding: 35px 20px;
     background: #263c4c;
 }
@@ -1224,7 +1536,8 @@ body.quest-not-started .game-container {
     background: #d6b56d;
 }
 
-/* INTRO CASTLE */
+/* ---------- INTRO CASTLE ---------- */
+
 .intro-castle {
     width: 100%;
     max-width: 550px;
@@ -1337,7 +1650,8 @@ body.quest-not-started .game-container {
     font-size: 40px;
 }
 
-/* INTRO STORY */
+/* ---------- INTRO STORY ---------- */
+
 .intro-content h2 {
     margin: 22px 0 12px;
     color: #f3d58a;
@@ -1352,7 +1666,8 @@ body.quest-not-started .game-container {
     line-height: 1.8;
 }
 
-/* INTRO BUTTON */
+/* ---------- INTRO BUTTON ---------- */
+
 #intro-start-button {
     min-width: 220px;
     padding: 16px 30px;
@@ -1384,433 +1699,46 @@ body.quest-started #intro-screen {
     display: none;
 }
 
-/* MOBILE */
-@media (max-width: 650px) {
-    .game-container {
-        padding: 15px 12px;
-    }
+/* =========================================
+   DEVELOPER MODE
+   ========================================= */
 
-    .game-panel,
-    .level-panel {
-        padding: 16px;
-    }
-
-    .status-bar {
-        gap: 7px;
-    }
-
-    .status-item {
-        padding: 12px 5px;
-    }
-
-    .status-item span:last-child {
-        font-size: 15px;
-    }
-
-    .level-list {
-        grid-template-columns: 1fr;
-    }
-
-    .input-row {
-        flex-direction: column;
-    }
-
-    .input-row button {
-        width: 100%;
-    }
-
-    .landscape {
-        min-height: 310px;
-        padding-left: 3px;
-        padding-right: 3px;
-    }
-
-    .tile {
-        width: min(9vw, 40px);
-        height: min(9vw, 40px);
-    }
-
-    .maze {
-        max-width: 100%;
-    }
-
-    .castle-background {
-        transform: translateX(-50%) scale(0.75);
-        transform-origin: bottom;
-    }
-
-    .mountain {
-        border-left-width: 65px;
-        border-right-width: 65px;
-        border-bottom-width: 100px;
-    }
-
-    .world-top {
-        gap: 8px;
-    }
-
-    .world-location {
-        font-size: 10px;
-        text-align: right;
-    }
-
-    .game-message {
-        padding: 18px;
-    }
-
-    .lesson-heading h3 {
-        font-size: 18px;
-    }
-
-    .lesson-content {
-        font-size: 13px;
-    }
-
-    .lesson-content .lesson-code {
-        font-size: 12px;
-    }
-
-    #intro-screen {
-        padding: 25px 16px;
-    }
-
-    .intro-castle {
-        height: 200px;
-    }
-
-    .intro-story {
-        font-size: 14px;
-    }
-}
-#tower-map {
-    display: grid;
-    grid-template-columns: repeat(15, 28px);
-    gap: 2px;
-    justify-content: center;
+#developer-button,
+#developer-login button,
+#developer-level-menu button {
+    cursor: pointer;
 }
 
-.tower-cell {
-    width: 28px;
-    height: 35px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #d9ceb7;
-    color: #403522;
-    font-size: 15px;
-    font-weight: bold;
+#developer-button {
+    display: block;
+    margin: 15px auto;
 }
 
-.tower-wall {
-    background: #777064;
-}
-
-.tower-knight-cell {
-    background: #e8d39a;
-    color: #403522;
-    font-size: 23px;
-}
-/* LEVEL 2: TOWER MAP */
-
-.tower-scene {
-    padding: 25px 15px;
-    background: #c9bea7;
-}
-
-.tower-heading {
-    text-align: center;
-    color: #403522;
-    font-size: 23px;
-    margin-bottom: 8px;
-}
-
-.tower-description {
-    text-align: center;
-    color: #655943;
-    margin-bottom: 25px;
-}
-
-.tower-map-container {
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto 25px;
-    padding: 18px;
-    background: #777064;
-    border: 7px solid #514b41;
-    overflow-x: auto;
-}
-
-.tower-map-heading {
-    display: flex;
-    justify-content: space-between;
-    color: #f4f0e8;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
-}
-
-.tower-map {
-    display: grid;
-    grid-template-columns: repeat(15, 34px);
-    gap: 3px;
-    width: max-content;
-    margin: auto;
-    background: #514b41;
-    padding: 3px;
-}
-
-.tower-tile {
-    width: 34px;
-    height: 38px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 17px;
-    font-weight: bold;
-    box-sizing: border-box;
-}
-
-.tower-wall {
-    background: #514b41;
-    border: 2px solid #39352f;
-}
-
-.tower-floor-tile {
-    background: #d9ceb7;
-    border: 2px solid #a99b82;
-}
-
-.tower-knight {
-    background: #e8d39a;
-    color: #403522;
-    font-size: 25px;
-}
-
-.tower-shield {
-    background: #aeb9b9;
-    color: #303b40;
-}
-
-.tower-potion {
-    background: #d6a39a;
-    color: #633b38;
-}
-
-.tower-guard {
-    background: #777064;
-    color: white;
-}
-
-.tower-royal-key {
-    background: #e8d39a;
-    color: #76551b;
-}
-
-.tower-exit {
-    background: #8fa68a;
-    color: #263d28;
-}
-
-.tower-map-legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 16px;
-    color: #f4f0e8;
-    font-size: 12px;
-}
-
-.tower-map-legend b {
-    display: inline-flex;
-    width: 20px;
-    height: 20px;
-    justify-content: center;
-    align-items: center;
-    margin-right: 3px;
-    color: #403522;
-    background: #d9ceb7;
-}
-
-.tower-map-legend .legend-knight {
-    background: #e8d39a;
-}
-
-.tower-map-legend .legend-shield {
-    background: #aeb9b9;
-}
-
-.tower-map-legend .legend-potion {
-    background: #d6a39a;
-}
-
-.tower-map-legend .legend-guard {
-    background: #777064;
-    color: white;
-}
-
-.tower-map-legend .legend-key {
-    background: #e8d39a;
-}
-
-.tower-map-legend .legend-exit {
-    background: #8fa68a;
-}
-
-/* LEVEL 3: ROYAL GATE HASH TABLE REDESIGN */
-
-.lock-scene {
-    padding: 35px 15px;
-    background: #c9bea7;
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.number-lock {
-    width: 100%;
-    max-width: 760px;
-    position: relative;
-}
-
-.lock-shackle {
-    display: none;
-}
-
-.lock-body {
-    width: 100%;
-    padding: 25px 20px;
-    background: #777064;
-    border: 7px solid #514b41;
+#developer-login,
+#developer-level-menu {
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 24px;
+    border: 1px solid #b99b63;
     border-radius: 8px;
-    box-sizing: border-box;
-}
-
-.lock-label {
+    background: #1c293b;
     text-align: center;
-    color: #f4f0e8;
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 3px;
 }
 
-.gate-keyhole {
-    width: 65px;
-    height: 65px;
-    margin: 20px auto 12px;
-    border-radius: 50%;
-    background: #514b41;
-    border: 4px solid #d6b56d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.gate-keyhole .keyhole {
-    width: 15px;
-    height: 15px;
-    background: #d6b56d;
-    border-radius: 50%;
-    position: relative;
-}
-
-.gate-keyhole .keyhole::after {
-    content: "";
-    position: absolute;
-    width: 9px;
-    height: 22px;
-    background: #d6b56d;
-    left: 3px;
-    top: 10px;
-    border-radius: 2px;
-}
-
-.lock-subtitle {
-    text-align: center;
-    color: #f4f0e8;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin: 20px 0 15px;
-}
-
-.lock-dial {
-    display: grid;
-    grid-template-columns: repeat(11, minmax(0, 1fr));
-    gap: 7px;
+#developer-login input {
+    display: block;
     width: 100%;
+    padding: 12px;
+    margin: 15px 0;
 }
 
-.lock-number {
-    min-width: 0;
-    height: 75px;
-    box-sizing: border-box;
-    background: #d9ceb7;
-    border: 3px solid #a99b82;
-    border-radius: 5px;
-    color: #403522;
-    font-size: 17px;
-    font-weight: bold;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding-top: 7px;
-    position: relative;
+#developer-level-menu button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
 }
 
-.lock-number::after {
-    content: "";
-    width: 65%;
-    height: 20px;
-    margin-top: 9px;
-    border: 2px solid #a99b82;
-    border-radius: 3px;
-    background: #c9bea7;
-}
-
-.lock-number.active {
-    background: #e8d39a;
-    border-color: #d6b56d;
-    color: #403522;
-    transform: translateY(-3px);
-}
-
-.lock-number.active::after {
-    background: #d6b56d;
-    border-color: #76551b;
-}
-
-.lock-center {
-    display: none;
-}
-
-.lock-instruction {
-    margin-top: 22px;
-    text-align: center;
-    color: #f4f0e8;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-@media (max-width: 600px) {
-    .lock-body {
-        padding: 20px 10px;
-    }
-
-    .lock-dial {
-        gap: 3px;
-    }
-
-    .lock-number {
-        height: 62px;
-        font-size: 12px;
-        padding-top: 6px;
-    }
-
-    .lock-number::after {
-        height: 14px;
-        margin-top: 8px;
-    }
+#developer-message {
+    color: #e99a8c;
 }

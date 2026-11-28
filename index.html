@@ -50,6 +50,39 @@
         <button id="intro-start-button" type="button" disabled>
             LOADING GAME...
         </button>
+        <button id="developer-button" type="button" disabled>
+            DEVELOPER MODE
+        </button>
+
+        <div id="developer-login" style="display: none;">
+            <h2>DEVELOPER ACCESS</h2>
+            <p>Enter your password to access level testing.</p>
+
+            <input
+                    type="password"
+                    id="developer-password"
+                    placeholder="Developer password"
+            >
+
+            <button id="unlock-developer" type="button">UNLOCK</button>
+            <button id="developer-back" type="button">BACK</button>
+
+            <p id="developer-message"></p>
+        </div>
+
+        <div id="developer-level-menu" style="display: none;">
+            <h2>LEVEL TESTING</h2>
+            <p>Select a level to test individually.</p>
+
+            <button onclick="startTestLevel(1)">01 - Broken Maze</button>
+            <button onclick="startTestLevel(2)">02 - Tower of Trials</button>
+            <button onclick="startTestLevel(3)">03 - Locked Gate</button>
+            <button onclick="startTestLevel(4)">04 - Broken River</button>
+            <button onclick="startTestLevel(5)">05 - Cursed Forest</button>
+            <button onclick="startTestLevel(6)">06 - Princess's Castle</button>
+
+            <button id="developer-menu-back" type="button">BACK</button>
+        </div>
 
         <p id="intro-loading">Preparing your adventure...</p>
 
@@ -532,7 +565,11 @@
 <script src="build-wasm/KnightsQuest.js"></script>
 
 <script>
+
     let game = null;
+
+    const DEVELOPER_PASSWORD = "KNIGHT2026";
+    let developerUnlocked = false;
 
     const levelNames = [
         "The Broken Maze",
@@ -572,6 +609,17 @@
     const introLoading =
         document.getElementById("intro-loading");
 
+    const developerButton =
+        document.getElementById("developer-button");
+
+    const developerLogin =
+        document.getElementById("developer-login");
+
+    const developerLevelMenu =
+        document.getElementById("developer-level-menu");
+
+
+    // FORMAT LESSON TEXT
 
     function formatLessonText(text) {
         const container = document.createElement("div");
@@ -641,6 +689,8 @@
     }
 
 
+    // UPDATE MESSAGE
+
     function updateMessage() {
         const level = game.getLevel();
         const environment = environments[level - 1];
@@ -686,6 +736,9 @@
             message.appendChild(challenge);
         }
     }
+
+
+    // UPDATE MAZE
 
     function updateMaze() {
         if (!game) return;
@@ -740,6 +793,7 @@
     }
 
 
+    // UPDATE HASH TABLE
 
     function updateHashTable() {
         if (!game) return;
@@ -764,8 +818,10 @@
         }
     }
 
-    function updateTower() {
 
+    // UPDATE TOWER
+
+    function updateTower() {
         const towerMap = document.getElementById("tower-map");
 
         if (!towerMap || !game) return;
@@ -776,9 +832,7 @@
         const knightColumn = game.getTowerKnightColumn();
 
         for (let row = 0; row < 7; row++) {
-
             for (let column = 0; column < 15; column++) {
-
                 const tile = document.createElement("div");
                 tile.className = "tower-tile";
 
@@ -795,32 +849,21 @@
                 }
 
                 if (row === knightRow && column === knightColumn) {
-
                     tile.classList.add("tower-knight");
                     tile.textContent = "♞";
-
                 } else if (character === "S") {
-
                     tile.classList.add("tower-shield");
                     tile.textContent = "S";
-
                 } else if (character === "P") {
-
                     tile.classList.add("tower-potion");
                     tile.textContent = "P";
-
                 } else if (character === "G") {
-
                     tile.classList.add("tower-guard");
                     tile.textContent = "G";
-
                 } else if (character === "R") {
-
                     tile.classList.add("tower-royal-key");
                     tile.textContent = "R";
-
                 } else if (character === "E") {
-
                     tile.classList.add("tower-exit");
                     tile.textContent = "E";
                 }
@@ -829,6 +872,9 @@
             }
         }
     }
+
+
+    // UPDATE GAME
 
     function updateGame() {
         if (!game) return;
@@ -874,26 +920,23 @@
             }
         );
 
-        if (level === 1) {
-            updateMaze();
-        }
-
-        if (level === 2) {
-            updateTower();
-        }
-
-        if (level === 3) {
-            updateHashTable();
-        }
+        if (level === 1) updateMaze();
+        if (level === 2) updateTower();
+        if (level === 3) updateHashTable();
 
         updateMessage();
 
         if (game.isGameOver() || game.isGameComplete()) {
             input.disabled = true;
             submitButton.disabled = true;
+        } else {
+            input.disabled = false;
+            submitButton.disabled = false;
         }
     }
 
+
+    // NORMAL FULL GAME
 
     function startQuest() {
         if (!game) return;
@@ -914,6 +957,98 @@
     }
 
 
+    // DEVELOPER MODE
+
+    developerButton.addEventListener("click", function() {
+        developerLogin.style.display = "block";
+        developerLevelMenu.style.display = "none";
+
+        document.getElementById("developer-password").value = "";
+        document.getElementById("developer-message").textContent = "";
+    });
+
+
+    function unlockDeveloperMode() {
+        const password =
+            document.getElementById("developer-password").value;
+
+        const message =
+            document.getElementById("developer-message");
+
+        if (password === DEVELOPER_PASSWORD) {
+            developerUnlocked = true;
+
+            developerLogin.style.display = "none";
+            developerLevelMenu.style.display = "block";
+
+            message.textContent = "";
+        } else {
+            message.textContent = "Incorrect password. Try again.";
+        }
+    }
+
+
+    document.getElementById("unlock-developer")
+        .addEventListener("click", unlockDeveloperMode);
+
+
+    document.getElementById("developer-password")
+        .addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                unlockDeveloperMode();
+            }
+        });
+
+
+    // BACK BUTTONS
+
+    document.getElementById("developer-back")
+        .addEventListener("click", function() {
+            developerLogin.style.display = "none";
+        });
+
+
+    document.getElementById("developer-menu-back")
+        .addEventListener("click", function() {
+            developerLevelMenu.style.display = "none";
+        });
+
+
+    // START AN INDIVIDUAL LEVEL
+
+    function startTestLevel(selectedLevel) {
+        if (!game || !developerUnlocked) return;
+
+        if (selectedLevel < 1 || selectedLevel > 6) return;
+
+        // Hide developer screens
+        developerLogin.style.display = "none";
+        developerLevelMenu.style.display = "none";
+
+        // Enter game
+        document.body.classList.remove("quest-not-started");
+        document.body.classList.add("quest-started");
+
+        // Initialize selected C++ level directly
+        game.startBrowserLevel(selectedLevel);
+
+        // Prepare player input
+        input.value = "";
+        input.disabled = false;
+        submitButton.disabled = false;
+
+        // Hide the normal start button
+        startButton.style.display = "none";
+
+        // Update the selected level's visuals and lesson
+        updateGame();
+
+        input.focus();
+    }
+
+
+    // SUBMIT ANSWER
+
     function submitAnswer() {
         if (!game || input.disabled) return;
 
@@ -929,6 +1064,8 @@
     }
 
 
+    // HINT
+
     function getHint() {
         if (!game) return;
 
@@ -936,6 +1073,8 @@
         updateGame();
     }
 
+
+    // EVENT LISTENERS
 
     introStartButton.addEventListener("click", startQuest);
     startButton.addEventListener("click", startQuest);
@@ -947,11 +1086,15 @@
     });
 
 
+    // LOAD C++ GAME
+
     createKnightsQuest().then(function(Module) {
         game = new Module.Game();
 
         introStartButton.disabled = false;
         introStartButton.textContent = "START QUEST";
+
+        developerButton.disabled = false;
 
         introLoading.textContent = "Your adventure is ready!";
 
@@ -961,6 +1104,8 @@
         console.error("Could not load the C++ game:", error);
 
         introStartButton.disabled = true;
+        developerButton.disabled = true;
+
         introLoading.textContent =
             "Unable to load the game. Please refresh the page.";
     });
