@@ -1,1312 +1,548 @@
-
-/* =========================================
-   THE KNIGHT'S QUEST
-   CLEANED STYLESHEET
-   ========================================= */
-
-/* ---------- GLOBAL ---------- */
-
+/* ========================================= THE KNIGHT'S QUEST SIMPLE STUDENT-BUILT STYLE ========================================= */
 * {
     box-sizing: border-box;
 }
-
 body {
-    margin: 0;
-    min-height: 100vh;
-    background: #101827;
-    color: #f4f0e8;
-    font-family: Arial, sans-serif;
+    margin: 0; min-height: 100vh; background: #101827; color: #f4f0e8; font-family: Arial, sans-serif;
 }
-
 .game-container {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 30px 20px;
+    width: 100%; max-width: 1100px; margin: 0 auto; padding: 25px 20px;
 }
-
-/* ---------- HEADER ---------- */
-
 .game-header {
-    text-align: center;
-    padding: 25px 10px 30px;
+    text-align: center; padding: 20px 10px 25px;
 }
-
 .subtitle {
-    color: #d6b56d;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 3px;
+    color: #d6b56d; font-size: 12px; font-weight: bold; letter-spacing: 2px;
 }
-
 .game-header h1 {
-    margin: 12px 0;
-    color: #f3d58a;
-    font-size: clamp(32px, 6vw, 52px);
+    margin: 12px 0; color: #f3d58a; font-size: clamp(30px, 6vw, 48px);
 }
-
 .description {
-    max-width: 540px;
-    margin: 0 auto;
-    color: #bac5d6;
-    line-height: 1.6;
+    max-width: 540px; margin: 0 auto; color: #bac5d6; line-height: 1.6;
 }
-
-/* ---------- PLAYER STATUS ---------- */
-
 .status-bar {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 20px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;
 }
-
 .status-item {
-    padding: 15px;
-    border: 1px solid #33435c;
-    border-radius: 10px;
-    background: #1a2639;
-    text-align: center;
+    padding: 12px; border: 1px solid #46536a; background: #1a2639; text-align: center;
 }
-
 .status-label {
-    display: block;
-    margin-bottom: 7px;
-    color: #a8b5c9;
-    font-size: 11px;
-    letter-spacing: 2px;
+    display: block; margin-bottom: 6px; color: #a8b5c9; font-size: 11px; letter-spacing: 1px;
 }
-
 .status-item span:last-child {
-    font-size: 18px;
-    font-weight: bold;
+    font-size: 18px; font-weight: bold;
 }
-
-/* ---------- PANELS ---------- */
-
 .game-panel,
 .level-panel {
-    margin-bottom: 24px;
-    padding: 24px;
-    border: 1px solid #33435c;
-    border-radius: 14px;
-    background: #192538;
+    margin-bottom: 22px; padding: 22px; border: 1px solid #46536a; background: #192538;
 }
-
-/* ---------- PANEL HEADING ---------- */
-
 .panel-heading {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid #33435c;
+    display: flex; align-items: center; gap: 14px; padding-bottom: 15px; border-bottom: 1px solid #46536a;
 }
-
 .panel-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    border-radius: 10px;
-    background: #35425a;
-    color: #f3d58a;
-    font-size: 28px;
+    display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; flex-shrink: 0; border: 1px solid #d6b56d; color: #f3d58a; font-size: 25px;
 }
-
 .panel-heading h2 {
-    margin: 0 0 6px;
-    font-size: 21px;
+    margin: 0 0 5px; font-size: 20px;
 }
-
 .panel-heading p {
-    margin: 0;
-    color: #d6b56d;
-    font-size: 14px;
+    margin: 0; color: #d6b56d; font-size: 13px;
 }
-
-/* ---------- GAME SCREEN ---------- */
-
 .game-screen {
-    margin: 20px 0;
-    overflow: hidden;
-    border: 1px solid #34445d;
-    border-radius: 12px;
-    background: #0d1522;
+    margin: 18px 0; overflow: hidden; border: 1px solid #46536a; background: #0d1522;
 }
-
 .game-world {
     width: 100%;
 }
-
 .world-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 18px;
-    background: #182438;
-    border-bottom: 1px solid #34445d;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 15px; background: #1a2639; border-bottom: 1px solid #46536a;
 }
-
 .world-label {
-    color: #d6b56d;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
+    color: #d6b56d; font-size: 11px; font-weight: bold; letter-spacing: 1px;
 }
-
 .world-location {
-    color: #bac5d6;
-    font-size: 12px;
+    color: #bac5d6; font-size: 12px;
 }
-
-/* =========================================
-   LEVEL 1: THE BROKEN MAZE
-   ========================================= */
-
-/* ---------- LANDSCAPE ---------- */
-
+/* ========================================= LEVEL 1: THE BROKEN MAZE ========================================= */
 .landscape {
-    position: relative;
-    min-height: 350px;
-    padding: 25px 10px;
-    background: linear-gradient(
-            to bottom,
-            #233c58 0%,
-            #395c7a 45%,
-            #718b69 46%,
-            #526c48 100%
-    );
-    overflow: hidden;
+    position: relative; min-height: 350px; padding: 25px 10px; overflow: hidden; background: #526b78;
 }
-
 .cloud {
-    position: absolute;
-    width: 65px;
-    height: 18px;
-    background: #dce4e6;
-    border-radius: 30px;
-    opacity: 0.55;
+    position: absolute; width: 65px; height: 18px; background: #dce4e6; opacity: 0.5;
 }
-
 .cloud::before,
 .cloud::after {
-    content: "";
-    position: absolute;
-    background: #dce4e6;
-    border-radius: 50%;
+    content: ""; position: absolute; background: #dce4e6; border-radius: 50%;
 }
-
 .cloud::before {
-    width: 25px;
-    height: 25px;
-    top: -10px;
-    left: 12px;
+    width: 24px; height: 24px; top: -10px; left: 10px;
 }
-
 .cloud::after {
-    width: 30px;
-    height: 30px;
-    top: -14px;
-    right: 8px;
+    width: 28px; height: 28px; top: -13px; right: 8px;
 }
-
 .cloud-one {
-    top: 45px;
-    left: 12%;
+    top: 45px; left: 12%;
 }
-
 .cloud-two {
-    top: 75px;
-    right: 15%;
+    top: 75px; right: 15%;
 }
-
-/* ---------- MOUNTAINS ---------- */
-
 .mountain {
-    position: absolute;
-    bottom: 100px;
-    width: 0;
-    height: 0;
-    border-left: 100px solid transparent;
-    border-right: 100px solid transparent;
-    border-bottom: 150px solid #344b5c;
+    position: absolute; bottom: 100px; width: 0; height: 0; border-left: 100px solid transparent; border-right: 100px solid transparent; border-bottom: 150px solid #344b5c;
 }
-
 .mountain-one {
     left: -50px;
 }
-
 .mountain-two {
-    right: -80px;
-    border-bottom-color: #405766;
+    right: -80px; border-bottom-color: #405766;
 }
-
-/* ---------- BACKGROUND CASTLE ---------- */
-
 .castle-background {
-    position: absolute;
-    bottom: 95px;
-    left: 50%;
-    display: flex;
-    align-items: flex-end;
-    transform: translateX(-50%);
-    z-index: 1;
+    position: absolute; bottom: 95px; left: 50%; display: flex; align-items: flex-end; transform: translateX(-50%); z-index: 1;
 }
-
 .castle-tower {
-    position: relative;
-    width: 65px;
-    height: 100px;
-    background: #777b83;
-    border: 3px solid #4c5058;
+    position: relative; width: 65px; height: 100px; background: #777b83; border: 3px solid #4c5058;
 }
-
 .tower-left {
     height: 85px;
 }
-
 .tower-right {
     height: 90px;
 }
-
 .castle-roof {
-    position: absolute;
-    top: -30px;
-    left: -8px;
-    width: 0;
-    height: 0;
-    border-left: 35px solid transparent;
-    border-right: 35px solid transparent;
-    border-bottom: 30px solid #76534a;
+    position: absolute; top: -30px; left: -8px; width: 0; height: 0; border-left: 35px solid transparent; border-right: 35px solid transparent; border-bottom: 30px solid #76534a;
 }
-
 .castle-building {
-    position: relative;
-    width: 110px;
-    height: 125px;
-    background: #8b8e94;
-    border: 3px solid #50545c;
+    position: relative; width: 110px; height: 125px; background: #8b8e94; border: 3px solid #50545c;
 }
-
 .castle-building .castle-roof {
-    left: 15px;
-    border-left-width: 40px;
-    border-right-width: 40px;
-    border-bottom-color: #6d4844;
+    left: 15px; border-left-width: 40px; border-right-width: 40px; border-bottom-color: #6d4844;
 }
-
 .castle-window {
-    position: absolute;
-    top: 25px;
-    left: 40px;
-    width: 22px;
-    height: 30px;
-    background: #273849;
-    border: 3px solid #4e555d;
-    border-radius: 50% 50% 0 0;
+    position: absolute; top: 25px; left: 40px; width: 27px; height: 35px; background: #d5bd91; border: 4px solid #594832; border-radius: 15px 15px 0 0;
 }
-
 .castle-door {
-    position: absolute;
-    bottom: 0;
-    left: 35px;
-    width: 35px;
-    height: 50px;
-    background: #49382e;
-    border: 3px solid #34281f;
-    border-radius: 18px 18px 0 0;
+    position: absolute; bottom: 0; left: 35px; width: 35px; height: 50px; background: #49382e; border: 3px solid #34281f; border-radius: 18px 18px 0 0;
 }
-
-/* ---------- MAZE ---------- */
-
 .maze {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: fit-content;
-    max-width: 100%;
-    margin: 25px auto;
-    border: 4px solid #252e38;
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+    position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: fit-content; max-width: 100%; margin: 25px auto; border: 3px solid #252e38;
 }
-
 .maze-row {
     display: flex;
 }
-
 .tile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-    font-weight: bold;
+    display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; font-weight: bold;
 }
-
 .wall {
-    border: 2px solid #414b56;
-    background-image: linear-gradient(
-            135deg,
-            #68737e 25%,
-            #59636e 25%,
-            #59636e 50%,
-            #68737e 50%,
-            #68737e 75%,
-            #59636e 75%
-    );
-    background-size: 16px 16px;
-    background-color: #59636e;
+    border: 1px solid #414b56; background: #59636e;
 }
-
 .floor,
 .knight-tile,
 .treasure,
 .hazard {
-    background: #c2b28c;
-    border: 1px solid #a89975;
+    background: #c2b28c; border: 1px solid #a89975;
 }
-
 .knight-tile {
-    color: #f3d58a;
-    font-size: 27px;
-    text-shadow: 0 2px 3px #000;
+    color: #f3d58a; font-size: 27px;
 }
-
 .treasure {
-    color: #8c5715;
-    font-size: 23px;
+    color: #8c5715; font-size: 23px;
 }
-
 .hazard {
-    color: #b52b25;
-    font-size: 23px;
+    color: #b52b25; font-size: 23px;
 }
-
 .exit {
-    background: #4b7454;
-    border: 2px solid #35563c;
-    color: #f4f0e8;
-    font-size: 17px;
+    background: #4b7454; border: 2px solid #35563c; color: #f4f0e8; font-size: 17px;
 }
-/* =========================================
-   LESSON AND MESSAGE PANEL
-   ========================================= */
-
+/* ========================================= LESSON AND MESSAGE ========================================= */
 .game-message {
-    display: block;
-    width: 100%;
-    padding: 25px 28px;
-    border-top: 1px solid #34445d;
-    background: transparent;
+    display: block; width: 100%; padding: 22px 25px; border-top: 1px solid #46536a; background: transparent;
 }
-
 .lesson-heading {
-    padding-bottom: 16px;
-    margin-bottom: 18px;
-    border-bottom: 1px solid #3a4b64;
+    padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid #46536a;
 }
-
 .lesson-heading-label {
-    margin: 0 0 8px;
-    color: #d6b56d;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
+    margin: 0 0 8px; color: #d6b56d; font-size: 11px; font-weight: bold; letter-spacing: 1px;
 }
-
 .lesson-heading h3 {
-    margin: 0;
-    color: #f3d58a;
-    font-size: 21px;
+    margin: 0; color: #f3d58a; font-size: 20px;
 }
-
 .lesson-content {
-    color: #e1e6ed;
-    font-size: 14px;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
+    color: #e1e6ed; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere;
 }
-
 .lesson-content p {
-    margin: 0 0 13px;
+    margin: 0 0 12px;
 }
-
 .lesson-content .lesson-section-title {
-    margin: 22px 0 9px;
-    color: #f3d58a;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    margin: 20px 0 8px; color: #f3d58a; font-size: 13px; font-weight: bold;
 }
-
 .lesson-content .lesson-section-title:first-child {
     margin-top: 0;
 }
-
 .lesson-content .lesson-code {
-    display: block;
-    margin: 10px 0 15px;
-    padding: 13px 16px;
-    overflow-x: auto;
-    border: 1px solid #3a4b64;
-    border-radius: 6px;
-    background: #101a2a;
-    color: #d9e4f2;
-    font-family: Consolas, monospace;
-    font-size: 13px;
-    line-height: 1.7;
-    white-space: pre-wrap;
+    display: block; margin: 10px 0 15px; padding: 12px; overflow-x: auto; border: 1px solid #46536a; background: #101a2a; color: #d9e4f2; font-family: Consolas, monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap;
 }
-
-/* CHALLENGE: KEEP TEXT, REMOVE DECORATIVE BOX */
-
 .lesson-challenge {
-    margin-top: 22px;
-    padding: 0;
-    border: none;
-    border-left: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    margin-top: 20px; padding: 0; border: none; background: transparent;
 }
-
 .lesson-challenge-label {
-    margin: 0 0 7px;
-    color: #f3d58a;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
+    margin: 0 0 7px; color: #f3d58a; font-size: 11px; font-weight: bold; letter-spacing: 1px;
 }
-
 .lesson-challenge p:last-child {
-    margin: 0;
-    color: #e1eaf5;
-    font-size: 14px;
-    line-height: 1.7;
+    margin: 0; color: #e1eaf5; font-size: 14px; line-height: 1.6;
 }
-
-/* FEEDBACK: PLAIN TEXT */
-
 .lesson-feedback {
-    margin-top: 15px;
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    color: #d6e2f0;
-    font-size: 13px;
-    line-height: 1.6;
-    box-shadow: none;
+    margin-top: 14px; padding: 0; border: none; background: transparent; color: #d6e2f0; font-size: 13px; line-height: 1.6;
 }
-
-/* =========================================
-   PLAYER INPUT
-   ========================================= */
-
+/* ========================================= PLAYER INPUT ========================================= */
 .input-area {
-    margin-top: 20px;
+    margin-top: 18px;
 }
-
 .input-area label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 14px;
-    font-weight: bold;
+    display: block; margin-bottom: 8px; font-size: 14px; font-weight: bold;
 }
-
 .input-row {
-    display: flex;
-    gap: 10px;
+    display: flex; gap: 10px;
 }
-
 input {
-    width: 100%;
-    min-width: 0;
-    padding: 13px;
-    border: 1px solid #465a77;
-    border-radius: 8px;
-    outline: none;
-    background: #101827;
-    color: white;
-    font-size: 15px;
+    width: 100%; min-width: 0; padding: 11px; border: 1px solid #65758d; border-radius: 0; outline: none; background: #101827; color: white; font-size: 15px;
 }
-
 input:focus {
     border-color: #d6b56d;
 }
-
 button {
-    padding: 12px 18px;
-    border: 1px solid #d6b56d;
-    border-radius: 8px;
-    background: #d6b56d;
-    color: #172033;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s;
+    padding: 11px 17px; border: 1px solid #d6b56d; border-radius: 0; background: #d6b56d; color: #172033; font-size: 14px; font-weight: bold; cursor: pointer;
 }
-
 button:hover {
     background: #f3d58a;
 }
-
 button:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
+    opacity: 0.55; cursor: not-allowed;
 }
-
 .action-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 12px;
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
 }
-
 #hint-button {
-    border-color: #536986;
-    background: #273850;
-    color: #f4f0e8;
+    border-color: #65758d; background: #273850; color: #f4f0e8;
 }
-
 #hint-button:hover {
     background: #354b68;
 }
-
-/* =========================================
-   LEVEL SELECT
-   ========================================= */
-
+/* ========================================= LEVEL SELECT ========================================= */
 .level-panel h2 {
     margin: 0;
 }
-
 .journey-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;
 }
-
 .journey-heading .subtitle {
     margin-bottom: 7px;
 }
-
 .journey-count {
-    padding: 7px 12px;
-    border: 1px solid #465a77;
-    border-radius: 20px;
-    color: #a8b5c9;
-    font-size: 11px;
+    padding: 6px 10px; border: 1px solid #465a77; color: #a8b5c9; font-size: 11px;
 }
-
 .level-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
 }
-
 .level-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 15px;
-    border: 1px solid #33435c;
-    border-radius: 10px;
-    background: #141f30;
-    transition: background 0.2s, border-color 0.2s;
+    display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid #46536a; background: #141f30;
 }
-
 .level-card:hover {
-    border-color: #657d9c;
-    background: #1d2b40;
+    border-color: #d6b56d; background: #1d2b40;
 }
-
 .level-card.active {
-    border-color: #d6b56d;
-    background: #293248;
+    border-color: #d6b56d; background: #293248;
 }
-
 .level-number {
-    color: #d6b56d;
-    font-size: 20px;
-    font-weight: bold;
+    color: #d6b56d; font-size: 20px; font-weight: bold;
 }
-
 .level-info {
-    flex: 1;
-    min-width: 0;
+    flex: 1; min-width: 0;
 }
-
 .level-card h3 {
-    margin: 0 0 5px;
-    font-size: 14px;
+    margin: 0 0 5px; font-size: 14px;
 }
-
 .level-card p {
-    margin: 0;
-    color: #a8b5c9;
-    font-size: 12px;
+    margin: 0; color: #a8b5c9; font-size: 12px;
 }
-
 .level-status {
-    color: #d6b56d;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    color: #d6b56d; font-size: 10px; font-weight: bold; letter-spacing: 1px;
 }
-
-/* =========================================
-   LEVEL 2: TOWER OF TRIALS
-   ========================================= */
-
+/* ========================================= LEVEL 2: TOWER OF TRIALS ========================================= */
 .tower-scene {
-    padding: 25px 15px;
-    background: #c9bea7;
+    padding: 25px 15px; background: #c9bea7;
 }
-
 .tower-heading {
-    margin-bottom: 8px;
-    text-align: center;
-    color: #403522;
-    font-size: 23px;
+    margin-bottom: 8px; text-align: center; color: #403522; font-size: 23px;
 }
-
 .tower-description {
-    margin-bottom: 25px;
-    text-align: center;
-    color: #655943;
+    margin-bottom: 25px; text-align: center; color: #655943;
 }
-
-/* ---------- TOWER MAP ---------- */
-
 .tower-map-container {
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto 25px;
-    padding: 18px;
-    overflow-x: auto;
-    background: #777064;
-    border: 7px solid #514b41;
+    width: fit-content; max-width: 100%; margin: 0 auto 25px; padding: 15px; overflow-x: auto; background: #777064; border: 5px solid #514b41;
 }
-
 .tower-map-heading {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 12px;
-    color: #f4f0e8;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    display: flex; justify-content: space-between; gap: 15px; margin-bottom: 12px; color: #f4f0e8; font-size: 11px; font-weight: bold;
 }
-
 .tower-map {
-    display: grid;
-    grid-template-columns: repeat(15, 34px);
-    gap: 3px;
-    width: max-content;
-    margin: auto;
-    padding: 3px;
-    background: #514b41;
+    display: grid; grid-template-columns: repeat(15, 34px); gap: 3px; width: max-content; margin: auto; padding: 3px; background: #514b41;
 }
-
 .tower-tile {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 34px;
-    height: 38px;
-    font-size: 17px;
-    font-weight: bold;
+    display: flex; justify-content: center; align-items: center; width: 34px; height: 38px; font-size: 17px; font-weight: bold;
 }
-
 .tower-wall {
-    background: #514b41;
-    border: 2px solid #39352f;
+    background: #514b41; border: 1px solid #39352f;
 }
-
 .tower-floor-tile {
-    background: #d9ceb7;
-    border: 2px solid #a99b82;
+    background: #d9ceb7; border: 1px solid #a99b82;
 }
-
 .tower-knight {
-    background: #e8d39a;
-    color: #403522;
-    font-size: 25px;
+    background: #e8d39a; color: #403522; font-size: 25px;
 }
-
 .tower-shield {
-    background: #aeb9b9;
-    color: #303b40;
+    background: #aeb9b9; color: #303b40;
 }
-
 .tower-potion {
-    background: #d6a39a;
-    color: #633b38;
+    background: #d6a39a; color: #633b38;
 }
-
 .tower-guard {
-    background: #777064;
-    color: white;
+    background: #777064; color: white;
 }
-
 .tower-royal-key {
-    background: #e8d39a;
-    color: #76551b;
+    background: #e8d39a; color: #76551b;
 }
-
 .tower-exit {
-    background: #8fa68a;
-    color: #263d28;
+    background: #8fa68a; color: #263d28;
 }
-
-/* ---------- TOWER LEGEND ---------- */
-
 .tower-map-legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 16px;
-    color: #f4f0e8;
-    font-size: 12px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; color: #f4f0e8; font-size: 12px;
 }
-
 .tower-map-legend b {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    width: 20px;
-    height: 20px;
-    margin-right: 3px;
-    background: #d9ceb7;
-    color: #403522;
+    display: inline-flex; justify-content: center; align-items: center; width: 20px; height: 20px; margin-right: 3px; background: #d9ceb7; color: #403522;
 }
-
-.tower-map-legend .legend-knight {
-    background: #e8d39a;
-}
-
-.tower-map-legend .legend-shield {
-    background: #aeb9b9;
-}
-
-.tower-map-legend .legend-potion {
-    background: #d6a39a;
-}
-
-.tower-map-legend .legend-guard {
-    background: #777064;
-    color: white;
-}
-
+.tower-map-legend .legend-knight,
 .tower-map-legend .legend-key {
     background: #e8d39a;
 }
-
+.tower-map-legend .legend-shield {
+    background: #aeb9b9;
+}
+.tower-map-legend .legend-potion {
+    background: #d6a39a;
+}
+.tower-map-legend .legend-guard {
+    background: #777064; color: white;
+}
 .tower-map-legend .legend-exit {
     background: #8fa68a;
 }
-
-/* ---------- STACK DISPLAY ---------- */
-
 .stack-display {
-    width: 180px;
-    margin: 0 auto;
-    text-align: center;
+    width: 180px; margin: 0 auto; text-align: center;
 }
-
 .stack-display h3 {
-    margin-bottom: 10px;
-    color: #403522;
+    margin-bottom: 10px; color: #403522;
 }
-
 .stack-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 5px;
-    min-height: 235px;
-    padding: 8px;
-    background: #777064;
-    border: 6px solid #514b41;
-    border-top: none;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; min-height: 235px; padding: 8px; background: #777064; border: 5px solid #514b41; border-top: none;
 }
-
 .stack-item {
-    padding: 13px 5px;
-    border: 2px solid #756344;
-    color: #403522;
-    font-size: 13px;
-    font-weight: bold;
+    padding: 13px 5px; border: 1px solid #756344; color: #403522; font-size: 13px; font-weight: bold;
 }
-
 .royal-key {
     background: #e8d39a;
 }
-
 .potion {
     background: #d6a39a;
 }
-
 .shield {
     background: #aeb9b9;
 }
-
 .stack-top-label,
 .stack-bottom-label {
-    padding: 5px;
-    color: #f3eee2;
-    font-size: 11px;
-    font-weight: bold;
+    padding: 5px; color: #f3eee2; font-size: 11px; font-weight: bold;
 }
-
 .stack-rule {
-    margin-top: 12px;
-    color: #403522;
-    font-size: 12px;
-    font-weight: bold;
+    margin-top: 12px; color: #403522; font-size: 12px; font-weight: bold;
 }
-
-/* =========================================
-   LEVEL 3: THE LOCKED GATE
-   HASH TABLE
-   ========================================= */
-
+/* ========================================= LEVEL 3: THE LOCKED GATE HASH TABLE ========================================= */
 .lock-scene,
 .lock-scene *,
 .lock-scene *::before,
 .lock-scene *::after {
     box-sizing: border-box;
 }
-
 .lock-scene {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 300px;
-    padding: 35px 20px;
-    overflow-x: auto;
-    background: #c9bea7;
+    display: flex; justify-content: center; align-items: center; min-height: 300px; padding: 30px 15px; overflow-x: auto; background: #c9bea7;
 }
-
 .number-lock {
-    position: relative;
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
+    position: relative; width: 100%; max-width: 1000px; margin: 0 auto;
 }
-
-/* ---------- GATE BODY ---------- */
-
 .lock-shackle {
     display: none;
 }
-
 .lock-body {
-    width: 100%;
-    padding: 25px;
-    border: 7px solid #514b41;
-    border-radius: 8px;
-    background: #777064;
-    text-align: center;
+    width: 100%; padding: 20px; border: 5px solid #514b41; background: #777064; text-align: center;
 }
-
 .lock-label {
-    margin-bottom: 15px;
-    color: #f4f0e8;
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 3px;
+    margin-bottom: 15px; color: #f4f0e8; font-size: 22px; font-weight: bold; letter-spacing: 2px;
 }
-
-/* ---------- KEYHOLE ---------- */
-
 .gate-keyhole {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 65px;
-    height: 65px;
-    margin: 20px auto 12px;
-    border: 4px solid #d6b56d;
-    border-radius: 50%;
-    background: #514b41;
+    display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin: 20px auto 12px; border: 3px solid #d6b56d; border-radius: 50%; background: #514b41;
 }
-
 .gate-keyhole .keyhole {
-    position: relative;
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background: #d6b56d;
+    position: relative; width: 15px; height: 15px; border-radius: 50%; background: #d6b56d;
 }
-
 .gate-keyhole .keyhole::after {
-    content: "";
-    position: absolute;
-    top: 10px;
-    left: 3px;
-    width: 9px;
-    height: 22px;
-    border-radius: 2px;
-    background: #d6b56d;
+    content: ""; position: absolute; top: 10px; left: 3px; width: 9px; height: 22px; background: #d6b56d;
 }
-
 .lock-subtitle {
-    margin: 20px 0 15px;
-    color: #f4f0e8;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-align: center;
+    margin: 20px 0 15px; color: #f4f0e8; font-size: 12px; letter-spacing: 1px; text-align: center;
 }
-
-/* ---------- HASH TABLE SLOTS ---------- */
-
 .lock-dial {
-    display: grid;
-    grid-template-columns: repeat(11, minmax(0, 1fr));
-    gap: 6px;
-    width: 100%;
+    display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 5px; width: 100%;
 }
-
 .lock-number {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    min-width: 0;
-    min-height: 112px;
-    padding: 7px 3px;
-    border: 3px solid #a99b82;
-    border-radius: 5px;
-    background: #d9ceb7;
-    color: #403522;
-    font-size: 12px;
-    font-weight: bold;
-    text-align: center;
-    overflow: hidden;
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-width: 0; min-height: 105px; padding: 7px 3px; border: 2px solid #a99b82; background: #d9ceb7; color: #403522; font-size: 12px; font-weight: bold; text-align: center; overflow: hidden;
 }
-
 .hash-index {
-    display: block;
-    margin-bottom: 3px;
-    color: #766344;
-    font-size: 11px;
-    line-height: 1.1;
+    display: block; margin-bottom: 3px; color: #766344; font-size: 11px; line-height: 1.1;
 }
-
 .hash-key {
-    display: block;
-    color: #403522;
-    font-size: 14px;
-    line-height: 1.15;
+    display: block; color: #403522; font-size: 14px; line-height: 1.15;
 }
-
 .hash-item {
-    display: block;
-    width: 100%;
-    margin-top: 4px;
-    font-size: 10px;
-    font-weight: normal;
-    line-height: 1.15;
-    overflow-wrap: break-word;
-    word-break: normal;
+    display: block; width: 100%; margin-top: 4px; font-size: 10px; font-weight: normal; line-height: 1.15; overflow-wrap: break-word;
 }
-
-/* EMPTY SLOT */
-
 .lock-number.empty {
-    background: #b9ad96;
-    border-color: #95866c;
+    background: #b9ad96; border-color: #95866c;
 }
-
-.lock-number.empty .hash-key {
-    color: #766b55;
-}
-
+.lock-number.empty .hash-key,
 .lock-number.empty .hash-item {
     color: #75684f;
 }
-
-/* OCCUPIED SLOT */
-
 .lock-number.occupied {
-    background: #e2d2aa;
-    border-color: #b6975b;
+    background: #e2d2aa; border-color: #b6975b;
 }
-
-/* CURRENT SLOT */
-
 .lock-number.active {
-    background: #f0d58d;
-    border-color: #8e6827;
-    transform: translateY(-3px);
-    box-shadow: 0 4px 0 #665137;
+    background: #f0d58d; border: 3px solid #8e6827;
 }
-
 .lock-instruction {
-    margin-top: 25px;
-    color: #f4f0e8;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    text-align: center;
+    margin-top: 22px; color: #f4f0e8; font-size: 12px; font-weight: bold; letter-spacing: 1px; text-align: center;
 }
-/* =========================================
-   LEVEL 4: THE BROKEN RIVER
-   LINKED LIST
-   ========================================= */
-
+/* ========================================= LEVEL 4: THE BROKEN RIVER LINKED LIST ========================================= */
 .river-scene {
-    padding: 25px 15px;
-    background: #c9bea7;
-    text-align: center;
+    padding: 25px 15px; background: #c9bea7; text-align: center;
 }
-
 .river-scene h2 {
-    margin-bottom: 30px;
-    color: #403522;
+    margin-bottom: 30px; color: #403522;
 }
-
 .river {
-    padding: 45px 15px 25px;
-    overflow-x: auto;
-    border-radius: 8px;
-    background: #78a8b8;
+    padding: 40px 15px 25px; overflow-x: auto; background: #78a8b8;
 }
-
 .river-stones {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: max-content;
-    min-width: 650px;
-    margin: 0 auto;
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: max-content; min-width: 650px; margin: 0 auto;
 }
-
 .river-stone {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 55px;
-    height: 43px;
-    border: 3px solid #77705f;
-    border-radius: 50%;
-    background: #aaa18d;
-    color: #292720;
-    font-size: 19px;
-    font-weight: bold;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 55px; height: 43px; border: 2px solid #77705f; border-radius: 50%; background: #aaa18d; color: #292720; font-size: 19px; font-weight: bold;
 }
-
 .river-stone.current-stone {
-    background: #f0d58d;
-    border-color: #8e6827;
-    box-shadow: 0 0 0 3px rgba(240, 213, 141, 0.45);
+    background: #f0d58d; border-color: #8e6827;
 }
-
 .river-arrow {
-    flex-shrink: 0;
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
+    flex-shrink: 0; color: white; font-size: 20px; font-weight: bold;
 }
-
 .river-arrow.broken {
-    color: #9b3939;
-    font-size: 24px;
+    color: #9b3939; font-size: 24px;
 }
-
 .knight-position {
-    width: max-content;
-    min-width: 650px;
-    margin: 12px auto 0;
-    text-align: left;
+    width: max-content; min-width: 650px; margin: 12px auto 0; text-align: left;
 }
-
 #river-knight {
-    display: inline-block;
-    color: #403522;
-    font-size: 30px;
-    transition: transform 0.4s ease;
+    display: inline-block; color: #403522; font-size: 30px;
 }
-/* =========================================
-   LEVEL 5: THE CURSED FOREST
-   GRAPH
-   ========================================= */
-
-
-
-/* =========================================
-   LEVEL 5: THE CURSED FOREST
-========================================= */
-
+/* ========================================= LEVEL 5: THE CURSED FOREST GRAPH ========================================= */
 #forest-environment {
-    background: transparent;
-    color: #ffffff;
+    background: transparent; color: white;
 }
-
-/* MAIN LAYOUT */
-
 .forest-layout {
-    max-width: 1100px;
-    margin: auto;
-    padding: 8px 16px;
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    grid-template-areas:
-        "heading heading"
+    max-width: 1100px; margin: auto; padding: 8px 16px; display: grid; grid-template-columns: 1.15fr 0.85fr; grid-template-areas: "heading heading"
         "map distances"
         "message message"
-        "finish finish";
-    gap: 8px 20px;
+        "finish finish"; gap: 10px 20px;
 }
-
 .forest-heading {
-    grid-area: heading;
-    text-align: center;
-    padding: 0;
+    grid-area: heading; text-align: center; padding: 0;
 }
-
 .forest-heading h1 {
-    margin: 0 0 3px;
-    font-size: 25px;
-    color: #fff4c9 !important;
+    margin: 0 0 5px; font-size: 25px; color: #fff4c9;
 }
-
 .forest-heading p {
-    margin: 0;
-    font-size: 13px;
-    color: #ffffff !important;
+    margin: 0; font-size: 13px; color: white;
 }
-
-/* REMOVE TAN CARDS */
-
 #forest-environment .forest-card {
-    padding: 8px;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0;
-    box-shadow: none !important;
+    padding: 8px; background: transparent; border: none;
 }
-
 .forest-layout > .forest-card:first-of-type {
-    grid-area: map;
-    align-self: center;
+    grid-area: map; align-self: center;
 }
-
 .forest-layout > .distance-card {
-    grid-area: distances;
-    align-self: center;
+    grid-area: distances; align-self: center;
 }
-
-/* FOREST MAP */
-
 .forest-map {
-    position: relative;
-    width: 100%;
-    max-width: 600px;
-    height: 310px;
-    margin: auto;
-    overflow: hidden;
-    border: 2px solid #354b30;
-    border-radius: 8px;
-    background: #82966a;
+    position: relative; width: 100%; max-width: 600px; height: 310px; margin: auto; overflow: hidden; border: 2px solid #354b30; background: #82966a;
 }
-
-/* TREES */
-
 .forest-tree {
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: #345339;
-    z-index: 1;
+    position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #345339; z-index: 1;
 }
-
-.tree-1 { left: 5%; top: 8%; }
-.tree-2 { left: 42%; top: 5%; }
-.tree-3 { right: 5%; top: 8%; }
-.tree-4 { left: 5%; bottom: 8%; }
-.tree-5 { left: 42%; bottom: 5%; }
-.tree-6 { right: 5%; bottom: 8%; }
-.tree-7 { left: 27%; top: 46%; }
-.tree-8 { right: 27%; top: 46%; }
-
-/* ROADS */
-
+.tree-1 {
+    left: 5%; top: 8%;
+}
+.tree-2 {
+    left: 42%; top: 5%;
+}
+.tree-3 {
+    right: 5%; top: 8%;
+}
+.tree-4 {
+    left: 5%; bottom: 8%;
+}
+.tree-5 {
+    left: 42%; bottom: 5%;
+}
+.tree-6 {
+    right: 5%; bottom: 8%;
+}
+.tree-7 {
+    left: 27%; top: 46%;
+}
+.tree-8 {
+    right: 27%; top: 46%;
+}
 .forest-roads {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2;
 }
-
 .road-lines line {
-    stroke: #fff4c9;
-    stroke-width: 5;
-    stroke-linecap: round;
+    stroke: #fff4c9; stroke-width: 5; stroke-linecap: round;
 }
-
-/* ROAD WEIGHTS */
-
 .road-costs circle {
-    fill: #fff4c9;
-    stroke: #354b30;
-    stroke-width: 1.5;
+    fill: #fff4c9; stroke: #354b30; stroke-width: 1.5;
 }
-
 .road-costs text {
-    fill: #263322;
-    font-size: 13px;
-    font-weight: bold;
-    text-anchor: middle;
-    dominant-baseline: middle;
+    fill: #263322; font-size: 13px; font-weight: bold; text-anchor: middle; dominant-baseline: middle;
 }
-
-/* LOCATION BUTTONS */
-
 .forest-node {
-    position: absolute;
-    z-index: 5;
-    width: 43px;
-    height: 43px;
-    border: 2px solid #354b30;
-    border-radius: 50%;
-    background: #fff4c9;
-    color: #34442e;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    transform: translate(-50%, -50%);
-    box-shadow: none !important;
-    outline: none !important;
-    filter: none !important;
-    transition: none !important;
+    position: absolute; z-index: 5; width: 43px; height: 43px; border: 2px solid #354b30; border-radius: 50%; background: #fff4c9; color: #34442e; font-size: 17px; font-weight: bold; cursor: pointer; transform: translate(-50%, -50%);
 }
-
-.node-a { left: 16.67%; top: 24.8%; }
-.node-b { left: 83.33%; top: 24.8%; }
-.node-c { left: 16.67%; top: 75.2%; }
-.node-d { left: 83.33%; top: 75.2%; }
-
-/* NO NODE GLOW */
-
+.node-a {
+    left: 16.67%; top: 24.8%;
+}
+.node-b {
+    left: 83.33%; top: 24.8%;
+}
+.node-c {
+    left: 16.67%; top: 75.2%;
+}
+.node-d {
+    left: 83.33%; top: 75.2%;
+}
 .forest-node:hover,
 .forest-node:focus,
 .forest-node:focus-visible,
@@ -1314,644 +550,308 @@ button:disabled {
 .forest-node.current-node,
 .forest-node.path-node,
 .forest-node.visited-node {
-    box-shadow: none !important;
-    outline: none !important;
-    filter: none !important;
-    text-shadow: none !important;
-    transform: translate(-50%, -50%);
+    box-shadow: none; outline: none; filter: none; transform: translate(-50%, -50%);
 }
-
 .forest-node.current-node,
 .forest-node.path-node {
-    background: #fff4c9;
-    border-color: #354b30;
+    background: #fff4c9; border-color: #354b30;
 }
-
 .forest-node.visited-node {
-    background: #dce8c9;
-    border-color: #354b30;
+    background: #dce8c9; border-color: #354b30;
 }
-
-/* MAP LABELS */
-
 .forest-map-label {
-    display: flex;
-    justify-content: space-between;
-    max-width: 600px;
-    margin: 5px auto 0;
-    color: #ffffff !important;
-    font-size: 11px;
-    font-weight: bold;
+    display: flex; justify-content: space-between; max-width: 600px; margin: 5px auto 0; color: white; font-size: 11px; font-weight: bold;
 }
-
-/* DISTANCE TABLE */
-
 .distance-card h2 {
-    margin: 0 0 8px;
-    font-size: 17px;
-    color: #fff4c9 !important;
+    margin: 0 0 8px; font-size: 17px; color: #fff4c9;
 }
-
 .distance-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: center;
+    width: 100%; border-collapse: collapse; text-align: center;
 }
-
 .distance-table th {
-    padding: 9px 5px;
-    background: #fff4c9 !important;
-    color: #263322 !important;
-    font-size: 12px;
+    padding: 9px 5px; background: #fff4c9; color: #263322; font-size: 12px;
 }
-
 .distance-table td {
-    padding: 10px 5px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-    color: #ffffff !important;
-    font-size: 13px;
-    font-family: Arial, sans-serif;
-    background: transparent;
+    padding: 10px 5px; border-bottom: 1px solid #647458; color: white; font-size: 13px; background: transparent;
 }
-
 .distance-table td:first-child {
-    font-weight: bold;
-    color: #fff4c9 !important;
+    font-weight: bold; color: #fff4c9;
 }
-
 .distance-table td:nth-child(2) {
     font-family: Arial, sans-serif;
 }
-
-/* TABLE HIGHLIGHTS */
-
 .distance-table tr.active-distance-row {
-    background: rgba(255, 244, 201, 0.2) !important;
+    background: #344b30;
 }
-
 .distance-table tr.visited-distance-row {
-    background: rgba(255, 244, 201, 0.3) !important;
+    background: #40583a;
 }
-
 .distance-table tr.updated-distance-row {
-    background: rgba(255, 244, 201, 0.4) !important;
+    background: #526b48;
 }
-
-/* EXPLANATION: PLAIN TEXT ONLY */
-
 #forest-environment .distance-explanation {
-    margin-top: 10px;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    border-left: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+    margin-top: 10px; padding: 0; background: transparent; border: none;
 }
-
 #forest-environment .distance-explanation strong {
-    display: block;
-    font-size: 13px;
-    color: #fff4c9 !important;
-    background: transparent !important;
+    display: block; font-size: 13px; color: #fff4c9;
 }
-
 #forest-environment .distance-explanation p {
-    margin: 4px 0 0;
-    padding: 0;
-    color: #ffffff !important;
-    background: transparent !important;
-    font-size: 12px;
-    line-height: 1.4;
+    margin: 4px 0 0; padding: 0; color: white; font-size: 12px; line-height: 1.4;
 }
-
-/* GAME MESSAGE */
-
 #forest-environment .game-message {
-    grid-area: message;
-    margin: 0;
-    padding: 0;
-    color: #ffffff;
-    background: transparent;
-    border: none;
-    box-shadow: none;
+    grid-area: message; margin: 0; padding: 0; color: white; background: transparent; border: none;
 }
-
-/* FINAL RESULT */
-
 .forest-finish {
-    grid-area: finish;
-    padding: 10px;
-    text-align: center;
-    border: 1px solid #fff4c9;
-    border-radius: 8px;
-    background: rgba(255, 244, 201, 0.15);
+    grid-area: finish; padding: 10px; text-align: center; border: 1px solid #fff4c9; background: #344b30;
 }
-
 .forest-finish h2 {
-    margin: 0 0 8px;
-    color: #fff4c9 !important;
-    font-size: 19px;
+    margin: 0 0 8px; color: #fff4c9; font-size: 19px;
 }
-
 .forest-final-route {
-    margin: 8px;
-    font-size: 22px;
-    font-weight: bold;
-    color: #ffffff !important;
+    margin: 8px; font-size: 22px; font-weight: bold; color: white;
 }
-
 .forest-final-distance {
-    font-size: 13px;
-    color: #ffffff !important;
+    font-size: 13px; color: white;
 }
-
 .forest-final-distance strong {
-    font-size: 18px;
-    color: #fff4c9 !important;
+    font-size: 18px; color: #fff4c9;
 }
-
-/* SMALL SCREENS */
-
-@media (max-width: 650px) {
-    .forest-layout {
-        display: flex;
-        flex-direction: column;
-        padding: 8px;
-        gap: 8px;
-    }
-
-    .forest-map {
-        height: 230px;
-    }
-
-    .forest-node {
-        width: 37px;
-        height: 37px;
-        font-size: 15px;
-    }
-
-    .forest-tree {
-        width: 17px;
-        height: 17px;
-    }
-
-    .distance-table th,
-    .distance-table td {
-        padding: 7px 3px;
-        font-size: 10px;
-    }
-
-    .forest-heading h1 {
-        font-size: 23px;
-    }
-}
-
-/* =========================================
-   LEVEL 6: THE PRINCESS'S CASTLE
-   BINARY SEARCH TREE
-   ========================================= */
-
+/* ========================================= LEVEL 6: THE PRINCESS'S CASTLE BINARY SEARCH TREE ========================================= */
 .castle-scene {
-    padding: 25px 10px;
-    overflow-x: auto;
-    background: #d0c3a7;
-    text-align: center;
+    padding: 25px 10px; overflow-x: auto; background: #d0c3a7; text-align: center;
 }
-
 .castle-scene h2 {
     color: #493b2b;
 }
-
 .castle-scene p {
     color: #594a36;
 }
-
 .castle-map {
-    position: relative;
-    width: 100%;
-    min-width: 650px;
-    max-width: 800px;
-    height: 440px;
-    margin: 25px auto 0;
-    overflow: hidden;
-    border: 8px solid #594832;
-    background: #b7a17e;
+    position: relative; width: 100%; min-width: 650px; max-width: 800px; height: 440px; margin: 25px auto 0; overflow: hidden; border: 6px solid #594832; background: #b7a17e;
 }
-
-/* ---------- CASTLE WALL ---------- */
-
 .castle-wall {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100px;
-    border-top: 8px solid #594832;
-    background: #806b4e;
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 100px; border-top: 6px solid #594832; background: #806b4e;
 }
-
-/* ---------- TREE CONNECTIONS ---------- */
-
 .castle-paths {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
+    position: absolute; top: 0; left: 0; z-index: 1; width: 100%; height: 100%;
 }
-
 .castle-paths line {
-    stroke: #594832;
-    stroke-width: 12;
-    stroke-linecap: square;
+    stroke: #594832; stroke-width: 12; stroke-linecap: square;
 }
-
-/* ---------- CASTLE ROOMS ---------- */
-
 .castle-room {
-    position: absolute;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    width: 105px;
-    height: 112px;
-    padding-top: 8px;
-    transform: translateX(-50%);
-    border: 5px solid #594832;
-    background: #806b4e;
+    position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; width: 105px; height: 112px; padding-top: 8px; transform: translateX(-50%); border: 4px solid #594832; background: #806b4e;
 }
-
 .castle-room::before {
-    content: "";
-    position: absolute;
-    top: -17px;
-    left: -5px;
-    width: 105px;
-    height: 12px;
-    border-left: 9px solid #594832;
-    border-right: 9px solid #594832;
-    background: #594832;
+    content: ""; position: absolute; top: -15px; left: -4px; width: 105px; height: 10px; border-left: 8px solid #594832; border-right: 8px solid #594832; background: #594832;
 }
-
-/* ROOM POSITIONS */
-
 .root-room {
-    left: 50%;
-    top: 18px;
-    width: 120px;
-    height: 112px;
+    left: 50%; top: 18px; width: 120px; height: 112px;
 }
-
 .room-30 {
-    left: 25%;
-    top: 155px;
+    left: 25%; top: 155px;
 }
-
 .room-70 {
-    left: 75%;
-    top: 155px;
+    left: 75%; top: 155px;
 }
-
 .room-20 {
-    left: 12.5%;
-    top: 300px;
+    left: 12.5%; top: 300px;
 }
-
 .room-40 {
-    left: 37.5%;
-    top: 300px;
+    left: 37.5%; top: 300px;
 }
-
 .princess-room {
-    left: 62.5%;
-    top: 300px;
-    background: #b99b67;
-    border-color: #6b4c2d;
+    left: 62.5%; top: 300px; background: #b99b67; border-color: #6b4c2d;
 }
-
 .room-80 {
-    left: 87.5%;
-    top: 300px;
+    left: 87.5%; top: 300px;
 }
-
-/* ---------- ROOM DETAILS ---------- */
-
 .castle-number {
-    margin-bottom: 7px;
-    color: #f5e7c9;
-    font-size: 21px;
-    font-weight: bold;
+    margin-bottom: 7px; color: #f5e7c9; font-size: 21px; font-weight: bold;
 }
-
 .princess-room .castle-number {
     color: #493b2b;
 }
-
-.castle-window {
-    width: 27px;
-    height: 35px;
-    border: 4px solid #594832;
-    border-radius: 15px 15px 0 0;
-    background: #d5bd91;
-}
-
 .princess-window {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border: 4px solid #594832;
-    border-radius: 18px 18px 0 0;
-    background: #e8d5aa;
-    color: #493b2b;
-    font-size: 25px;
+    display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 4px solid #594832; border-radius: 18px 18px 0 0; background: #e8d5aa; color: #493b2b; font-size: 25px;
 }
-
 .princess-label {
-    margin-top: 3px;
-    color: #493b2b;
-    font-size: 9px;
-    font-weight: bold;
+    margin-top: 3px; color: #493b2b; font-size: 9px; font-weight: bold;
 }
-
 #castle-knight {
-    position: absolute;
-    bottom: 2px;
-    color: #f5e7c9;
-    font-size: 29px;
-    transition: left 0.5s ease, top 0.5s ease;
+    position: absolute; bottom: 2px; color: #f5e7c9; font-size: 29px; transition: left 0.5s, top 0.5s;
 }
-
 .room-label {
-    margin-top: 3px;
-    color: #f5e7c9;
-    font-size: 10px;
+    margin-top: 3px; color: #f5e7c9; font-size: 10px;
 }
-
-/* ---------- OLD TERMINAL ---------- */
-
 .cpp-terminal {
     display: none !important;
 }
-
-/* ---------- FOOTER ---------- */
-
 footer {
-    padding: 15px 0;
-    color: #8f9db2;
-    font-size: 12px;
-    line-height: 1.7;
-    text-align: center;
+    padding: 15px 0; color: #8f9db2; font-size: 12px; line-height: 1.7; text-align: center;
 }
-
-/* =========================================
-   INTRO SCREEN
-   ========================================= */
-
+/* ========================================= INTRO SCREEN ========================================= */
 body.quest-not-started {
     background: #101827;
 }
-
 body.quest-not-started .game-container {
     display: none;
 }
-
 #intro-screen {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 35px 20px;
-    background: #263c4c;
+    display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 30px 20px; background: #263c4c;
 }
-
 .intro-content {
-    width: 100%;
-    max-width: 680px;
-    text-align: center;
+    width: 100%; max-width: 680px; text-align: center;
 }
-
 .intro-content h1 {
-    margin: 15px 0;
-    color: #f3d58a;
-    font-size: clamp(35px, 7vw, 65px);
+    margin: 15px 0; color: #f3d58a; font-size: clamp(35px, 7vw, 65px);
 }
-
 .intro-divider {
-    width: 90px;
-    height: 3px;
-    margin: 20px auto;
-    background: #d6b56d;
+    width: 80px; height: 2px; margin: 20px auto; background: #d6b56d;
 }
-
-/* ---------- INTRO CASTLE ---------- */
-
 .intro-castle {
-    width: 100%;
-    max-width: 550px;
-    height: 245px;
-    margin: 25px auto;
-    overflow: hidden;
-    border: 1px solid #52627a;
-    border-radius: 12px;
+    width: 100%; max-width: 550px; height: 245px; margin: 25px auto; overflow: hidden; border: 1px solid #52627a;
 }
-
 .intro-sky {
-    position: relative;
-    height: 100%;
-    background: #526b78;
+    position: relative; height: 100%; background: #526b78;
 }
-
 .intro-moon {
-    position: absolute;
-    top: 25px;
-    right: 75px;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: #f3dba5;
-    box-shadow: 0 0 30px #e7c985;
+    position: absolute; top: 25px; right: 75px; width: 42px; height: 42px; border-radius: 50%; background: #f3dba5;
 }
-
 .intro-mountain {
-    position: absolute;
-    bottom: 35px;
-    width: 0;
-    height: 0;
-    border-left: 130px solid transparent;
-    border-right: 130px solid transparent;
-    border-bottom: 125px solid #344d56;
+    position: absolute; bottom: 35px; width: 0; height: 0; border-left: 130px solid transparent; border-right: 130px solid transparent; border-bottom: 125px solid #344d56;
 }
-
 .mountain-left {
     left: -70px;
 }
-
 .mountain-right {
-    right: -80px;
-    border-bottom-color: #3b5556;
+    right: -80px; border-bottom-color: #3b5556;
 }
-
 .intro-castle-building {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    display: flex;
-    align-items: flex-end;
-    transform: translateX(-50%);
-    z-index: 2;
+    position: absolute; bottom: 0; left: 50%; display: flex; align-items: flex-end; transform: translateX(-50%); z-index: 2;
 }
-
 .intro-main-tower {
-    position: relative;
-    width: 105px;
-    height: 125px;
-    background: #9b9990;
-    border: 4px solid #625f58;
+    position: relative; width: 105px; height: 125px; background: #9b9990; border: 4px solid #625f58;
 }
-
 .intro-main-tower::before {
-    content: "";
-    position: absolute;
-    top: -48px;
-    left: -13px;
-    border-left: 59px solid transparent;
-    border-right: 59px solid transparent;
-    border-bottom: 48px solid #765047;
+    content: ""; position: absolute; top: -48px; left: -13px; border-left: 59px solid transparent; border-right: 59px solid transparent; border-bottom: 48px solid #765047;
 }
-
 .intro-tower {
-    position: relative;
-    width: 55px;
-    height: 90px;
-    background: #85847f;
-    border: 4px solid #625f58;
+    position: relative; width: 55px; height: 90px; background: #85847f; border: 4px solid #625f58;
 }
-
 .intro-tower::before {
-    content: "";
-    position: absolute;
-    top: -30px;
-    left: -9px;
-    border-left: 33px solid transparent;
-    border-right: 33px solid transparent;
-    border-bottom: 30px solid #765047;
+    content: ""; position: absolute; top: -30px; left: -9px; border-left: 33px solid transparent; border-right: 33px solid transparent; border-bottom: 30px solid #765047;
 }
-
 .intro-castle-door {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 35px;
-    height: 50px;
-    transform: translateX(-50%);
-    border-radius: 20px 20px 0 0;
-    background: #45372e;
+    position: absolute; bottom: 0; left: 50%; width: 35px; height: 50px; transform: translateX(-50%); border-radius: 20px 20px 0 0; background: #45372e;
 }
-
 .intro-knight {
-    position: absolute;
-    z-index: 3;
-    bottom: 13px;
-    left: 20%;
-    color: #f3d58a;
-    font-size: 40px;
+    position: absolute; z-index: 3; bottom: 13px; left: 20%; color: #f3d58a; font-size: 40px;
 }
-
-/* ---------- INTRO STORY ---------- */
-
 .intro-content h2 {
-    margin: 22px 0 12px;
-    color: #f3d58a;
-    font-size: 25px;
+    margin: 22px 0 12px; color: #f3d58a; font-size: 25px;
 }
-
 .intro-story {
-    max-width: 510px;
-    margin: 12px auto 25px;
-    color: #d1d9e2;
-    font-size: 15px;
-    line-height: 1.8;
+    max-width: 510px; margin: 12px auto 25px; color: #d1d9e2; font-size: 15px; line-height: 1.8;
 }
-
-/* ---------- INTRO BUTTON ---------- */
-
 #intro-start-button {
-    min-width: 220px;
-    padding: 16px 30px;
-    border: 1px solid #f3d58a;
-    border-radius: 8px;
-    background: #d6b56d;
-    color: #172033;
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 2px;
+    min-width: 220px; padding: 14px 25px; border: 1px solid #f3d58a; border-radius: 0; background: #d6b56d; color: #172033; font-size: 15px; font-weight: bold; letter-spacing: 1px;
 }
-
 #intro-start-button:hover:not(:disabled) {
     background: #f3d58a;
 }
-
 #intro-start-button:disabled {
-    opacity: 0.65;
-    cursor: wait;
+    opacity: 0.65; cursor: wait;
 }
-
 #intro-loading {
-    min-height: 20px;
-    color: #bac5d6;
-    font-size: 12px;
+    min-height: 20px; color: #bac5d6; font-size: 12px;
 }
-
 body.quest-started #intro-screen {
     display: none;
 }
-
-/* =========================================
-   DEVELOPER MODE
-   ========================================= */
-
+/* ========================================= DEVELOPER MODE ========================================= */
 #developer-button,
 #developer-login button,
 #developer-level-menu button {
     cursor: pointer;
 }
-
 #developer-button {
-    display: block;
-    margin: 15px auto;
+    display: block; margin: 15px auto;
 }
-
 #developer-login,
 #developer-level-menu {
-    max-width: 420px;
-    margin: 20px auto;
-    padding: 24px;
-    border: 1px solid #b99b63;
-    border-radius: 8px;
-    background: #1c293b;
-    text-align: center;
+    max-width: 420px; margin: 20px auto; padding: 20px; border: 1px solid #b99b63; background: #1c293b; text-align: center;
 }
-
 #developer-login input {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    margin: 15px 0;
+    display: block; width: 100%; padding: 12px; margin: 15px 0;
 }
-
 #developer-level-menu button {
-    display: block;
-    width: 100%;
-    margin: 10px 0;
-    padding: 12px;
+    display: block; width: 100%; margin: 10px 0; padding: 12px;
 }
-
 #developer-message {
     color: #e99a8c;
+}
+/* ========================================= SMALL SCREENS ========================================= */
+@media (max-width: 700px) {
+    .game-container {
+        padding: 15px 10px;
+    }
+    .game-panel,
+    .level-panel {
+        padding: 15px;
+    }
+    .status-bar {
+        gap: 6px;
+    }
+    .status-item {
+        padding: 10px 5px;
+    }
+    .level-list {
+        grid-template-columns: 1fr;
+    }
+    .forest-layout {
+        display: flex; flex-direction: column; padding: 8px; gap: 12px;
+    }
+    .forest-map {
+        height: 230px;
+    }
+    .forest-node {
+        width: 37px; height: 37px; font-size: 15px;
+    }
+    .forest-tree {
+        width: 17px; height: 17px;
+    }
+    .distance-table th,
+    .distance-table td {
+        padding: 7px 3px; font-size: 10px;
+    }
+    .forest-heading h1 {
+        font-size: 23px;
+    }
+    .lock-scene {
+        justify-content: flex-start;
+    }
+    .number-lock {
+        min-width: 650px;
+    }
+    .input-row {
+        flex-wrap: wrap;
+    }
+    .input-row button {
+        width: 100%;
+    }
+    .world-top {
+        align-items: flex-start; flex-direction: column;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

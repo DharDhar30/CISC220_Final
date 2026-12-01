@@ -377,7 +377,6 @@ bool Game::playHashMap() {
 
 using namespace std;
 
-
 // ==========================================
 // BROWSER VERSION: LEVEL 3 - THE LOCKED GATE
 // ==========================================
@@ -397,29 +396,42 @@ void Game::startBrowserLevel3() {
     browserStep = 0;
     browserAttempts = 0;
 
-    codeText = "";
+    codeText =
+        "int hashFunction(int key) {\n"
+        "    return key % 11;\n"
+        "}\n\n"
+        "// Each index stores a key and value.";
 
     setBrowserMessage(
         "LEVEL 3: THE LOCKED GATE",
         "The knight has reached another section of the castle.\n"
-        "A guardian stands in front of two encrypted locks.\n"
-        "To open the gate, you must solve both hash table puzzles.\n\n"
+        "A guardian stands before two encrypted locks.\n\n"
 
-        "QUICK LESSON: A hash table stores information using keys "
-        "and calculated indexes.\n\n"
+        "The guardian points to a table containing the castle's "
+        "treasures. Each treasure is stored using a key and a value.\n\n"
 
-        "This castle uses a hash table with 11 slots.\n"
-        "Its hash function is:\n"
+        "YOUR GOAL\n"
+        "Insert the Royal Key into both locks, then search for it "
+        "to prove that it was stored correctly.\n\n"
+
+        "HASH TABLE BASICS\n"
+        "A hash table stores information in numbered positions "
+        "called indexes.\n\n"
+
+        "The KEY is the number used to calculate where an item "
+        "should be stored.\n\n"
+
+        "The VALUE is the information stored with that key.\n\n"
+
+        "The HASH FUNCTION calculates the starting index:\n"
         "key % 11\n\n"
 
-        "A collision happens when the calculated slot is already occupied.\n\n"
+        "For example, key 12 gives 12 % 11 = 1. "
+        "So Old Coin is stored at index 1.\n\n"
 
-        "LINEAR PROBING: Check the next slot. Continue forward "
-        "until an empty slot is found.\n\n"
-
-        "QUADRATIC PROBING: Check positions using squared increments.\n"
-        "The formula is:\n"
-        "(hash index + i * i) % 11",
+        "A COLLISION happens when two keys calculate the same "
+        "starting index, or when the calculated position is "
+        "already occupied.",
         "The Royal Key has key 37. Calculate its starting index.",
         "challenge"
     );
@@ -434,12 +446,12 @@ void Game::inputBrowserLevel3(const string& input) {
 
     string answer = input;
 
-    // Normalize input
+    // Normalize input.
     for (int i = 0; i < (int)answer.length(); i++) {
         answer[i] = (char)tolower((unsigned char)answer[i]);
     }
 
-    // Remove spaces
+    // Remove spaces and tabs.
     string cleaned = "";
 
     for (int i = 0; i < (int)answer.length(); i++) {
@@ -479,24 +491,51 @@ void Game::inputBrowserLevel3(const string& input) {
         string hint = "";
 
         if (hashStep == 0 || hashStep == 3) {
-            hint = "Use the hash function to calculate the remainder "
-                   "when the key is divided by 11.";
+
+            hint =
+                "The hash function divides the key by the table size.\n\n"
+                "The index is the REMAINDER, not the quotient.\n\n"
+                "Calculate 37 % 11.";
         }
+
         else if (hashStep == 1) {
-            hint = "Linear probing moves forward one slot at a time. "
-                   "Remember to wrap around after index 10.";
+
+            hint =
+                "Linear probing checks the next index in order.\n\n"
+                "If the current position is 4, add 1 to find "
+                "the next position.";
         }
-        else if (hashStep == 2) {
-            hint = "The search begins at the index calculated by "
-                   "the hash function.";
+
+        else if (hashStep == 2 || hashStep == 5) {
+
+            hint =
+                "Searching begins at the same index calculated "
+                "by the hash function during insertion.\n\n"
+                "Use the Royal Key's original key.";
         }
+
+        else if (hashStep == 6) {
+
+            hint =
+                "Linear probing moves forward one position at a time.\n\n"
+                "Use the index that was just checked, then move "
+                "forward by one.";
+        }
+
         else if (hashStep == 4) {
-            hint = "Use the original hash index and square the attempt "
-                   "number before taking the remainder.";
+
+            hint =
+                "Quadratic probing uses the ORIGINAL hash index.\n\n"
+                "Square the current attempt number, add it to "
+                "the original index, and take the remainder.";
         }
-        else if (hashStep == 5) {
-            hint = "The search begins at the original hash index. "
-                   "Then follow the quadratic probing formula.";
+
+        else if (hashStep == 7) {
+
+            hint =
+                "The search must follow the same quadratic sequence "
+                "used during insertion.\n\n"
+                "Use the original hash index and the next attempt number.";
         }
 
         setBrowserMessage(
@@ -514,7 +553,8 @@ void Game::inputBrowserLevel3(const string& input) {
     // LOCK 1: LINEAR PROBING
     // ======================================
 
-    // CHALLENGE 1: STARTING INDEX
+
+    // CHALLENGE 1: CALCULATE THE STARTING INDEX
 
     if (hashStep == 0) {
 
@@ -522,14 +562,25 @@ void Game::inputBrowserLevel3(const string& input) {
 
             score += 5;
 
-            hashCurrent = 4;
+            hashCurrent = hashFunction(37);
             hashStep = 1;
+            browserAttempts = 0;
 
             setBrowserMessage(
-                "CORRECT!",
-                "The hash function calculates the starting index.\n\n"
-                "The Royal Key begins its search at index 4.\n\n"
-                "Now use linear probing to find an empty slot.",
+                "CORRECT! +5 POINTS",
+                "The hash function calculates the starting index:\n\n"
+                "37 % 11 = 4\n\n"
+
+                "The Royal Key begins at index 4.\n\n"
+
+                "Look at the current table. Index 4 already contains "
+                "key 48, the Empty Bottle.\n\n"
+
+                "This is a COLLISION. The key cannot be inserted "
+                "into an occupied position.\n\n"
+
+                "The first lock uses LINEAR PROBING, which checks "
+                "the next position in the table.",
                 "Which index should we check next?",
                 "challenge"
             );
@@ -537,11 +588,16 @@ void Game::inputBrowserLevel3(const string& input) {
 
         else {
 
+            browserAttempts++;
+
             setBrowserMessage(
                 "NOT QUITE!",
-                "The Royal Key has key 37.\n"
-                "The hash function is key % 11.\n\n"
-                "Calculate the remainder.",
+                "The Royal Key has key 37.\n\n"
+                "The hash function is:\n"
+                "key % 11\n\n"
+                "The remainder tells us the starting index.\n\n"
+                "Remember, 11 goes into 37 three times, with "
+                "a remainder left over.",
                 "CHALLENGE 1: Which index should we check first?",
                 "challenge"
             );
@@ -551,7 +607,9 @@ void Game::inputBrowserLevel3(const string& input) {
     }
 
 
-    // CHALLENGE 1 CONTINUED: LINEAR PROBING
+    // ======================================
+    // LINEAR PROBING: INSERT THE KEY
+    // ======================================
 
     if (hashStep == 1) {
 
@@ -563,11 +621,24 @@ void Game::inputBrowserLevel3(const string& input) {
 
             if (hashTable[hashCurrent].occupied) {
 
+                string explanation =
+                    "Index [" + to_string(hashCurrent) + "] "
+                    "is occupied.\n\n"
+
+                    "The table contains key "
+                    + to_string(hashTable[hashCurrent].key)
+                    + ": "
+                    + string(hashTable[hashCurrent].value)
+                    + ".\n\n"
+
+                    "A collision means we cannot insert the Royal Key "
+                    "here.\n\n"
+
+                    "LINEAR PROBING checks the next index by adding 1.";
+
                 setBrowserMessage(
                     "COLLISION!",
-                    "That slot is already occupied by "
-                    + string(hashTable[hashCurrent].value) + ".\n\n"
-                    "Linear probing checks the next available position.",
+                    explanation,
                     "Which index should we check next?",
                     "challenge"
                 );
@@ -575,7 +646,6 @@ void Game::inputBrowserLevel3(const string& input) {
 
             else {
 
-                // Insert Royal Key
                 hashTable[hashCurrent].key = 37;
                 hashTable[hashCurrent].value = "Royal Key";
                 hashTable[hashCurrent].occupied = true;
@@ -584,12 +654,22 @@ void Game::inputBrowserLevel3(const string& input) {
 
                 hashStep = 2;
                 hashSearchIndex = 4;
+                browserAttempts = 0;
 
                 setBrowserMessage(
-                    "ROYAL KEY INSERTED!",
-                    "You found an empty slot using linear probing.\n\n"
-                    "The Royal Key has been inserted into the hash table.\n\n"
-                    "You earned 10 points!",
+                    "ROYAL KEY INSERTED! +10 POINTS",
+                    "Index [" + to_string(hashCurrent) + "] "
+                    "was empty, so the Royal Key could be inserted.\n\n"
+
+                    "LINEAR PROBING checked each position in order:\n\n"
+                    "4 -> 5 -> 6 -> 7\n\n"
+
+                    "The key 37 is now stored at index 7.\n\n"
+
+                    "Notice that the key is stored at index 7, "
+                    "even though its original hash index was 4.\n\n"
+
+                    "The next challenge is to SEARCH for the key.",
                     "CHALLENGE 2: Where does the search for key 37 begin?",
                     "challenge"
                 );
@@ -598,10 +678,14 @@ void Game::inputBrowserLevel3(const string& input) {
 
         else {
 
+            browserAttempts++;
+
             setBrowserMessage(
                 "INCORRECT INDEX",
-                "Linear probing checks the next position in the table.\n\n"
-                "If the table reaches the end, it wraps around to index 0.",
+                "Linear probing moves forward one position at a time.\n\n"
+                "The next position is calculated by:\n\n"
+                "(current index + 1) % 11\n\n"
+                "Try following the table in order.",
                 "Which index should we check next?",
                 "challenge"
             );
@@ -612,7 +696,7 @@ void Game::inputBrowserLevel3(const string& input) {
 
 
     // ======================================
-    // CHALLENGE 2: LINEAR SEARCH
+    // CHALLENGE 2: START LINEAR SEARCH
     // ======================================
 
     if (hashStep == 2) {
@@ -620,67 +704,25 @@ void Game::inputBrowserLevel3(const string& input) {
         if (answer == "4") {
 
             hashSearchIndex = hashFunction(37);
-            hashFound = false;
-
-            string searchMessage = "LINEAR SEARCH VISUALIZATION\n\n";
-
-            for (int i = 0; i < 11 && !hashFound; i++) {
-
-                searchMessage += "Checking index ["
-                    + to_string(hashSearchIndex) + "]: ";
-
-                if (!hashTable[hashSearchIndex].occupied) {
-                    searchMessage += "EMPTY. Search stops.\n";
-                    break;
-                }
-
-                searchMessage += to_string(hashTable[hashSearchIndex].key);
-                searchMessage += ": ";
-                searchMessage += hashTable[hashSearchIndex].value;
-                searchMessage += "\n";
-
-                if (hashTable[hashSearchIndex].key == 37) {
-
-                    hashFound = true;
-                    searchMessage += "MATCH! The Royal Key was found.\n";
-                }
-
-                else {
-
-                    searchMessage += "Not the correct key. Move to the next slot.\n";
-
-                    hashSearchIndex = (hashSearchIndex + 1) % 11;
-                }
-            }
-
-            if (!hashFound) {
-
-                setBrowserMessage(
-                    "SEARCH FAILED",
-                    searchMessage,
-                    "The Royal Key could not be found.",
-                    "movement"
-                );
-
-                return;
-            }
-
-            score += 5;
-
-            // Prepare second lock
-            setupHashTable();
-
-            hashStep = 3;
-            hashCurrent = 4;
-            hashAttempt = 0;
+            hashStep = 6;
+            browserAttempts = 0;
 
             setBrowserMessage(
-                "LOCK 1 UNLOCKED!",
-                searchMessage
-                + "\nThe guardian activates the second lock.\n\n"
-                + "The second lock uses QUADRATIC PROBING.\n"
-                + "The hash table has been reset.",
-                "CHALLENGE 3: Calculate the starting index for key 37.",
+                "CORRECT!",
+                "A search begins at the index calculated by "
+                "the hash function.\n\n"
+
+                "37 % 11 = 4\n\n"
+
+                "We are searching for key 37.\n\n"
+
+                "Checking index [4]:\n"
+                "Key 48: Empty Bottle\n\n"
+
+                "This is not the Royal Key. Because the key was "
+                "inserted using linear probing, the search must "
+                "continue to the next position.",
+                "Which index should the search check next?",
                 "challenge"
             );
         }
@@ -689,10 +731,106 @@ void Game::inputBrowserLevel3(const string& input) {
 
             setBrowserMessage(
                 "WRONG STARTING INDEX",
-                "The search begins at the index calculated by "
-                "the hash function.\n\n"
-                "Use the same hash function from the insertion process.",
+                "The search begins at the original hash index.\n\n"
+                "Use the same hash function that was used "
+                "when the Royal Key was inserted.",
                 "CHALLENGE 2: Where does the search for key 37 begin?",
+                "challenge"
+            );
+        }
+
+        return;
+    }
+
+
+    // LINEAR SEARCH: FOLLOW EACH POSITION
+
+    if (hashStep == 6) {
+
+        int nextIndex = (hashSearchIndex + 1) % 11;
+
+        if (answer == to_string(nextIndex)) {
+
+            hashSearchIndex = nextIndex;
+
+            string explanation =
+                "The search is now checking index ["
+                + to_string(hashSearchIndex) + "].\n\n";
+
+            if (!hashTable[hashSearchIndex].occupied) {
+
+                explanation +=
+                    "This position is EMPTY.\n\n"
+                    "The search stops because the Royal Key would "
+                    "have been inserted before this empty position "
+                    "if it existed in this probing sequence.";
+
+                setBrowserMessage(
+                    "KEY NOT FOUND",
+                    explanation,
+                    "The search has stopped.",
+                    "challenge"
+                );
+
+                return;
+            }
+
+            explanation +=
+                "Key "
+                + to_string(hashTable[hashSearchIndex].key)
+                + ": "
+                + string(hashTable[hashSearchIndex].value)
+                + "\n\n";
+
+            if (hashTable[hashSearchIndex].key == 37) {
+
+                score += 5;
+
+                setupHashTable();
+
+                hashStep = 3;
+                hashCurrent = 4;
+                hashAttempt = 1;
+                browserAttempts = 0;
+
+                setBrowserMessage(
+                    "ROYAL KEY FOUND! LOCK 1 UNLOCKED!",
+                    explanation
+                    + "MATCH! The key 37 was found.\n\n"
+                    + "The search followed the same linear probing "
+                    "sequence used during insertion.\n\n"
+                    + "You earned 5 points.\n\n"
+                    + "The guardian activates the second lock.\n\n"
+                    + "The table has been reset. This time, the lock "
+                    "uses QUADRATIC PROBING.",
+                    "CHALLENGE 3: Calculate the starting index for key 37.",
+                    "challenge"
+                );
+            }
+
+            else {
+
+                explanation +=
+                    "This is not the Royal Key.\n\n"
+                    "Linear probing moves forward by one position.";
+
+                setBrowserMessage(
+                    "KEEP SEARCHING",
+                    explanation,
+                    "Which index should the search check next?",
+                    "challenge"
+                );
+            }
+        }
+
+        else {
+
+            setBrowserMessage(
+                "INCORRECT INDEX",
+                "Linear probing checks the next position in order.\n\n"
+                "Add 1 to the index that was just checked.\n\n"
+                "If you reach index 10, the table wraps around to 0.",
+                "Which index should the search check next?",
                 "challenge"
             );
         }
@@ -705,7 +843,8 @@ void Game::inputBrowserLevel3(const string& input) {
     // LOCK 2: QUADRATIC PROBING
     // ======================================
 
-    // CHALLENGE 3: STARTING INDEX
+
+    // CHALLENGE 3: CALCULATE THE STARTING INDEX
 
     if (hashStep == 3) {
 
@@ -716,14 +855,25 @@ void Game::inputBrowserLevel3(const string& input) {
             hashCurrent = 4;
             hashAttempt = 1;
             hashStep = 4;
+            browserAttempts = 0;
 
             setBrowserMessage(
-                "CORRECT!",
-                "The starting index is calculated using the hash function.\n\n"
-                "Quadratic probing uses this formula:\n"
-                "(hash index + i * i) % 11\n\n"
-                "Now calculate the next position using i = 1.",
-                "CHALLENGE 3: Which index should we check next?",
+                "CORRECT! +5 POINTS",
+                "The hash function is still:\n\n"
+                "37 % 11 = 4\n\n"
+
+                "Both locks use the same starting hash index.\n\n"
+
+                "However, the second lock uses QUADRATIC PROBING.\n\n"
+
+                "Instead of checking the next position by adding 1, "
+                "quadratic probing uses squared increments.\n\n"
+
+                "FORMULA:\n"
+                "(original hash index + i * i) % 11\n\n"
+
+                "For the first attempt, i = 1.",
+                "CHALLENGE 3: Calculate the next index using i = 1.",
                 "challenge"
             );
         }
@@ -732,8 +882,10 @@ void Game::inputBrowserLevel3(const string& input) {
 
             setBrowserMessage(
                 "NOT QUITE!",
-                "The Royal Key still has key 37.\n\n"
-                "The second lock uses the same hash function.",
+                "The hash function has not changed.\n\n"
+                "The Royal Key still has key 37, and the table "
+                "still has 11 positions.\n\n"
+                "Calculate the remainder of 37 divided by 11.",
                 "CHALLENGE 3: Which index should we check first?",
                 "challenge"
             );
@@ -743,34 +895,55 @@ void Game::inputBrowserLevel3(const string& input) {
     }
 
 
-    // CHALLENGE 3 CONTINUED: QUADRATIC PROBING
+    // ======================================
+    // QUADRATIC PROBING: INSERT THE KEY
+    // ======================================
 
     if (hashStep == 4) {
 
+        int originalIndex = hashFunction(37);
+
         int expectedIndex =
-            (4 + hashAttempt * hashAttempt) % 11;
+            (originalIndex + hashAttempt * hashAttempt) % 11;
 
         if (answer == to_string(expectedIndex)) {
 
             hashCurrent = expectedIndex;
 
+            string calculation =
+                "(" + to_string(originalIndex)
+                + " + " + to_string(hashAttempt)
+                + " * " + to_string(hashAttempt)
+                + ") % 11 = "
+                + to_string(expectedIndex);
+
             if (hashTable[hashCurrent].occupied) {
+
+                string explanation =
+                    "QUADRATIC PROBING calculation:\n\n"
+                    + calculation
+                    + "\n\nIndex ["
+                    + to_string(hashCurrent)
+                    + "] is occupied by "
+                    + string(hashTable[hashCurrent].value)
+                    + ".\n\n"
+
+                    "We have another collision.\n\n"
+                    "Increase the attempt number and square it "
+                    "to calculate the next position.";
 
                 hashAttempt++;
 
                 setBrowserMessage(
                     "COLLISION!",
-                    "That slot is occupied by "
-                    + string(hashTable[hashCurrent].value) + ".\n\n"
-                    "Increase the attempt number and use the quadratic formula again.",
-                    "Which index should we check next?",
+                    explanation,
+                    "Calculate the next index using the new attempt number.",
                     "challenge"
                 );
             }
 
             else {
 
-                // Insert Royal Key
                 hashTable[hashCurrent].key = 37;
                 hashTable[hashCurrent].value = "Royal Key";
                 hashTable[hashCurrent].occupied = true;
@@ -778,12 +951,28 @@ void Game::inputBrowserLevel3(const string& input) {
                 score += 10;
 
                 hashStep = 5;
+                hashSearchIndex = 4;
+                browserAttempts = 0;
 
                 setBrowserMessage(
-                    "ROYAL KEY INSERTED!",
-                    "You found an empty slot using quadratic probing.\n\n"
-                    "The Royal Key has been inserted into the second hash table.\n\n"
-                    "You earned 10 points!",
+                    "ROYAL KEY INSERTED! +10 POINTS",
+                    "The quadratic calculation was:\n\n"
+                    + calculation
+                    + "\n\n"
+
+                    "Index [" + to_string(hashCurrent) + "] "
+                    "was empty.\n\n"
+
+                    "The Royal Key has been inserted using "
+                    "QUADRATIC PROBING.\n\n"
+
+                    "Notice how quadratic probing checked a different "
+                    "position from linear probing.\n\n"
+
+                    "Linear probing checked 4 -> 5 -> 6 -> 7.\n"
+                    "Quadratic probing checked 4 -> 5 -> 8.\n\n"
+
+                    "Now prove that the key can be found.",
                     "CHALLENGE 4: Where does the quadratic search begin?",
                     "challenge"
                 );
@@ -792,11 +981,21 @@ void Game::inputBrowserLevel3(const string& input) {
 
         else {
 
+            string calculation =
+                "The original hash index is 4.\n\n"
+                "The current attempt number is "
+                + to_string(hashAttempt)
+                + ".\n\n"
+
+                "Use:\n"
+                "(4 + i * i) % 11\n\n"
+
+                "Remember to square the attempt number first.";
+
             setBrowserMessage(
                 "INCORRECT INDEX",
-                "Quadratic probing uses squared increments.\n\n"
-                "Use the original hash index and the current attempt number.",
-                "Which index should we check next?",
+                calculation,
+                "Calculate the next quadratic position.",
                 "challenge"
             );
         }
@@ -806,92 +1005,163 @@ void Game::inputBrowserLevel3(const string& input) {
 
 
     // ======================================
-    // CHALLENGE 4: QUADRATIC SEARCH
+    // CHALLENGE 4: START QUADRATIC SEARCH
     // ======================================
 
     if (hashStep == 5) {
 
         if (answer == "4") {
 
-            int originalIndex = hashFunction(37);
-            int attempt = 0;
-            int searchIndex = originalIndex;
-
-            hashFound = false;
-
-            string searchMessage =
-                "QUADRATIC SEARCH VISUALIZATION\n\n";
-
-            while (attempt < 11 && !hashFound) {
-
-                searchMessage += "Checking index ["
-                    + to_string(searchIndex) + "]: ";
-
-                if (!hashTable[searchIndex].occupied) {
-
-                    searchMessage += "EMPTY. Search stops.\n";
-                    break;
-                }
-
-                searchMessage += to_string(hashTable[searchIndex].key);
-                searchMessage += ": ";
-                searchMessage += hashTable[searchIndex].value;
-                searchMessage += "\n";
-
-                if (hashTable[searchIndex].key == 37) {
-
-                    hashFound = true;
-                    searchMessage += "MATCH! The Royal Key was found.\n";
-                }
-
-                else {
-
-                    searchMessage +=
-                        "Not the correct key. Calculate the next quadratic position.\n";
-
-                    attempt++;
-
-                    searchIndex =
-                        (originalIndex + attempt * attempt) % 11;
-                }
-            }
-
-            if (!hashFound) {
-
-                setBrowserMessage(
-                    "SEARCH FAILED",
-                    searchMessage,
-                    "The Royal Key could not be found.",
-                    "movement"
-                );
-
-                return;
-            }
-
-            score += 10;
-
-            hashStep = 6;
+            hashSearchIndex = hashFunction(37);
+            hashAttempt = 1;
+            hashStep = 7;
+            browserAttempts = 0;
 
             setBrowserMessage(
-                "THE GUARDIAN HAS BEEN DEFEATED!",
-                searchMessage
-                + "\nBoth locks have been successfully opened.\n\n"
-                + "You found the Royal Key and unlocked the gate!\n\n"
-                + "LEVEL 3 COMPLETE!",
-                "You earned 10 points! Continue to the next level.",
-                "continue"
-            );
+                "CORRECT!",
+                "The search begins at the original hash index:\n\n"
+                "37 % 11 = 4\n\n"
 
-            completeBrowserLevel();
+                "Checking index [4]:\n"
+                "Key 48: Empty Bottle\n\n"
+
+                "This is not the Royal Key.\n\n"
+
+                "The key was inserted using quadratic probing, "
+                "so the search must follow the same quadratic "
+                "sequence.",
+                "Calculate the next position using i = 1.",
+                "challenge"
+            );
         }
 
         else {
 
             setBrowserMessage(
                 "WRONG STARTING INDEX",
-                "The quadratic search begins at the original hash index.\n\n"
-                "Use the hash function to calculate that starting position.",
+                "Quadratic searching still begins at the original "
+                "hash index.\n\n"
+                "The probing formula changes the later positions, "
+                "not the starting position.",
                 "CHALLENGE 4: Which index should we check first?",
+                "challenge"
+            );
+        }
+
+        return;
+    }
+
+
+    // ======================================
+    // QUADRATIC SEARCH: FOLLOW EACH POSITION
+    // ======================================
+
+    if (hashStep == 7) {
+
+        int originalIndex = hashFunction(37);
+
+        int expectedIndex =
+            (originalIndex + hashAttempt * hashAttempt) % 11;
+
+        if (answer == to_string(expectedIndex)) {
+
+            hashSearchIndex = expectedIndex;
+
+            string calculation =
+                "(" + to_string(originalIndex)
+                + " + " + to_string(hashAttempt)
+                + " * " + to_string(hashAttempt)
+                + ") % 11 = "
+                + to_string(expectedIndex);
+
+            string explanation =
+                "QUADRATIC SEARCH CALCULATION:\n\n"
+                + calculation
+                + "\n\n"
+
+                "Checking index ["
+                + to_string(hashSearchIndex)
+                + "].\n\n";
+
+            if (!hashTable[hashSearchIndex].occupied) {
+
+                explanation +=
+                    "This position is EMPTY.\n\n"
+                    "The search stops because the key would have "
+                    "been inserted before this empty position "
+                    "in the same probing sequence.";
+
+                setBrowserMessage(
+                    "KEY NOT FOUND",
+                    explanation,
+                    "The search has stopped.",
+                    "challenge"
+                );
+
+                return;
+            }
+
+            explanation +=
+                "Key "
+                + to_string(hashTable[hashSearchIndex].key)
+                + ": "
+                + string(hashTable[hashSearchIndex].value)
+                + "\n\n";
+
+            if (hashTable[hashSearchIndex].key == 37) {
+
+                hashFound = true;
+                score += 10;
+
+                hashStep = 8;
+
+                setBrowserMessage(
+                    "THE GUARDIAN HAS BEEN DEFEATED!",
+                    explanation
+                    + "MATCH! The Royal Key was found.\n\n"
+                    + "The search followed the same quadratic "
+                    "probing sequence used during insertion.\n\n"
+                    + "You earned 10 points.\n\n"
+                    + "Both locks have been successfully opened.\n"
+                    + "You found the Royal Key and unlocked the gate!\n\n"
+                    + "LEVEL 3 COMPLETE!",
+                    "Continue to the next level.",
+                    "continue"
+                );
+
+                completeBrowserLevel();
+            }
+
+            else {
+
+                hashAttempt++;
+
+                explanation +=
+                    "This is not the Royal Key.\n\n"
+                    "Increase the attempt number and use the "
+                    "quadratic formula again.";
+
+                setBrowserMessage(
+                    "KEEP SEARCHING",
+                    explanation,
+                    "Calculate the next quadratic position.",
+                    "challenge"
+                );
+            }
+        }
+
+        else {
+
+            setBrowserMessage(
+                "INCORRECT INDEX",
+                "Use the original hash index and the current "
+                "attempt number.\n\n"
+
+                "The formula is:\n"
+                "(original hash index + i * i) % 11\n\n"
+
+                "Square i before adding it to the original index.",
+                "Calculate the next quadratic position.",
                 "challenge"
             );
         }

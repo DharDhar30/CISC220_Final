@@ -825,6 +825,27 @@
 
         message.appendChild(formatLessonText(game.getMessageText()));
 
+        // DISPLAY THE C++ CODE
+        const codeText = game.getCodeText();
+
+        if (codeText && codeText.trim().length > 0) {
+            const codeSection = document.createElement("div");
+            codeSection.className = "lesson-code-section";
+
+            const codeLabel = document.createElement("p");
+            codeLabel.className = "lesson-section-title";
+            codeLabel.textContent = "EXAMINE THE CODE";
+
+            const codeBlock = document.createElement("pre");
+            codeBlock.className = "lesson-code";
+            codeBlock.textContent = codeText;
+
+            codeSection.appendChild(codeLabel);
+            codeSection.appendChild(codeBlock);
+
+            message.appendChild(codeSection);
+        }
+
         const promptText = game.getPromptText();
 
         if (promptText && promptText.trim().length > 0) {
