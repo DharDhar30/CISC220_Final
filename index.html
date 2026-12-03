@@ -207,10 +207,6 @@
 
                     <div class="tower-map-container">
 
-                        <div class="tower-map-heading">
-                            <span>TOP FLOOR</span>
-                            <span>15 ROOMS ACROSS</span>
-                        </div>
 
                         <div id="tower-map" class="tower-map"></div>
 
@@ -651,7 +647,26 @@
         </section>
 
     </main>
+<!-- ENDING SCREEN -->
+<div id="ending-screen" style="display: none;">
+    <h1>QUEST COMPLETE!</h1>
 
+    <h2>The Princess Has Been Rescued!</h2>
+
+    <p>You completed all six levels and saved the kingdom.</p>
+
+    <p>Final Score: <span id="ending-score">0</span></p>
+
+    <p>Thank you for playing The Knight's Quest!</p>
+
+    <button id="play-again-button" type="button">
+        PLAY AGAIN
+    </button>
+
+    <button id="main-menu-button" type="button">
+        MAIN MENU
+    </button>
+</div>
 
 
 </div>
@@ -1147,9 +1162,21 @@
 
         updateMessage();
 
-        if (game.isGameOver() || game.isGameComplete()) {
+        if (game.isGameComplete()) {
             input.disabled = true;
             submitButton.disabled = true;
+
+            document.querySelector("main").style.display = "none";
+
+            document.getElementById("ending-score").textContent =
+                game.getScore();
+
+            document.getElementById("ending-screen").style.display = "block";
+
+        } else if (game.isGameOver()) {
+            input.disabled = true;
+            submitButton.disabled = true;
+
         } else {
             input.disabled = false;
             submitButton.disabled = false;
@@ -1306,6 +1333,25 @@
         if (event.key === "Enter") submitAnswer();
     });
 
+    // ENDING SCREEN BUTTONS
+
+    document.getElementById("play-again-button")
+        .addEventListener("click", function() {
+            document.getElementById("ending-screen").style.display = "none";
+            document.querySelector("main").style.display = "";
+
+            startQuest();
+        });
+
+    document.getElementById("main-menu-button")
+        .addEventListener("click", function() {
+            document.getElementById("ending-screen").style.display = "none";
+            document.querySelector("main").style.display = "";
+
+            document.body.classList.remove("quest-started");
+            document.body.classList.add("quest-not-started");
+        });
+
 
     // LOAD C++ GAME
 
@@ -1335,3 +1381,4 @@
 
 </body>
 </html>
+

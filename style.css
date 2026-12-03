@@ -556,8 +556,8 @@ button:disabled {
 }
 
 .level-card.active {
-    border-color: #d6b56d;
-    background: #293248;
+    border-color: #46536a;
+    background: #141f30;
 }
 
 .level-number {
@@ -1719,8 +1719,8 @@ button:hover {
 }
 
 .level-card.active:hover {
-    border-color: #d6b56d;
-    background: #293248;
+    border-color: #46536a;
+    background: #141f30;
 }
 
 .forest-node:hover,
@@ -1844,4 +1844,37 @@ body.quest-started .world-top {
 body.quest-started footer {
     max-width: 1050px;
     margin: 25px auto;
+}
+
+/* ENDING SCREEN */
+
+#ending-screen {
+    max-width: 750px;
+    margin: 100px auto;
+    padding: 40px;
+    text-align: center;
+    color: #e8d6a5;
+    background: #192538;
+    border: 1px solid #46536a;
+}
+
+#ending-screen h1 {
+    color: #d6b56d;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+#ending-screen h2 {
+    margin-bottom: 20px;
+}
+
+#ending-screen p {
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+#ending-screen button {
+    margin: 15px 8px 0;
+    padding: 12px 24px;
+    cursor: pointer;
 }
