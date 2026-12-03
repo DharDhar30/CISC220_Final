@@ -182,27 +182,12 @@ void Game::deleteList(ListNode* head) {
         head = nextNode;
     }
 }
-
-#include "../game.h"
-#include <string>
-#include <cctype>
-
-using namespace std;
-
-// ==========================================
-// BROWSER VERSION: LEVEL 6 - THE PRINCESS'S CASTLE
-// ==========================================
-
 void Game::startBrowserLevel6() {
     level = 6;
-
-    // Clear any previous tree.
-    deleteTree(treeRoot);
 
     treeRoot = nullptr;
     treeCurrent = nullptr;
 
-    // Build the binary search tree.
     treeRoot = insertTree(treeRoot, 50);
     treeRoot = insertTree(treeRoot, 30);
     treeRoot = insertTree(treeRoot, 70);
@@ -212,302 +197,242 @@ void Game::startBrowserLevel6() {
     treeRoot = insertTree(treeRoot, 80);
 
     treeCurrent = treeRoot;
-
     treeComparisons = 0;
 
     browserStep = 0;
     browserAttempts = 0;
+    browserHintUsed = false;
+
+    gameOver = false;
+    gameComplete = false;
 
     setBrowserMessage(
-        "LEVEL 6: THE PRINCESS'S CASTLE",
-        "The princess is locked inside the final castle!\n\n"
-
-        "DATA STRUCTURE: BINARY SEARCH TREE\n\n"
-
-        "The castle rooms are organized as a Binary Search Tree.\n\n"
-
-        "BST RULES:\n"
-        "1. Smaller values are placed on the LEFT.\n"
-        "2. Larger values are placed on the RIGHT.\n"
-        "3. Each comparison helps determine which room to visit next.\n\n"
-
-        "The knight starts at the ROOT node, room 50.\n"
-        "Your goal is to find room 60 and rescue the princess.",
-        "Compare the target room with your current room. "
-        "Choose your direction.",
-        "challenge"
+        "THE FINAL CHALLENGE",
+        "The princess is trapped in room 60. The castle uses a Binary Search Tree (BST). "
+        "Every search begins at the root. Smaller numbers are placed to the LEFT, "
+        "and larger numbers are placed to the RIGHT.",
+        "Your goal is to follow the BST pointers from room 50 until you reach room 60. "
+        "You will need to identify rooms, compare values, choose directions, "
+        "and complete a C++ pointer statement.",
+        "STAGE 1: Look at the tree diagram. The root is the topmost node. "
+        "What number is stored in the root node? Type the number only."
     );
 }
 
 
-void Game::inputBrowserLevel6(const string& input) {
+void Game::inputBrowserLevel6(const std::string& answer) {
+    std::string input = answer;
 
-    string answer = input;
-
-    // Convert input to lowercase.
-    for (int i = 0; i < (int)answer.length(); i++) {
-        answer[i] = (char)tolower((unsigned char)answer[i]);
+    // Make the answer lowercase.
+    for (int i = 0; i < input.length(); i++) {
+        input[i] = static_cast<char>(
+            tolower(static_cast<unsigned char>(input[i]))
+        );
     }
 
-    // ==========================================
-    // HINT
-    // ==========================================
-
-    if (answer == "h") {
-
-        setBrowserMessage(
-            "BINARY SEARCH TREE HINT",
-            "Remember the two BST rules:\n\n"
-            "Smaller values are stored on the LEFT.\n"
-            "Larger values are stored on the RIGHT.\n\n"
-            "Compare the target room with the room where "
-            "the knight is currently standing.",
-            "Choose the direction that follows the BST rules.",
-            "challenge"
-        );
-
+    // Handle hints.
+    if (input == "h" || input == "hint") {
+        requestBrowserHint();
         return;
     }
 
-    // ==========================================
-    // QUIT
-    // ==========================================
-
-    if (answer == "q") {
-
+    // Handle quitting.
+    if (input == "q" || input == "quit") {
         gameOver = true;
-
-        setBrowserMessage(
-            "CASTLE CHALLENGE EXITED",
-            "The knight left the castle before finding the princess.",
-            "Restart the quest to try again.",
-            "continue"
-        );
-
         return;
     }
 
-    // ==========================================
-    // CHECK CURRENT ROOM
-    // ==========================================
+    browserAttempts++;
 
-    if (treeCurrent == nullptr) {
+    // STAGE 1: Identify the root.
+    if (browserStep == 0) {
+        if (input == "50") {
+            browserStep = 1;
+            score += 5;
 
-        setBrowserMessage(
-            "INVALID ROOM",
-            "The knight cannot continue because this room "
-            "does not exist in the tree.",
-            "Restart the quest.",
-            "continue"
-        );
+            setBrowserMessage(
+                "ROOT IDENTIFIED!",
+                "Correct! Room 50 is the root because it is the first node at the top "
+                "of the tree. All BST searches begin at this node.",
+                "The princess is in room 60. Before choosing a hallway, compare "
+                "the target value (60) with the current room (50). "
+                "In a BST, larger values are found in the right subtree.",
+                "STAGE 2: Is 60 smaller or larger than 50? "
+                "Type LEFT or RIGHT. You are choosing which child pointer to follow."
+            );
+        } else {
+            lives--;
 
-        return;
-    }
-
-    // Count the current room comparison.
-    treeComparisons++;
-
-    // ==========================================
-    // PRINCESS FOUND
-    // ==========================================
-
-    if (treeCurrent->data == 60) {
-
-        score += 20;
-
-        setBrowserMessage(
-            "THE PRINCESS IS FREE!",
-            "You successfully followed the Binary Search Tree "
-            "to find room 60!\n\n"
-
-            "FINAL PATH:\n"
-            "50 -> 70 -> 60\n\n"
-
-            "Nodes visited: " + to_string(treeComparisons) +
-            "\n\nYou earned 20 bonus points!\n\n"
-            "CONGRATULATIONS! YOU COMPLETED THE KNIGHT'S QUEST!",
-            "The princess has been rescued!",
-            "continue"
-        );
-
-        completeBrowserLevel();
-        return;
-    }
-
-    // ==========================================
-    // DETERMINE THE CORRECT DIRECTION
-    // ==========================================
-
-    int target = 60;
-
-    // TARGET IS LARGER: GO RIGHT
-    if (target > treeCurrent->data) {
-
-        if (answer == "2" || answer == "right" || answer == "r") {
-
-            if (treeCurrent->right != nullptr) {
-
-                int previousRoom = treeCurrent->data;
-
-                treeCurrent = treeCurrent->right;
-
-                score += 5;
-
-                string message =
-                    "Correct! You followed the BST rule.\n\n";
-
-                message += "Room ";
-                message += to_string(target);
-                message += " is larger than room ";
-                message += to_string(previousRoom);
-                message += ".\n\n";
-
-                message += "The knight entered room ";
-                message += to_string(treeCurrent->data);
-                message += ".";
-
-                setBrowserMessage(
-                    "CORRECT HALLWAY!",
-                    message,
-                    "Compare the target room with your new room. "
-                    "Choose your next direction.",
-                    "challenge"
-                );
-            }
-            else {
-
-                setBrowserMessage(
-                    "NO ROOM THERE!",
-                    "There is no connected room in that direction.",
-                    "Try again.",
-                    "challenge"
-                );
+            if (lives <= 0) {
+                gameOver = true;
             }
 
+            setBrowserMessage(
+                "THAT IS NOT THE ROOT",
+                "The root is the first node at the very top of the tree. "
+                "It has no parent node above it.",
+                "Look at the top of the castle tree diagram. "
+                "Do not choose one of the rooms underneath it.",
+                "Try again: What number is written in the topmost room? "
+                "Type the number only."
+            );
         }
+        return;
+    }
 
-        else if (answer == "1" || answer == "left" || answer == "l") {
+    // STAGE 2: Compare 60 with 50.
+    if (browserStep == 1) {
+        if (input == "right" || input == "r") {
+            browserStep = 2;
+            treeCurrent = treeRoot->right;
+            treeComparisons++;
+            score += 5;
 
-            loseLife();
+            setBrowserMessage(
+                "CORRECT! THE KNIGHT MOVES RIGHT",
+                "60 is greater than 50. In a Binary Search Tree, values greater "
+                "than the current node are stored in its right subtree. "
+                "The knight follows the right pointer from room 50 to room 70.",
+                "The entire left subtree of 50 contains values smaller than 50. "
+                "Since the target is 60, that subtree cannot contain the princess.",
+                "STAGE 3: You are now at room 70. Follow the tree diagram. "
+                "What number is stored in the room directly to the RIGHT of room 50? "
+                "Type the number only."
+            );
+        } else {
+            lives--;
 
-            if (gameOver) {
-                setBrowserMessage(
-                    "CASTLE CHALLENGE FAILED",
-                    "The knight ran out of lives before reaching "
-                    "the princess.",
-                    "Restart the quest to try again.",
-                    "continue"
-                );
-                return;
+            if (lives <= 0) {
+                gameOver = true;
             }
 
             setBrowserMessage(
                 "WRONG HALLWAY!",
-                "You entered the wrong room.\n\n"
-                "Remember that a Binary Search Tree places "
-                "smaller values on the left and larger values "
-                "on the right.\n\n"
-                "You lost one life.",
-                "Try again from your current room.",
-                "challenge"
+                "The knight cannot go left. The target is 60, and the current room "
+                "is 50. Since 60 is greater than 50, the correct search direction "
+                "is the right subtree.",
+                "Compare the values: 60 and 50. Which value is larger? "
+                "Larger values belong on the right.",
+                "Try again: Type RIGHT to follow the correct child pointer."
             );
         }
-
-        else {
-
-            setBrowserMessage(
-                "INVALID MOVE",
-                "Choose one of the available directions.",
-                "Enter 1 for LEFT or 2 for RIGHT.",
-                "challenge"
-            );
-        }
-
         return;
     }
 
-    // TARGET IS SMALLER: GO LEFT
-    if (target < treeCurrent->data) {
+    // STAGE 3: Identify room 70.
+    if (browserStep == 2) {
+        if (input == "70") {
+            browserStep = 3;
+            score += 5;
 
-        if (answer == "1" || answer == "left" || answer == "l") {
+            setBrowserMessage(
+                "ROOM 70 FOUND!",
+                "Correct! Room 70 is the right child of room 50. "
+                "The knight has followed the pointer from 50 to 70.",
+                "The princess is still in room 60. You must compare 60 with "
+                "your current room, 70. Remember: smaller values are stored "
+                "in the left subtree.",
+                "STAGE 4: Is 60 smaller or larger than 70? "
+                "Type LEFT or RIGHT to choose the next pointer."
+            );
+        } else {
+            lives--;
 
-            if (treeCurrent->left != nullptr) {
-
-                int previousRoom = treeCurrent->data;
-
-                treeCurrent = treeCurrent->left;
-
-                score += 5;
-
-                string message =
-                    "Correct! You followed the BST rule.\n\n";
-
-                message += "Room ";
-                message += to_string(target);
-                message += " is smaller than room ";
-                message += to_string(previousRoom);
-                message += ".\n\n";
-
-                message += "The knight entered room ";
-                message += to_string(treeCurrent->data);
-                message += ".";
-
-                setBrowserMessage(
-                    "CORRECT HALLWAY!",
-                    message,
-                    "Compare the target room with your new room.",
-                    "challenge"
-                );
-            }
-
-            else {
-
-                setBrowserMessage(
-                    "NO ROOM THERE!",
-                    "There is no connected room in that direction.",
-                    "Try again.",
-                    "challenge"
-                );
-            }
-        }
-
-        else if (answer == "2" || answer == "right" || answer == "r") {
-
-            loseLife();
-
-            if (gameOver) {
-                setBrowserMessage(
-                    "CASTLE CHALLENGE FAILED",
-                    "The knight ran out of lives before reaching "
-                    "the princess.",
-                    "Restart the quest to try again.",
-                    "continue"
-                );
-                return;
+            if (lives <= 0) {
+                gameOver = true;
             }
 
             setBrowserMessage(
-                "WRONG HALLWAY!",
-                "You entered the wrong room.\n\n"
-                "Remember that a Binary Search Tree places "
-                "smaller values on the left and larger values "
-                "on the right.\n\n"
-                "You lost one life.",
-                "Try again from your current room.",
-                "challenge"
+                "WRONG ROOM!",
+                "You are looking for the right child of room 50. "
+                "The right child is connected directly to 50 on the right side "
+                "of the tree diagram.",
+                "Trace the line from room 50 to its right child. "
+                "Do not jump to one of the rooms on the bottom row.",
+                "Try again: What number is stored in the right child of 50? "
+                "Type the number only."
             );
         }
+        return;
+    }
 
-        else {
+    // STAGE 4: Compare 60 with 70.
+    if (browserStep == 3) {
+        if (input == "left" || input == "l") {
+            browserStep = 4;
+            treeCurrent = treeRoot->right->left;
+            treeComparisons++;
+            score += 5;
 
             setBrowserMessage(
-                "INVALID MOVE",
-                "Choose one of the available directions.",
-                "Enter 1 for LEFT or 2 for RIGHT.",
-                "challenge"
+                "YOU FOUND ROOM 60!",
+                "Correct! 60 is smaller than 70, so the knight follows the left "
+                "pointer from room 70. The knight has reached the princess's room!",
+                "Before the door opens, you must complete one final C++ challenge. "
+                "In a BST, the left child of a node is accessed using the pointer "
+                "expression current->left.",
+                "STAGE 5: Complete this C++ statement by typing the missing expression. "
+                "Type exactly: current->left\n\n"
+                "current = ______;"
+            );
+        } else {
+            lives--;
+
+            if (lives <= 0) {
+                gameOver = true;
+            }
+
+            setBrowserMessage(
+                "WRONG DIRECTION!",
+                "The target is 60, and the current room is 70. "
+                "Because 60 is smaller than 70, the knight must move LEFT.",
+                "A BST search moves left when the target is smaller than "
+                "the current node.",
+                "Try again: Type LEFT to follow the left child pointer."
             );
         }
+        return;
+    }
 
+    // STAGE 5: Complete the C++ pointer statement.
+    if (browserStep == 4) {
+        if (input == "current->left" || input == "left") {
+            browserStep = 5;
+            score += 10;
+            score += 20;
+
+            gameComplete = true;
+
+            setBrowserMessage(
+                "THE PRINCESS IS RESCUED!",
+                "You completed the Binary Search Tree search! You started at "
+                "the root, compared the target with each node, followed the "
+                "correct child pointers, and reached room 60.",
+                "Your final search path was 50 -> 70 -> 60. "
+                "You also completed the C++ pointer expression: "
+                "current = current->left;",
+                "QUEST COMPLETE! You have rescued the princess and finished "
+                "all six levels of The Knight's Quest!"
+            );
+        } else {
+            lives--;
+
+            if (lives <= 0) {
+                gameOver = true;
+            }
+
+            setBrowserMessage(
+                "CHECK YOUR C++ POINTER",
+                "The missing expression must access the left child of the "
+                "current node. In C++, the arrow operator (->) accesses a "
+                "member through a pointer.",
+                "The full statement should assign the left child pointer "
+                "back to current.",
+                "Try again. Complete this exact line:\n\n"
+                "current = ______;\n\n"
+                "Type: current->left"
+            );
+        }
         return;
     }
 }

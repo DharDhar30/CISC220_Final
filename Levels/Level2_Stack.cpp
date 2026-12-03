@@ -740,7 +740,7 @@ void Game::inputBrowserLevel2(const string& input) {
 
     if (browserStep == 10) {
 
-        if (answer == "++top") {
+        if (answer == "++top" || answer=="top+1") {
 
             pushChallengeDone = true;
 
