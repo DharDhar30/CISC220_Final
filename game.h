@@ -128,6 +128,8 @@ private:
     void deleteList(ListNode* head);
 
     TreeNode* insertTree(TreeNode* root, int value);
+    TreeNode* rotateLeft(TreeNode* root);
+    TreeNode* rotateRight(TreeNode* root);
     bool searchTree(TreeNode* root, int target, int& comparisons);
     void deleteTree(TreeNode* root);
 
@@ -197,6 +199,7 @@ public:
 
     int getTreeRoom();
     int getTreeKnightRoom();
+    int getTreeNodeValue(int position);
 
     std::string getMessageTitle();
     std::string getMessageText();

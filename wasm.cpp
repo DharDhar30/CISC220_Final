@@ -48,6 +48,7 @@ EMSCRIPTEN_BINDINGS(knights_quest) {
         // LEVEL 6: BINARY SEARCH TREE
         .function("getTreeRoom", &Game::getTreeRoom)
         .function("getTreeKnightRoom", &Game::getTreeKnightRoom)
+        .function("getTreeNodeValue", &Game::getTreeNodeValue)
 
         // MESSAGE DISPLAY
         .function("getMessageTitle", &Game::getMessageTitle)

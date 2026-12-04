@@ -1878,3 +1878,127 @@ body.quest-started footer {
     padding: 12px 24px;
     cursor: pointer;
 }
+
+
+/* Fix Level 6 going off the screen */
+
+.castle-scene {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+.castle-map {
+    width: 100%;
+    min-width: 0;
+    max-width: 800px;
+    box-sizing: border-box;
+}
+
+.lesson-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.game-message {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.lesson-content p,
+.lesson-content strong,
+.lesson-content code {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.lesson-content .lesson-code {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+
+.lesson-challenge {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.game-panel,
+.level-panel {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/*
+
+/* LEVEL 6: SIMPLE CASTLE, ORIGINAL COLORS */
+
+.castle-map,
+.castle-map *,
+.castle-map *::before,
+.castle-map *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+#castle-knight {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* LEVEL 6: SIMPLE CASTLE, ORIGINAL COLORS */
+
+.castle-map,
+.castle-map *,
+.castle-map *::before,
+.castle-map *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+#castle-knight {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* FULL-SCREEN QUEST ENDING */
+#ending-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 12vh 24px 40px;
+    display: none;
+    overflow-y: auto;
+    text-align: center;
+    background: #192538;
+    color: #e8d6a5;
+}
+
+#ending-screen[style*="display: block"] {
+    display: block !important;
+}

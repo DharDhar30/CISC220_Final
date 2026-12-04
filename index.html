@@ -494,7 +494,7 @@
 
                 <div class="castle-scene">
                     <h2>THE PRINCESS'S CASTLE</h2>
-                    <p>Follow the castle rooms to find the princess!</p>
+                    <p>Perform the rotations to rearrange the castle rooms!</p>
 
                     <div class="castle-map">
                         <div class="castle-wall"></div>
@@ -1109,11 +1109,198 @@
     }
 
 
+
+    // UPDATE CASTLE BST AFTER EACH ROTATION
+
+    function updateCastle() {
+        if (!game || game.getLevel() !== 6) return;
+
+        const map = document.querySelector(".castle-map");
+        const svg = document.querySelector(".castle-paths");
+
+        if (!map || !svg) return;
+
+        const positions = [
+            { top: 18, left: 50, x: 400, y: 125 },
+            { top: 155, left: 25, x: 200, y: 267 },
+            { top: 155, left: 75, x: 600, y: 267 },
+            { top: 300, left: 12.5, x: 100, y: 412 },
+            { top: 300, left: 37.5, x: 300, y: 412 },
+            { top: 300, left: 62.5, x: 500, y: 412 },
+            { top: 300, left: 87.5, x: 700, y: 412 }
+        ];
+
+        const values = [];
+
+        for (let i = 0; i < 7; i++) {
+            values.push(game.getTreeNodeValue(i));
+        }
+
+        const rooms = document.querySelectorAll(".castle-room");
+
+        rooms.forEach(function(room) {
+            room.style.display = "none";
+            room.classList.remove("current-room");
+        });
+
+        const knight = document.getElementById("castle-knight");
+
+        for (let i = 0; i < 7; i++) {
+            const value = values[i];
+
+            if (value < 0) continue;
+
+            const room = map.querySelector(
+                '.castle-room[data-room="' + value + '"]'
+            );
+
+            if (!room) continue;
+
+            room.style.display = "flex";
+            room.style.top = positions[i].top + "px";
+            room.style.left = positions[i].left + "%";
+
+            if (i === 0) {
+                room.classList.add("current-room");
+
+                if (knight) {
+                    room.appendChild(knight);
+                }
+            }
+        }
+
+        // Redraw the tree connections using the new pointers.
+        let lines = "";
+
+        for (let parent = 0; parent < 7; parent++) {
+            if (values[parent] < 0) continue;
+
+            const left = parent * 2 + 1;
+            const right = parent * 2 + 2;
+
+            [left, right].forEach(function(child) {
+                if (child >= 7 || values[child] < 0) return;
+
+                lines += '<line x1="' + positions[parent].x +
+                    '" y1="' + positions[parent].y +
+                    '" x2="' + positions[child].x +
+                    '" y2="' + positions[child].y + '"></line>';
+            });
+        }
+
+        svg.innerHTML = lines;
+    }
+
+
+
+    function showQuestEnding() {
+        input.disabled = true;
+        submitButton.disabled = true;
+
+        document.querySelector("main").style.display = "none";
+
+        const ending = document.getElementById("ending-screen");
+
+        ending.querySelector("h1").textContent = "QUEST COMPLETE!";
+        ending.querySelector("h2").textContent =
+            "The Princess Has Been Rescued!";
+
+        ending.querySelectorAll("p")[0].textContent =
+            "You completed all six levels and saved the kingdom.";
+
+        ending.querySelectorAll("p")[2].textContent =
+            "Thank you for playing The Knight's Quest!";
+
+        document.getElementById("ending-score").textContent =
+            game.getScore();
+
+        ending.style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
+    // UPDATE GAME
+
+
+    function showQuestEnding() {
+        input.disabled = true;
+        submitButton.disabled = true;
+
+        document.querySelector("main").style.display = "none";
+
+        const ending = document.getElementById("ending-screen");
+
+        ending.querySelector("h1").textContent = "QUEST COMPLETE!";
+        ending.querySelector("h2").textContent =
+            "The Princess Has Been Rescued!";
+
+        ending.querySelectorAll("p")[0].textContent =
+            "You completed all six levels and saved the kingdom.";
+
+        ending.querySelectorAll("p")[2].textContent =
+            "Thank you for playing The Knight's Quest!";
+
+        document.getElementById("ending-score").textContent =
+            game.getScore();
+
+        ending.style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
     // UPDATE GAME
 
     function updateGame() {
         if (!game) return;
 
+        if (!game.isGameComplete()) {
+            window.castleRescueStarted = false;
+        }
+
+        // CHECK IF THE QUEST IS COMPLETE
+        if (game.isGameComplete()) {
+            if (game.getLevel() === 6) {
+                const knight = document.getElementById("castle-knight");
+                const princessRoom = document.querySelector(
+                    '.castle-room[data-room="60"]'
+                );
+
+                if (princessRoom) {
+                    princessRoom.style.display = "flex";
+                    if (knight) princessRoom.appendChild(knight);
+                }
+            }
+
+            showQuestEnding();
+            return;
+        }
+
+        // GAME OVER
+        if (game.isGameOver()) {
+            input.disabled = true;
+            submitButton.disabled = true;
+
+            document.querySelector("main").style.display = "none";
+
+            const ending = document.getElementById("ending-screen");
+
+            ending.querySelector("h1").textContent = "GAME OVER";
+            ending.querySelector("h2").textContent =
+                "The Knight Has Fallen";
+
+            ending.querySelectorAll("p")[0].textContent =
+                "You ran out of lives before rescuing the princess.";
+
+            ending.querySelectorAll("p")[2].textContent =
+                "Try again and see if you can save the kingdom!";
+
+            document.getElementById("ending-score").textContent =
+                game.getScore();
+
+            ending.style.display = "block";
+            window.scrollTo(0, 0);
+            return;
+        }
+
+        // UPDATE NORMAL GAME DISPLAY
         const level = game.getLevel();
 
         document.getElementById("level-number").textContent =
@@ -1159,32 +1346,14 @@
         if (level === 2) updateTower();
         if (level === 3) updateHashTable();
         if (level === 4) updateRiver();
+        if (level === 6) updateCastle();
 
         updateMessage();
 
-        if (game.isGameComplete()) {
-            input.disabled = true;
-            submitButton.disabled = true;
-
-            document.querySelector("main").style.display = "none";
-
-            document.getElementById("ending-score").textContent =
-                game.getScore();
-
-            document.getElementById("ending-screen").style.display = "block";
-
-        } else if (game.isGameOver()) {
-            input.disabled = true;
-            submitButton.disabled = true;
-
-        } else {
-            input.disabled = false;
-            submitButton.disabled = false;
-        }
+        input.disabled = false;
+        submitButton.disabled = false;
     }
 
-
-    // NORMAL FULL GAME
 
     function startQuest() {
         if (!game) return;

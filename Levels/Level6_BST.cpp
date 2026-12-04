@@ -42,6 +42,49 @@ bool Game::searchTree(TreeNode* root, int target, int& comparisons){
     return searchTree(root->right, target, comparisons);
 }
 
+
+Game::TreeNode* Game::rotateRight(TreeNode* root) {
+    if (root == nullptr || root->left == nullptr) {
+        return root;
+    }
+
+    TreeNode* newRoot = root->left;
+    root->left = newRoot->right;
+    newRoot->right = root;
+
+    return newRoot;
+}
+
+Game::TreeNode* Game::rotateLeft(TreeNode* root) {
+    if (root == nullptr || root->right == nullptr) {
+        return root;
+    }
+
+    TreeNode* newRoot = root->right;
+    root->right = newRoot->left;
+    newRoot->left = root;
+
+    return newRoot;
+}
+
+int Game::getTreeNodeValue(int position) {
+    TreeNode* node = treeRoot;
+
+    if (node == nullptr) return -1;
+
+    if (position == 0) return node->data;
+
+    if (position == 1) node = node->left;
+    else if (position == 2) node = node->right;
+    else if (position == 3) node = node->left ? node->left->left : nullptr;
+    else if (position == 4) node = node->left ? node->left->right : nullptr;
+    else if (position == 5) node = node->right ? node->right->left : nullptr;
+    else if (position == 6) node = node->right ? node->right->right : nullptr;
+    else return -1;
+
+    return node == nullptr ? -1 : node->data;
+}
+
 void Game::deleteTree(TreeNode* root) {
     if (root == 0) {
         return;
@@ -182,19 +225,19 @@ void Game::deleteList(ListNode* head) {
         head = nextNode;
     }
 }
+
+
 void Game::startBrowserLevel6() {
     level = 6;
 
     treeRoot = nullptr;
     treeCurrent = nullptr;
 
-    treeRoot = insertTree(treeRoot, 50);
-    treeRoot = insertTree(treeRoot, 30);
     treeRoot = insertTree(treeRoot, 70);
-    treeRoot = insertTree(treeRoot, 20);
+    treeRoot = insertTree(treeRoot, 50);
+    treeRoot = insertTree(treeRoot, 80);
     treeRoot = insertTree(treeRoot, 40);
     treeRoot = insertTree(treeRoot, 60);
-    treeRoot = insertTree(treeRoot, 80);
 
     treeCurrent = treeRoot;
     treeComparisons = 0;
@@ -207,36 +250,33 @@ void Game::startBrowserLevel6() {
     gameComplete = false;
 
     setBrowserMessage(
-        "THE FINAL CHALLENGE",
-        "The princess is trapped in room 60. The castle uses a Binary Search Tree (BST). "
-        "Every search begins at the root. Smaller numbers are placed to the LEFT, "
-        "and larger numbers are placed to the RIGHT.",
-        "Your goal is to follow the BST pointers from room 50 until you reach room 60. "
-        "You will need to identify rooms, compare values, choose directions, "
-        "and complete a C++ pointer statement.",
-        "STAGE 1: Look at the tree diagram. The root is the topmost node. "
-        "What number is stored in the root node? Type the number only."
+        "THE FINAL CHALLENGE: BST ROTATIONS",
+        "The castle's Binary Search Tree is unbalanced!\n\n"
+        "You will perform a RIGHT rotation and a LEFT rotation. "
+        "Then you will check the final tree.",
+        "STAGE 1 OF 4\n\n"
+        "Room 70 has a LEFT child, room 50. "
+        "Room 50 also has a LEFT child, room 40.\n\n"
+        "Which rotation should you perform at room 70?\n"
+        "Type RIGHT or LEFT.",
+        "text"
     );
 }
-
 
 void Game::inputBrowserLevel6(const std::string& answer) {
     std::string input = answer;
 
-    // Make the answer lowercase.
     for (int i = 0; i < input.length(); i++) {
         input[i] = static_cast<char>(
             tolower(static_cast<unsigned char>(input[i]))
         );
     }
 
-    // Handle hints.
     if (input == "h" || input == "hint") {
         requestBrowserHint();
         return;
     }
 
-    // Handle quitting.
     if (input == "q" || input == "quit") {
         gameOver = true;
         return;
@@ -244,195 +284,157 @@ void Game::inputBrowserLevel6(const std::string& answer) {
 
     browserAttempts++;
 
-    // STAGE 1: Identify the root.
+    bool correct = false;
+
     if (browserStep == 0) {
-        if (input == "50") {
-            browserStep = 1;
-            score += 5;
+        if (input == "right" || input == "rotate right" ||
+            input == "rotateright") {
 
-            setBrowserMessage(
-                "ROOT IDENTIFIED!",
-                "Correct! Room 50 is the root because it is the first node at the top "
-                "of the tree. All BST searches begin at this node.",
-                "The princess is in room 60. Before choosing a hallway, compare "
-                "the target value (60) with the current room (50). "
-                "In a BST, larger values are found in the right subtree.",
-                "STAGE 2: Is 60 smaller or larger than 50? "
-                "Type LEFT or RIGHT. You are choosing which child pointer to follow."
-            );
-        } else {
-            lives--;
-
-            if (lives <= 0) {
-                gameOver = true;
-            }
-
-            setBrowserMessage(
-                "THAT IS NOT THE ROOT",
-                "The root is the first node at the very top of the tree. "
-                "It has no parent node above it.",
-                "Look at the top of the castle tree diagram. "
-                "Do not choose one of the rooms underneath it.",
-                "Try again: What number is written in the topmost room? "
-                "Type the number only."
-            );
-        }
-        return;
-    }
-
-    // STAGE 2: Compare 60 with 50.
-    if (browserStep == 1) {
-        if (input == "right" || input == "r") {
-            browserStep = 2;
-            treeCurrent = treeRoot->right;
+            treeRoot = rotateRight(treeRoot);
+            treeCurrent = treeRoot;
             treeComparisons++;
-            score += 5;
-
-            setBrowserMessage(
-                "CORRECT! THE KNIGHT MOVES RIGHT",
-                "60 is greater than 50. In a Binary Search Tree, values greater "
-                "than the current node are stored in its right subtree. "
-                "The knight follows the right pointer from room 50 to room 70.",
-                "The entire left subtree of 50 contains values smaller than 50. "
-                "Since the target is 60, that subtree cannot contain the princess.",
-                "STAGE 3: You are now at room 70. Follow the tree diagram. "
-                "What number is stored in the room directly to the RIGHT of room 50? "
-                "Type the number only."
-            );
-        } else {
-            lives--;
-
-            if (lives <= 0) {
-                gameOver = true;
-            }
-
-            setBrowserMessage(
-                "WRONG HALLWAY!",
-                "The knight cannot go left. The target is 60, and the current room "
-                "is 50. Since 60 is greater than 50, the correct search direction "
-                "is the right subtree.",
-                "Compare the values: 60 and 50. Which value is larger? "
-                "Larger values belong on the right.",
-                "Try again: Type RIGHT to follow the correct child pointer."
-            );
-        }
-        return;
-    }
-
-    // STAGE 3: Identify room 70.
-    if (browserStep == 2) {
-        if (input == "70") {
-            browserStep = 3;
-            score += 5;
-
-            setBrowserMessage(
-                "ROOM 70 FOUND!",
-                "Correct! Room 70 is the right child of room 50. "
-                "The knight has followed the pointer from 50 to 70.",
-                "The princess is still in room 60. You must compare 60 with "
-                "your current room, 70. Remember: smaller values are stored "
-                "in the left subtree.",
-                "STAGE 4: Is 60 smaller or larger than 70? "
-                "Type LEFT or RIGHT to choose the next pointer."
-            );
-        } else {
-            lives--;
-
-            if (lives <= 0) {
-                gameOver = true;
-            }
-
-            setBrowserMessage(
-                "WRONG ROOM!",
-                "You are looking for the right child of room 50. "
-                "The right child is connected directly to 50 on the right side "
-                "of the tree diagram.",
-                "Trace the line from room 50 to its right child. "
-                "Do not jump to one of the rooms on the bottom row.",
-                "Try again: What number is stored in the right child of 50? "
-                "Type the number only."
-            );
-        }
-        return;
-    }
-
-    // STAGE 4: Compare 60 with 70.
-    if (browserStep == 3) {
-        if (input == "left" || input == "l") {
-            browserStep = 4;
-            treeCurrent = treeRoot->right->left;
-            treeComparisons++;
-            score += 5;
-
-            setBrowserMessage(
-                "YOU FOUND ROOM 60!",
-                "Correct! 60 is smaller than 70, so the knight follows the left "
-                "pointer from room 70. The knight has reached the princess's room!",
-                "Before the door opens, you must complete one final C++ challenge. "
-                "In a BST, the left child of a node is accessed using the pointer "
-                "expression current->left.",
-                "STAGE 5: Complete this C++ statement by typing the missing expression. "
-                "Type exactly: current->left\n\n"
-                "current = ______;"
-            );
-        } else {
-            lives--;
-
-            if (lives <= 0) {
-                gameOver = true;
-            }
-
-            setBrowserMessage(
-                "WRONG DIRECTION!",
-                "The target is 60, and the current room is 70. "
-                "Because 60 is smaller than 70, the knight must move LEFT.",
-                "A BST search moves left when the target is smaller than "
-                "the current node.",
-                "Try again: Type LEFT to follow the left child pointer."
-            );
-        }
-        return;
-    }
-
-    // STAGE 5: Complete the C++ pointer statement.
-    if (browserStep == 4) {
-        if (input == "current->left" || input == "left") {
-            browserStep = 5;
             score += 10;
-            score += 20;
+            correct = true;
 
+            setBrowserMessage(
+                "RIGHT ROTATION COMPLETE!",
+                "Correct! You performed a RIGHT rotation at room 70.\n\n"
+                "Room 50 moved up and became the new root.\n"
+                "Room 70 moved down and became the RIGHT child.\n"
+                "Room 60 became the LEFT child of room 70.\n\n"
+                "The BST ordering is still correct!",
+                "STAGE 2 OF 4\n\n"
+                "Room 50 is now the root. Its RIGHT child is room 70.\n\n"
+                "Which rotation moves room 70 above room 50?\n"
+                "Type LEFT or RIGHT.",
+                "text"
+            );
+        }
+    }
+    else if (browserStep == 1) {
+        if (input == "left" || input == "rotate left" ||
+            input == "rotateleft") {
+
+            treeRoot = rotateLeft(treeRoot);
+            treeCurrent = treeRoot;
+            treeComparisons++;
+            score += 10;
+            correct = true;
+
+            setBrowserMessage(
+                "LEFT ROTATION COMPLETE!",
+                "Correct! You performed a LEFT rotation at room 50.\n\n"
+                "Room 70 moved up and became the new root.\n"
+                "Room 50 moved down and became its LEFT child.\n"
+                "Room 80 stayed on the RIGHT side.\n\n"
+                "Room 60 is now the RIGHT child of room 50.",
+                "STAGE 3 OF 4\n\n"
+                "Look at the rearranged castle.\n\n"
+                "Which room is now the ROOT of the tree?\n"
+                "Type the room number.",
+                "text"
+            );
+        }
+    }
+    else if (browserStep == 2) {
+        if (input == "70" || input == "room 70") {
+            correct = true;
+
+            setBrowserMessage(
+                "NEW ROOT FOUND!",
+                "Correct! Room 70 is the new root.\n\n"
+                "A rotation changes the tree's structure, "
+                "but it keeps the BST ordering correct.",
+                "STAGE 4 OF 4\n\n"
+                "Room 50 has two children: room 40 and room 60.\n\n"
+                "Room 60 is which child of room 50?\n"
+                "Type LEFT or RIGHT.",
+                "text"
+            );
+        }
+    }
+    else if (browserStep == 3) {
+        if (input == "right" || input == "right child" ||
+            input == "the right child") {
+
+            correct = true;
+            score += 20;
             gameComplete = true;
 
             setBrowserMessage(
-                "THE PRINCESS IS RESCUED!",
-                "You completed the Binary Search Tree search! You started at "
-                "the root, compared the target with each node, followed the "
-                "correct child pointers, and reached room 60.",
-                "Your final search path was 50 -> 70 -> 60. "
-                "You also completed the C++ pointer expression: "
-                "current = current->left;",
-                "QUEST COMPLETE! You have rescued the princess and finished "
-                "all six levels of The Knight's Quest!"
+                "CASTLE COMPLETE!",
+                "Correct! Room 60 is the RIGHT child of room 50.\n\n"
+                "You completed both rotations and checked the final tree.\n\n"
+                "Final tree:\n"
+                "70 is the root.\n"
+                "50 is the LEFT child of 70.\n"
+                "80 is the RIGHT child of 70.\n"
+                "40 is the LEFT child of 50.\n"
+                "60 is the RIGHT child of 50.\n\n"
+                "You successfully used BST rotations!",
+                "ALL FOUR STAGES COMPLETE!\n\n"
+                "You earned 20 bonus points.\n"
+                "The princess has been rescued!",
+                "text"
             );
-        } else {
-            lives--;
+            return;
+        }
+    }
 
-            if (lives <= 0) {
-                gameOver = true;
-            }
+    if (!correct) {
+        bool gameEnded = loseLife();
 
+        if (gameEnded) {
+            return;
+        }
+
+        if (browserStep == 0) {
             setBrowserMessage(
-                "CHECK YOUR C++ POINTER",
-                "The missing expression must access the left child of the "
-                "current node. In C++, the arrow operator (->) accesses a "
-                "member through a pointer.",
-                "The full statement should assign the left child pointer "
-                "back to current.",
-                "Try again. Complete this exact line:\n\n"
-                "current = ______;\n\n"
-                "Type: current->left"
+                "NOT QUITE!",
+                "Room 70 has a left child. Think about which rotation "
+                "moves that left child upward.",
+                "STAGE 1 OF 4\n"
+                "Which rotation should you perform at room 70?\n"
+                "Type RIGHT or LEFT.",
+                "text"
             );
         }
+        else if (browserStep == 1) {
+            setBrowserMessage(
+                "NOT QUITE!",
+                "Room 70 is the RIGHT child of room 50. "
+                "A left rotation moves the right child upward.",
+                "STAGE 2 OF 4\n"
+                "Which rotation should you perform at room 50?\n"
+                "Type LEFT or RIGHT.",
+                "text"
+            );
+        }
+        else if (browserStep == 2) {
+            setBrowserMessage(
+                "NOT QUITE!",
+                "Look at the top room after the second rotation. "
+                "The root has no parent.",
+                "STAGE 3 OF 4\n"
+                "Which room is now the root?\n"
+                "Type the room number.",
+                "text"
+            );
+        }
+        else if (browserStep == 3) {
+            setBrowserMessage(
+                "NOT QUITE!",
+                "Room 60 is greater than room 50, "
+                "so it belongs on the right.",
+                "STAGE 4 OF 4\n"
+                "Room 60 is which child of room 50?\n"
+                "Type LEFT or RIGHT.",
+                "text"
+            );
+        }
+
         return;
     }
+
+    browserStep++;
 }
