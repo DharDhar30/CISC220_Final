@@ -1493,12 +1493,6 @@ body.quest-not-started .intro-content {
     font-size: clamp(35px, 7vw, 65px);
 }
 
-.intro-divider {
-    width: 80px;
-    height: 2px;
-    margin: 20px auto;
-    background: #d6b56d;
-}
 
 .intro-castle {
     width: 100%;
